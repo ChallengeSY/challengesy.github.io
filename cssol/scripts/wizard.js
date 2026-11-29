@@ -29,8 +29,9 @@ function setupGame() {
 	var addFoundationPadding;
 	var reserveMultiplier = 1.0;
 	var screenColumns = 11;
+	totalJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
-	maxScore = 52 * wizardDecks;
+	maxScore = (52 + totalJokers) * wizardDecks;
 	pairingGame = (scoringModel.startsWith("pair"));
 	golfGame = (scoringModel.startsWith("golf"));
 	traditionalStock = (!golfGame);
@@ -1414,7 +1415,6 @@ function playCard(event) {
 
 function newGame(greetings, newSeed) {
 	var imgRef, passInvalid, message, newCard, acesFound, downturnLoop;
-	var numJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
 	if (newSeed) {
 		message = "Abort this game and start a new game?";
@@ -1649,7 +1649,7 @@ function newGame(greetings, newSeed) {
 		}
 		
 		//Empties out the waste pile and create a stock pile
-		solGame.stockRemain = wizardDecks * 52 + numJokers - cardsDealt;
+		solGame.stockRemain = wizardDecks * (52 + totalJokers) - cardsDealt;
 		solGame.wasteSize = -1;
 		if (golfGame) {
 			if (solGame.stockRemain > 0) {

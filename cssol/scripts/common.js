@@ -17,6 +17,7 @@ var undoCount = 0;
 var playHeight = 500;
 var wasteDealBy = 1;
 var useJokers = [0, 0];
+var totalJokers = 0;
 var wasteFanned = false;
 var reverseRender = false;
 var downturnPattern = "solid";
@@ -169,7 +170,8 @@ function undoMove() {
 			
 			playSound(cardDown);
 			if (!traditionalStock || stockDealTo < 0 || stockDealTo > 1) {
-				cardsDealt = wizardDecks*52 - solGame.stockRemain;
+				cardsDealt = wizardDecks * (52+totalJokers) - solGame.stockRemain;
+				console.log(cardsDealt);
 			}
 		
 			if (allowAnyBaseRank && solGame.casualScore <= 0) {
@@ -1391,12 +1393,11 @@ function jokerInvolved(objA, objB) {
 function shuffleDeck(decks) {
 	passField = document.getElementById("password");
 	bestCasual = 0;
-	var numJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 
 	playDeck.shuffle();
 	seedPassword = "";
 
-	for (var j = 0; j < (52 + numJokers) * decks; j++) {
+	for (var j = 0; j < (52 + totalJokers) * decks; j++) {
 		seedSlot[j] = playDeck.dealCard();
 		seedPassword += seedSlot[j].passValue();
 	}
@@ -1410,7 +1411,6 @@ function shuffleDeck(decks) {
 function readPass(numDecks) {
 	var suitIndex, rankIndex, internalIndex, startChar, cardCounts, passwordValid;
 	passField = document.getElementById("password");
-	var numJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
 	cardCounts = [];
 	seedPassword = passField.value;
@@ -1424,7 +1424,7 @@ function readPass(numDecks) {
 		cardCounts[i] = 0;
 	}
 	
-	var maxCards = 52*numDecks + numJokers
+	var maxCards = (52+totalJokers)*numDecks
 	
 	for (var k = 0; k < maxCards; k++) {
 		startChar = k*2;
@@ -1457,13 +1457,13 @@ function readPass(numDecks) {
 			seedSlot[k].rank = "Joker";
 			if (suitIndex == "B") {
 				internalIndex = 53;
-				if (++cardCounts[internalIndex] > numJokers[0]*numDecks) {
+				if (++cardCounts[internalIndex] > useJokers[0]*numDecks) {
 					passwordValid = false;
 					break;
 				}
 			} else if (suitIndex == "R") {
 				internalIndex = 54;
-				if (++cardCounts[internalIndex] > numJokers[1]*numDecks) {
+				if (++cardCounts[internalIndex] > useJokers[1]*numDecks) {
 					passwordValid = false;
 					break;
 				}
