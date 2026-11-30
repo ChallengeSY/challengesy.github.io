@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Concentration, Memory, Pairing" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Concentration - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/concentration.js"></script>
+</head>
+<body>
+<p id="banner"><a href="index.php"><img src="../gfx/banner.png" alt="" /></a></p>
+<div id="tableau" style="max-height: 560px;">
+	<div id="commandPanel">
+	<input id="newGame" class="button" type="button" value="New" onclick="newGame(false,true)" title="Starts a new game" />
+	<input id="helpButton" class="button" type="button" value="Help" onclick="toggleHelp()" title="Toggles game instructions" />
+	&mdash; <span id="soloScore">Score: <span id="casualScore">0</span> &mdash; Money: $<span id="moneyScore">0</span></span>
+	<span id="versusScore">P1: <span id="plr1Score">0</span> &mdash; P2: <span id="plr2Score">0</span></span>
+	&mdash; <select id="gameDiff" class="text" onchange="changeDiff(false)">
+	<option selected="selected">Solo Play</option>
+	<option>Pass 'n' Play</option>
+	</select>
+	</div>
+	
+	<!-- Playfield elements will be made here -->
+</div>
+
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>A deck of 52 cards is laid out in a 13 by 4 grid. The player then flips over two cards. If they match in rank, that pair is removed. Otherwise, the cards are flipped down.</p>
+
+<h3>Solo Play</h3>
+<p>When playing alone, pairs that are removed award $5. Pairs that are flipped down deduct $1. The game is won if, after all 52 cards are matched, the player ends with at least $80 on hand.</p>
+
+<h3>Pass 'n' Play</h3>
+<p>Two players take turns flipping cards. The player that successfully matches a pair takes an extra turn. The first player to take 13 pairs of cards wins.</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Escalator" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Escalator - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/escalator.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<div id="tableau" style="max-height: 525px;">
+	<div id="commandPanel">
+	<?php include "common.php"; ?>
+	<span id="invisible" style="display: none">
+	&mdash;
+	<select id="gameDiff" class="text" onchange="changeDiff(false)">
+	<option selected="selected">Escalator</option>
+	<option>Elevator</option>
+	</select>
+	</span>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Escalator is a pair of card games in which you remove cards from a single pyramid using a limited stock pile of 23 cards. Despite the pyramid structure of the tableau, gameplay is similar to games such as <a href="golf.htm">Golf</a> and <a href="tripeaks.htm">TriPeaks</a></p>
+
+<p>The game is won when the tableau has been emptied. However, like Golf, winning is slim due to the high number of buried cards at game start, and also the progressively fewer choices</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>

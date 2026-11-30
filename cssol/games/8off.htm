@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="FreeCell" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Eight Off - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/reserve.js"></script>
+	<script type="text/javascript" src="../scripts/homepiles.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/8off.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<div id="tableau">
+	<div id="commandPanel">
+	<input id="newGame" class="button" type="button" value="New" onclick="newGame(false,true)" title="Starts a new game" />
+	<input id="restartGame" class="button" type="button" value="Restart" onclick="restartGame(false)" title="Restarts the game using the same password" />
+	<input id="autoBuild" class="button" type="button" value="Autobuild" onclick="autoFinish()" title="Automatically builds foundations where possible" />
+	<input id="helpButton" class="button" type="button" value="Help" onclick="toggleHelp()" title="Toggles game instructions" />
+	<input id="undoMove" class="button" type="button" value="Undo" onclick="undoMove()" title="Undoes the last move" />
+	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
+	&mdash; Score: <span id="casualScore">0</span>
+	<span id="passDisp"><br />Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)" /></span>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Eight Off is a form of patience, named after its employment of eight cells, played with one deck of playing cards. The object of the game is to move all the cards into the foundations. </p>
+
+<p>The cards are dealt, face up, into eight columns (or piles) of six cards each. (These eight columns make up the tableau.) The remaining four cards go into the first four cells. When dealt, the table should bear some resemblance to the picture on the right, although a layout with the cells on the left and the foundations at the top is another option.</p>
+
+<p>The eight slots along the top of the picture represent the cells. These cells can be used to temporarily store any available card from the table. Four of the cells are filled at the beginning of the game.</p>
+
+<p>The four slots along the right of the tableau represent the four foundations. These are meant to be built up in suit from Ace to King.</p>
+
+<p>The tableau piles are where most of the game play occurs. The cards are all face up, and are built down by suit. Empty piles may be filled only by a King.</p>
+
+<p>Technically, one may only move the cards between columns one at a time; however, the presence of a free cell essentially increases the number of cards that can be moved. (e.g., if there are three open cells, four cards can be moved at once—one for each cell, and the one that can always be moved.)</p>
+
+	<?php include "themestyles.php" ?>
+</div>
+
+</body>
+</html>

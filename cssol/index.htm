@@ -13,8 +13,12 @@
 	<script type="text/javascript" src="scripts/common.js"></script>
 	<script type="text/javascript" src="../quickGet.js"></script>
 	<script>
+		skillBalance = ["Luck only", "Strongly favors luck", "Favors luck",
+			"Slightly favors luck", "Even balance", "Slightly favors skill",
+			"Favors skill", "Strongly favors skill", "Skill only"];
+	
 		function openMenu(submenu) {
-			var subMenuArray = ['free', 'series'];
+			var subMenuArray = ['quick', 'free', 'series'];
 			
 			for (i = 0; i < subMenuArray.length; i++) {
 				if (submenu == subMenuArray[i]) {
@@ -58,6 +62,42 @@
 			}
 		}
 		
+		function writeHeader(namee, toggleLink) {
+			if (toggleLink != "klondike") {
+				document.write("</tbody>");
+			}
+			document.write("<tr style=\"font-size: 125%\">");
+			document.write("<td colspan=\"6\"><a href=\"javascript:toggleList('"+toggleLink+"')\">"+namee+"</a></td>");
+			document.write("</tr>");
+			document.write("<tbody id=\""+toggleLink+"\" style=\"display: none;\">");
+		}
+		
+		function toggleList(namee) {
+			findObj = document.getElementById(namee);
+			
+			if (findObj.style.display == "none") {
+				findObj.style.display = "";
+			} else {
+				findObj.style.display = "none";
+			}
+		}
+		
+		function writeRow(namee, winRateT, decks, skill, redeals, playLink) {
+			var skillMeter = skill * 15 - 10;
+			var rightEdges = (skillMeter >= 125 ? 3 : 0);
+		
+			document.write("<tr>");
+			document.write("<td>"+namee+"</td>");
+			document.write("<td>"+winRateT+"</td>");
+			document.write("<td>"+decks+"</td>");
+			document.write("<td title=\""+skillBalance[skill-1]+"\"><div style=\"width: "+skillMeter+"px; height: 16px; background: white; border-radius: 3px "+rightEdges+"px "+rightEdges+"px 3px;\"></div></td>");
+			document.write("<td>"+redeals+"</td>");
+			if (playLink) {
+				document.write("<td style=\"font-size: 125%;\"><a class=\"interact\" href=\"games/"+playLink+".htm\">Play</a></td>");
+			}
+			document.write("</tr>");
+		}
+		
 		function replaceConfirmation() {
 			if (!seriesElements || seriesElements.length < 2 || seriesGame < 1 || seriesGame > 3 || seriesLives <= 0) {
 				return true;
@@ -72,43 +112,125 @@
 <p id="banner"><img src="gfx/banner.png" alt="" /></p>
 <p>Welcome to <span class="bold">CSYience Solitaire</span>, an HTML5 solitaire site! No downloads required; just play!</p>
 
-<p class="center"><button class="interact" onclick="openMenu('free')">Free Play</button>
+<p class="center"><button class="interact" onclick="openMenu('quick')">Quick Play</button>
+<button class="interact" onclick="openMenu('free')">Free Play</button>
+<a href="wizard/" class="interact">Solitaire Wizard</a>
 <button class="interact" onclick="openMenu('series')">Series Challenge</button></p>
 
-<div class="center" style="display: none;" id="free">
-<h3>Free Play</h3>
+<div class="center" style="display: none;" id="quick">
+<h3>Quick Play</h3>
 Quickly play these most common games.<br />
 <a class="interact" href="games/klondike.htm">Klondike</a>
 <a class="interact" href="games/freecell.htm">FreeCell</a>
 <a class="interact" href="games/spider.htm">Spider</a>
 <a class="interact" href="games/golf.htm">Golf</a>
-<a class="interact" href="games/yukon.htm">Yukon</a><br /><br />
+<a class="interact" href="games/yukon.htm">Yukon</a>
+</div>
 
-These additional games are available to play.<br />
-<a class="interact" href="games/westcliff.htm">Westcliff</a>
-<a class="interact" href="games/seahaven.htm">Seahaven Towers</a>
-<a class="interact" href="games/scorpion.htm">Scorpion</a>
-<a class="interact" href="games/spidercells.htm">SpiderCells</a>
-<a class="interact" href="games/jumbo.htm">Jumbo</a>
-<a class="interact" href="games/tripeaks.htm">TriPeaks</a>
-<a class="interact" href="games/ausPat.htm">Australian Patience</a>
-<a class="interact" href="games/raglan.htm">Raglan</a>
-<a class="interact" href="games/agnesBernauer.htm">Agnes Bernauer</a>
-<a class="interact" href="games/beleaguered.htm">Beleaguered Castle</a>
-<a class="interact" href="games/canfield.htm">Canfield</a>
-<a class="interact" href="games/bakers13.htm">Baker's Dozen</a>
-<a class="interact" href="games/fourteen.htm">Fourteen Out</a><br /><br />
-
-These multi-deckers are also available.<br />
-<a class="interact" href="games/thievesEgypt.htm">Thieves of Egypt</a>
-<a class="interact" href="games/repair.htm">Repair</a>
-<a class="interact" href="games/40thieves.htm">Forty Thieves</a>
-<a class="interact" href="games/gypsy.htm">Gypsy</a>
-<a class="interact" href="games/terrace.htm">Terrace</a>
-<a class="interact" href="games/blackjack.htm">Blackjack</a><br /><br />
-
-The Solitaire Wizard has huge potential! Nearly any game can be built, and then some!<br />
-<a href="wizard/" class="interact">Solitaire Wizard</a>
+<div class="center" style="display: none;" id="free">
+<h3>Free Play</h3>
+This collapsible catalog contains a fair variety of pre-designed games.
+<table style="margin-left: auto; margin-right: auto;">
+<thead><tr>
+	<th>Game</th>
+	<th>Theoretical Rate</th>
+	<th>Decks</th>
+	<th style="width: 125px;">Skill Level</th>
+	<th>Redeals</th>
+	<th>Aux</th>
+</tr></thead>
+<script>
+writeHeader("Klondike-type", "klondike");
+writeRow("Klondike","20 - 80%",1,5,"&infin;","klondike");
+writeRow("Gold Rush","About 30%",1,5,2,null);
+writeRow("Klondike by Threes","About 13%",1,5,"&infin;",null);
+writeRow("Athena","50 - 75%",1,5,"&infin;","athena");
+writeRow("Inquisitor","15 - 30%",2,7,2,"inquisitor");
+writeRow("Legion","5 - 15%",1,5,0,"legion");
+writeRow("Thieves of Egypt","25 - 85%",2,6,1,"thievesEgypt");
+writeRow("Westcliff","About 90%",1,3,0,"westcliff");
+writeHeader("FreeCell-type", "freecell");
+writeRow("FreeCell","33 - 99%",1,9,0,"freecell");
+writeRow("KingCell","40 - 98%",1,9,0,null);
+writeRow("Challenge FreeCell","Up to 95%",1,9,0,null);
+writeRow("ForeCell","15 - 60%",1,7,0,null);
+writeRow("Baker's Game","10 - 20%",1,9,0,null);
+writeRow("Eight Off","33 - 95%",1,8,0,"8off");
+writeRow("Repair","10 - 36%",2,7,0,"repair");
+writeRow("Seahaven Towers","About 30%",1,9,0,"seahaven");
+writeRow("Skyscraper Tower","25 - 45%",3,7,0,"skyscraper");
+writeRow("Tuxedo","60 - 98%",1,8,0,"tuxedo");
+writeHeader("Spider-type", "spider");
+writeRow("Spider (4 suits)","5 - 20%",2,7,0,"spider");
+writeRow("Spider (1 suit)","66 - 90%",2,7,0,null);
+writeRow("Spider (2 suits)","20 - 70%",2,7,0,null);
+writeRow("Applegate","Up to 12%",1,6,0,"applegate");
+writeRow("Scorpion","10 - 25%",1,6,0,"scorpion");
+writeRow("Chelicera","20 - 28%",1,6,0,null);
+writeRow("Simon Jester","About 75%",2,7,0,"simonJester");
+writeRow("SpiderCells","45 - 90%",1,8,0,"spidercells");
+writeRow("Spidike","15 - 60%",1,6,0,"spidike");
+writeRow("Trillium","About 75%",2,7,0,"trillium");
+writeHeader("Golf-type", "golf");
+writeRow("Golf","About 4%",1,4,0,"golf");
+writeRow("Relaxed Golf","About 22%",1,4,0,null);
+writeRow("Dead King Golf","About 2%",1,4,0,null);
+writeRow("Black Hole","10 - 80%",1,7,0,"blackHole");
+writeRow("Jumbo","About 45%",1,5,0,"jumbo");
+writeRow("Escalator","About 4%",1,5,0,"escalator");
+writeRow("TriPeaks","About 40%",1,5,0,"tripeaks");
+writeHeader("Yukon-type", "yukon");
+writeRow("Yukon","25 - 35%",1,5,0,"yukon");
+writeRow("Russian Solitaire","2 - 5%",1,5,0,null);
+writeRow("Australian Patience","Up to 20%",1,5,0,"ausPat");
+writeRow("Odessa","3 - 10%",1,4,0,"odessa");
+writeRow("Queensland","Up to 80%",1,5,0,"queensland");
+writeRow("Ruskdike","Up to 20%",1,5,0,"rushdike");
+writeRow("Ten Across","Up to 15%",1,5,0,"10across");
+writeRow("Walter","45 - 55%",1,4,0,"walter");
+writeHeader("Castle-type", "castle");
+writeRow("Beleaguered Castle","About 25%",1,6,0,"beleaguered");
+writeRow("Streets and Alleys","2 - 7%",1,6,0,null);
+writeRow("Fortress","1 - 11%",1,8,0,"fortress");
+writeRow("Bastion","15 - 80%",1,7,0,null);
+writeRow("Chessboard","2 - 30%",1,8,0,null);
+writeHeader("Forty Thieves-type", "40thieves");
+writeRow("Forty Thieves","Up to 10%",2,6,0,"40thieves");
+writeRow("Napoleon's Exile","30 - 40%",2,6,0,null);
+writeRow("Courtyard","12.5 - 40%",2,5,0,"courtyard");
+writeRow("Emperor","25%",2,5,0,"emperor");
+writeRow("Rank and File","33 - 80%",2,5,0,null);
+writeRow("Napoleon's Square","50 - 77%",2,6,0,"napoleonSquare");
+writeRow("Zebra","About 15%",2,5,1,"zebra");
+writeHeader("Gypsy-type", "gypsy");
+writeRow("Gypsy","Up to 10%",2,6,0,"gypsy");
+writeRow("Agnes Sorel","About 0.5%",1,3,0,"agnesSorel");
+writeRow("Blockade","About 85%",2,6,0,"blockade");
+writeRow("Easthaven","16 - 30%",1,4,0,"easthaven");
+writeRow("Eclipse","16 - 55%",2,6,0,"eclipse");
+writeRow("Hypotenuse","2 - 8%",2,6,0,"hypotenuse");
+writeHeader("Raglan-type", "raglan");
+writeRow("Raglan","Up to 10%",1,7,0,"raglan");
+writeRow("King Albert","Up to 10%",1,7,0,null);
+writeRow("Agnes Bernauer","25 - 50%",1,6,0,"agnesBernauer");
+writeRow("Flower Garden","20 - 25%",1,7,0,"garden");
+writeRow("Arizona","About 90%",1,7,0,null);
+writeRow("Northwest Territory","About 5%",1,5,0,"nwTerritory");
+writeHeader("Canfield-type", "canfield");
+writeRow("Canfield","3 - 35%",1,5,"&infin;","canfield");
+writeRow("Demon","55 - 70%",2,5,"&infin;","demon");
+writeRow("Gate","75 - 97%",1,4,0,"gate");
+writeHeader("Pairing games", "pairing");
+writeRow("Block Ten","5%",1,1,0,"block10");
+writeRow("Concentration Ten","67 - 100%",1,9,0,"concentration");
+writeRow("Fourteen Out","33 - 50%",1,3,0,"fourteen");
+writeHeader("Misc games", "misc");
+writeRow("Baker's Dozen","20 - 95%",1,7,0,"bakers13");
+writeRow("Terrace","5 - 35%",2,7,0,"terrace");
+writeRow("Blackjack","About 49% (varies daily)","4-6",5,"&infin;","blackjack");
+document.write("</tbody>");
+</script>
+</table>
 </div>
 
 <div class="center" style="display: none;" id="series">

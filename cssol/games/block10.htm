@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Pairing" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Block Ten - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/block10.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<div id="tableau" style="max-height: 420px;">
+	<div id="commandPanel">
+	<input id="newGame" class="button" type="button" value="New" onclick="newGame(false,true)" title="Starts a new game" />
+	<input id="helpButton" class="button" type="button" value="Help" onclick="toggleHelp()" title="Toggles game instructions" />
+	&mdash; Score: <span id="casualScore">0</span>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>The cards are dealt face up into 9 spaces. The rest form a stock pile, whose cards are used exclusively to replace empty spaces.</p>
+
+<p>As denoted by the game's name, the object is to discard pairs of cards that total ten. Face cards are instead discarded in pairs. Tens are not discardable. The combination of cards to be discarded are as follows:</p>
+
+<ul>
+<li>Ace and 9</li>
+<li>2 and 8</li>
+<li>3 and 7</li>
+<li>4 and 6</li>
+<li>5 and 5</li>
+<li>Jack and Jack</li>
+<li>Queen and Queen</li>
+<li>King and King</li>
+</ul>
+
+<p>The game is won when all cards (aside from the 10s) are discarded. However, not only does this game has a low success rate, skill plays <i>no</i> role whatsoever in success.</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>
