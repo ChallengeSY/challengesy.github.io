@@ -24,7 +24,7 @@ function compute() {
 	if (maxTaxes >= 0) {
 		output = output + "The maximum tax to avoid happy -1 is "+maxTaxes+"%";
 	} else {
-		output = output + "It is impossible to gain happiness given the previous conditions";
+		output = output + "It is impossible to avoid happiness loss given the previous conditions";
 	}
 	output = output + "</li></ul>";
 	
