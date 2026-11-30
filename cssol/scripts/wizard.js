@@ -1559,7 +1559,7 @@ function newGame(greetings, newSeed) {
 					for (var x = 0; x < 8; x++) {
 						if (cardsDealt < wizardDecks*52) {
 							testCard = assignSeedCard();
-							while (testCard && (getRank(testCard) < Math.ceil(tableauWidth/4) - 1 || getRank(testCard) == 12) && cardsDealt <= wizardDecks*52) {
+							while (testCard && (getRank(testCard) <= Math.ceil(tableauWidth/4/wizardDecks)) && cardsDealt <= wizardDecks*52) {
 								solGame.tableau[handicap][0] = testCard;
 								testCard = assignSeedCard();
 								handicap++;
