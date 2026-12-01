@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Gargantua, Klondike" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Gargantua - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/homepiles.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/gargantua.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<div id="tableau">
+	<div id="commandPanel">
+	<?php include "common.php"; ?>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Gargantua is a patience or solitaire card game that is a version of <a href="klondike.php">Klondike</a> using two decks.</p>
+
+<p>Instead of the seven depots forming the tableau as in Klondike, in Gargantua nine are formed. Forming these nine tableau piles of cards, i.e. dealing the cards, is like much like Klondike. One face-up card is placed on the first column, then eight cards are each placed face-down on the other eight depots. Over these eight face-down cards are one face-up card and seven face-down cards, and so on until all nine depots have a face-up card. The rest of the deck becomes the stock.</p>
+
+<p>As in Klondike, play consists of the following:</p>
+
+<ul>
+<li>The eight foundations are built up in suits starting from the ace.</li>
+<li>Depots (piles in the tableau) and cards are built down by alternating colors in partial or complete piles.</li>
+<li>Face-down cards are immediately turned up when they become the top cards of their piles.</li>
+</li>Spaces can be filled only by Kings or piles with Kings as bottom cards.</li>
+</ul>
+
+<p>For dealing the stock, cards from it are dealt to the waste pile one at a time and used if possible. The stock can only be dealt twice; afterwards the leftover cards are left at the waste pile. The game is won if all cards are transferred to the foundations.</p>
+
+<?php include "docs.php"; ?>
+</div>
+
+</body>
+</html>
