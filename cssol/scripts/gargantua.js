@@ -1,6 +1,6 @@
 baseStatFile = "gargantua";
 // Wizard Engine Settings
-wizardDecks = 1;
+wizardDecks = 2;
 scoringModel = "buildUpSuit";
 setBaseRank("Ace");
 startingCards = 0;
