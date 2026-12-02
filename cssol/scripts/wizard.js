@@ -754,6 +754,10 @@ function pairCheck(objA, objB, auxConn) {
 	var outcome = false;
 	buildTxt = "";
 	
+	if (!objA || !objB) {
+		return false;
+	}
+	
 	switch (scoringModel) {
 		case "pairSameRank":
 			if (getRank(objA) == getRank(objB)) {
