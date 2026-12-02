@@ -29,7 +29,7 @@
 }
 
 .back0 {
-  background-image: url("../gfx/backBlue.png");
+  background-image: url("../gfx/backRed.png");
 }
 
 .back1 {
@@ -37,23 +37,23 @@
 }
 
 .back2 {
-  background-image: url("../gfx/backRed.png");
-}
-
-.back3 {
-  background-image: url("../gfx/backPurple.png");
-}
-
-.back4 {
   background-image: url("../gfx/backGreen.png");
 }
 
+.back3 {
+  background-image: url("../gfx/backCyan.png");
+}
+
+.back4 {
+  background-image: url("../gfx/backBlue.png");
+}
+
 .back5 {
-  background-image: url("../gfx/backOrange.png");
+  background-image: url("../gfx/backPurple.png");
 }
 
 .back6 {
-  background-image: url("../gfx/backAzure.png");
+  background-image: url("../gfx/backOrange.png");
 }
 
 .back7 {
@@ -61,15 +61,15 @@
 }
 
 .back8 {
-  background-image: url("../gfx/backIndigo.png");
+  background-image: url("../gfx/backTurquoise.png");
 }
 
 .back9 {
-  background-image: url("../gfx/backCyan.png");
+  background-image: url("../gfx/backAzure.png");
 }
 
 .back10 {
-  background-image: url("../gfx/backTurquoise.png");
+  background-image: url("../gfx/backIndigo.png");
 }
 
 .back11 {

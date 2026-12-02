@@ -26,7 +26,8 @@ var golfGame = false;
 var tallyStreak, longestStreak;
 var dynamicDealCt = false;
 var skipSounds = 0;
-var shuffleID = Math.floor(Math.random()*6);
+const numCardDacks = 12;
+var shuffleID = Math.floor(Math.random()*numCardDacks);
 var scoringModel = "buildUpSuit";
 var rankValue = [-1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13];
 
@@ -424,7 +425,7 @@ function renderPlayarea() {
 			if (searchElement && (y <= solGame.height[x] + 2 || y <= solGame.prevHeight[x] + 2 ||
 				y == 0 || solGame.tableau[x][y] || !rectangularTableau || forceRender)) {
 				if (solGame.tableau[x][y]) {
-					renderDiv(searchElement,"play" + (solGame.tableau[x][y].deckID % 12));
+					renderDiv(searchElement,"play" + (solGame.tableau[x][y].deckID % numCardDacks));
 					
 					if (y < solGame.downturn[x] &&
 						(downturnPattern == "solid" || downturnPattern == "odd" && y % 2 == 0 || downturnPattern == "even" && y % 2 == 1)) {
@@ -547,7 +548,7 @@ function renderPlayarea() {
 					newTitle = solGame.reserveSlot[i].nameParse();
 					renderDiv(searchElement, "card");
 				} else {
-					renderDiv(searchElement, "play" + (solGame.reserveSlot[i].deckID % 12));
+					renderDiv(searchElement, "play" + (solGame.reserveSlot[i].deckID % numCardDacks));
 					
 					newInner = "";
 					newTitle = "Face-down card";
@@ -577,7 +578,7 @@ function renderPlayarea() {
 	}
 	
 	//Stock pile
-	for (var i = 0; i < 104; i++) {
+	for (var i = 0; i < 42; i++) {
 		searchElement = document.getElementById("stock"+i);
 		
 		if (searchElement) {
@@ -586,11 +587,13 @@ function renderPlayarea() {
 				var backID = 0;
 				
 				if (checkWaste && traditionalStock) {
-					backID = solGame.stockPile[solGame.wasteSize+1].deckID % 12;
+					backID = solGame.stockPile[solGame.wasteSize+1].deckID;
 				} else {
 					var nextCard = checkNextCard();
-					backID = nextCard.deckID % 12;
+					backID = nextCard.deckID;
 				}
+				
+				backID = backID % numCardDacks;
 				
 				if (solGame.stockRemain > (2+wizardDecks)*(i+1)) {
 					renderDiv(searchElement,"playStack");
@@ -623,7 +626,7 @@ function renderPlayarea() {
 	}
 	
 	//Waste pile
-	for (var i = 0; i < 312; i++) {
+	for (var i = 0; i < 324; i++) {
 		searchElement = document.getElementById("waste"+i);
 		if (searchElement) {
 			if (!wasteFanned) {
@@ -727,27 +730,13 @@ function renderDiv(workObj, newClass) {
 		case "playStack":
 			newClasses = "card backstack";
 			break;
-		case "play0":
-			newClasses = "card back0";
-			break;
-		case "play1":
-			newClasses = "card back1";
-			break;
-		case "play2":
-			newClasses = "card back2";
-			break;
-		case "play3":
-			newClasses = "card back3";
-			break;
-		case "play4":
-			newClasses = "card back4";
-			break;
-		case "play5":
-			newClasses = "card back5";
-			break;
 		default:
 			newClasses = "card";
 			break;
+	}
+	
+	if (newClass.startsWith("play")) {
+		newClasses = "card back"+newClass.substring(4);
 	}
 	
 	applyClasses(workObj,newClasses);
