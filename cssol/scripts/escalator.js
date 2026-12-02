@@ -16,7 +16,7 @@ emptyPileRefills = "none";
 emptyAutoRefills = 0;
 downturnDepth = [0];
 
-stockDealTo = 1;
+stockDealTo = 0;
 wasteDealBy = 1;
 maxRedeals = 0;
 maxReserve = 0;
