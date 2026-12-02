@@ -41,6 +41,8 @@ function changeDiff(firstTime) {
 			updateStatus("Difficulty successfully changed.");
 		} else {
 			document.getElementById("gameDiff").selectedIndex = oldDiff;
+			solGame.difficulty = oldDiff;
+			applyDiffSpecs();
 		}
 	}
 

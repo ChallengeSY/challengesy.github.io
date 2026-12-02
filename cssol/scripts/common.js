@@ -291,15 +291,16 @@ function deselectCard(object) {
 }
 
 function deselectAll() {
-	var divElements = document.getElementsByTagName("div");
+	var selElements = document.getElementsByClassName("cardSelected");
 	selectX = -1;
 	selectDepth = 0;
 
-	for (d in divElements) {
-		if (typeof divElements[d].className !== "undefined" && divElements[d].className.endsWith("cardSelected")) {
-			deselectCard(divElements[d]);
+	for (d in selElements) {
+		if (typeof selElements[d].className !== "undefined" && selElements[d].className.endsWith("cardSelected")) {
+			deselectCard(selElements[d--]);
 		}
 	}
+	
 	if (skipSounds == 2) {
 		skipSounds = 0;
 	}
@@ -456,7 +457,7 @@ function renderPlayarea() {
 					}
 					spiderCombo = 0;
 					
-					if (y == 0) {
+					if (y == 0 && rectangularTableau) {
 						renderDiv(searchElement,"empty");
 						newTitle = "Empty tableau pile";
 						
@@ -506,6 +507,43 @@ function renderPlayarea() {
 				if (deltaY >= 0 && facedownHints >= 2) {
 					searchElement = document.getElementById("x"+x+"y"+deltaY);
 					searchElement.title = "(" + solGame.tableau[x][deltaY].nameParse() + ")";
+				}
+			}
+		}
+	} else {
+		//Mountain tableau have greater complexity, thanks to potentially having 2 other cards sitting on top of each card
+		var firstRowShift = (parseInt(document.getElementById("x0y0").style.left) > 0);
+		
+		for (var y = 0; y < 323; y++) {
+			var oddRow = (y % 2 == 0);
+			
+			for (var x = 0; x < 49; x++) {
+				searchElement = document.getElementById("x"+x+"y"+y);
+				if (searchElement && solGame.tableau[x][y]) {
+					//We determine which two neighbors to analyzze
+					var lx = x - 1 + (firstRowShift == oddRow ? 1 : 0);
+					var hx = lx + 1;
+					lx = Math.max(lx, 0);
+					
+					//If one or both cards are on top of this card, mark it obstructed
+					solGame.obstructed[x][y] = (solGame.tableau[lx][y+1] || solGame.tableau[hx][y+1]);
+					
+					//If no obstruction and face down, flip face up; if necessary
+					if (!solGame.obstructed[x][y] && solGame.downturn[x] == y + 1) {
+						if (downturnPattern == "solid") {
+							solGame.downturn[x]--;
+						} else {
+							solGame.downturn[x] = Math.max(solGame.downturn[x] - 2,0);
+						}
+						
+						newInner = solGame.tableau[x][y].innerCode();
+						newTitle = solGame.tableau[x][y].nameParse();
+							
+						if (newInner != searchElement.innerHTML || forceRender) {
+							searchElement.innerHTML = newInner;
+							searchElement.title = newTitle;
+						}
+					}
 				}
 			}
 		}
@@ -817,8 +855,7 @@ function resizeHeight() {
 		
 		if (cmdPanel) {
 			if (!stockPile || foundationPool ||
-				filepath.search("/games/scorpion") >= 0 || filepath.search("/games/trillium") >= 0 ||
-				filepath.search("/games/tripeaks") >= 0) {
+				filepath.search("/games/scorpion") >= 0 || filepath.search("/games/trillium") >= 0) {
 				maxHeight = document.getElementById("tableau").style.maxHeight;
 				commandOffset = 71 + Math.ceil(bannerHeight/10) + helpPanel.offsetHeight;
 				
@@ -1056,14 +1093,14 @@ function cloneSingleArray(orgArray) {
 // Game object
 function gameObj(source) {
 	if (source == null) {
-		this.tableau        = emptyDoubleArray(49,312);
+		this.tableau        = emptyDoubleArray(49,324);
 		this.height         = emptySingleArray(49,0);
 		this.prevHeight     = emptySingleArray(49,0);
 		this.downturn       = emptySingleArray(49,0);
-		this.obstructed     = emptyDoubleArray(49,104);
+		this.obstructed     = emptyDoubleArray(49,324);
 		this.foundationPile = emptySingleArray(24,null);
 		this.reserveSlot    = emptySingleArray(48,null);
-		this.stockPile      = emptySingleArray(311,null);
+		this.stockPile      = emptySingleArray(323,null);
 		this.casualScore    = 0;
 		this.moneyScore     = null;
 		this.stockRemain    = 0;

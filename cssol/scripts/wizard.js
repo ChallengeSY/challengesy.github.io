@@ -17,6 +17,7 @@ var reserveFacedown = false;
 var freeSpaceMult = 2;
 var mountainWidth = 0;
 var shiftTopRow = false;
+var heightLimit = Infinity;
 seriesPassword = "";
 
 function setupGame() {
@@ -271,16 +272,43 @@ function setupGame() {
 		topPadding = topPadding + 140;
 	}
 	
+	heightLimit = Math.min(heightLimit, maxScore);
+	
 	// Create tableau
 	if (tableauWidth > 0) {
-		for (var y = 0; y < maxScore; y++) {
-			for (var x = 0; x < tableauWidth; x++) {
-				leftPos = x * COLUMN_WIDTH;
-				topPos = y * FANNING_Y + topPadding;
-				
-				createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
-				autoAddEvents(divFrag);
-				tableauPanel.appendChild(divFrag);
+		if (tableauShape >= 3) {
+			// Compute the total width, based on the number of "peaks". A pure pyramid has just 1 peak
+			mountainWidth = tableauDepth*tableauWidth - (tableauWidth-1);
+			shiftTopRow = (tableauDepth % 2 == 0);
+			rectangularTableau = false;
+			heightLimit = tableauDepth;
+			
+			// Hexagonal grid-- Used by Mountain tableaux
+			for (var y = 0; y < heightLimit; y++) {
+				for (var x = 0; x < mountainWidth; x++) {
+					if (y % 2 == (shiftTopRow ? 0 : 1)) {
+						leftPos = (x + 0.5) * COLUMN_WIDTH;
+					} else {
+						leftPos = x * COLUMN_WIDTH;
+					}
+					topPos = y * FANNING_Y + topPadding;
+					
+					createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
+					autoAddEvents(divFrag);
+					tableauPanel.appendChild(divFrag);
+				}
+			}
+		} else {
+			// Square grid-- used by Rectangular and Trapazoidal tableaux
+			for (var y = 0; y < heightLimit; y++) {
+				for (var x = 0; x < tableauWidth; x++) {
+					leftPos = x * COLUMN_WIDTH;
+					topPos = y * FANNING_Y + topPadding;
+					
+					createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
+					autoAddEvents(divFrag);
+					tableauPanel.appendChild(divFrag);
+				}
 			}
 		}
 	}
@@ -575,7 +603,11 @@ function playWaste(event) {
 			selectX = -1;
 		}
 	} else {
-		updateStatus("You may not interact with the waste pile while you have a selection")
+		updateStatus("Invalid move. No building on the waste pile.");
+		deselectAll();
+		
+		selectDepth = 0;
+		selectX = -1;
 	}
 }
 
@@ -700,6 +732,10 @@ function buildCheck(objA, objB, auxConn) {
 					outcome = true;
 				}
 				buildTxt = "Build down regardless of suit.";
+				break;
+			case "sameRank":
+				outcome = (rankValue[getRank(objA)] == rankValue[getRank(objB)]);
+				buildTxt = "Build by same rank.";
 				break;
 		}
 		
@@ -830,12 +866,23 @@ function endingCheck() {
 					}
 				}
 			}
-
-			for (var a = 0; a < tableauWidth; a++) {
-				if (solGame.height[a] >= 0) {
-					if (buildCheck(solGame.tableau[a][solGame.height[a]],solGame.stockPile[solGame.wasteSize])) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+			
+			if (tableauShape == 3) {
+				for (var y = 0; y < tableauDepth; y++) {
+					for (var x = 0; x < mountainWidth; x++) {
+						if (solGame.tableau[x][y] && !solGame.obstructed[x][y] && buildCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
+							movesPossible[0]++;
+							movesPossible[1]++;
+						}
+					}
+				}
+			} else {
+				for (var a = 0; a < tableauWidth; a++) {
+					if (solGame.height[a] >= 0) {
+						if (buildCheck(solGame.tableau[a][solGame.height[a]],solGame.stockPile[solGame.wasteSize])) {
+							movesPossible[0]++;
+							movesPossible[1]++;
+						}
 					}
 				}
 			}
@@ -857,14 +904,52 @@ function endingCheck() {
 					}
 				}
 			}
-
-			for (var x = 0; x < tableauWidth; x++) {
-				for (var dx = 0; dx < tableauWidth; dx++) {
-					if (x != dx && solGame.height[x] >= 0 && solGame.height[dx] >= 0) {
-						if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[dx][solGame.height[dx]])) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+			
+			if (tableauShape == 3) {
+				for (var y = 0; y < tableauDepth; y++) {
+					for (var x = 0; x < mountainWidth; x++) {
+						if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
+							if ((scoringModel == "pairAdd13" && solGame.tableau[x][y].rank == "King") ||
+								(scoringModel == "pairAdd15" && solGame.tableau[x][y].rank == "Ace")) {
+								movesPossible[0]++;
+								movesPossible[1]++;
+							} else {
+								for (var dy = 0; dy < tableauDepth; dy++) {
+									for (var dx = 0; dx < mountainWidth; dx++) {
+										if (solGame.tableau[dx][dy] && !solGame.obstructed[dx][dy] && (x != dx || y != dy) && pairCheck(solGame.tableau[x][y],solGame.tableau[dx][dy])) {
+											movesPossible[0]++;
+											movesPossible[1]++;
+										}
+									}
+								}
+							}
+							
+							if (solGame.wasteSize >= 0 && pairCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
+								movesPossible[0]++;
+								movesPossible[1]++;
+							}
 						}
+					}
+				}
+			} else {
+				for (var x = 0; x < tableauWidth; x++) {
+					if (solGame.tableau[x][solGame.height[x]] && 
+						((scoringModel == "pairAdd13" && solGame.tableau[x][solGame.height[x]].rank == "King") ||
+						(scoringModel == "pairAdd15" && solGame.tableau[x][solGame.height[x]].rank == "Ace"))) {
+						movesPossible[0]++;
+						movesPossible[1]++;
+					} else {
+						for (var dx = 0; dx < tableauWidth; dx++) {
+							if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[dx][solGame.height[dx]])) {
+								movesPossible[0]++;
+								movesPossible[1]++;
+							}
+						}
+					}
+							
+					if (solGame.wasteSize >= 0 && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
+						movesPossible[0]++;
+						movesPossible[1]++;
 					}
 				}
 			}
@@ -879,7 +964,7 @@ function endingCheck() {
 				} else if (!reserveTerrace && (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1))) {
 					for (var dx = 0; dx < tableauWidth; dx++) {
 						if (solGame.height[dx] >= 0) {
-							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r])) {
+							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[x] + 1 < heightLimit) {
 								movesPossible[0]++;
 								movesPossible[1]++;
 							}
@@ -903,7 +988,7 @@ function endingCheck() {
 			if (solGame.wasteSize >= 0) {
 				for (var w = 0; w < tableauWidth; w++) {
 					if (solGame.height[w] >= 0) {
-						if (buildCheck(solGame.tableau[w][solGame.height[w]],solGame.stockPile[solGame.wasteSize])) {
+						if (buildCheck(solGame.tableau[w][solGame.height[w]],solGame.stockPile[solGame.wasteSize]) && solGame.height[x] + 1 < heightLimit) {
 							movesPossible[0]++;
 							movesPossible[1]++;
 						}
@@ -931,7 +1016,7 @@ function endingCheck() {
 								for (var dx = 0; dx < tableauWidth; dx++) {
 									if (x != dx) {
 										if (solGame.height[dx] >= 0) {
-											if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.tableau[x][y])) {
+											if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.tableau[x][y]) && solGame.height[x] + solGame.height[dx]-y + 1 < heightLimit) {
 												movesPossible[0]++;
 												
 												if (((solGame.height[x] == 0 && emptyPileRefills != "anyCard") ||
@@ -985,6 +1070,7 @@ function endingCheck() {
 		} else if (movesPossible[0] <= 1 && solGame.totalMoves > 0) {
 			updateStatus("Tension is brewing...");
 		}
+		console.log(movesPossible[0]+" move(s) possible. ("+movesPossible[1]+" unique)");
 	}
 }
 
@@ -1116,11 +1202,8 @@ function playCard(event) {
 			} else {
 				updateStatus("Invalid move. Empty tableau piles may be filled only by a " + finalRank);
 			}
-			for (var z = 0; z <= selectDepth; z++) {
-				yRef = solGame.height[selectX] - selectDepth + z;
-				selectionRef = document.getElementById("x" + selectX + "y" + yRef);
-				deselectCard(selectionRef);
-			}
+			deselectAll();
+			
 			selectDepth = 0;
 		}
 		
@@ -1132,7 +1215,7 @@ function playCard(event) {
 					updateStatus("The game has already ended!");
 				}
 			} else if (y >= 0) {
-				if (y < solGame.height[x]) {
+				if (tableauShape == 3 && solGame.obstructed[x][y] || (tableauShape < 2 && y < solGame.height[x])) {
 					updateStatus("Only fully exposed cards are playable.");
 				} else if (buildCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
 					recordMove();
@@ -1161,6 +1244,35 @@ function playCard(event) {
 				} else {
 					updateStatus("Invalid move. " + buildTxt);
 				}
+			}
+		} else if (tableauShape == 3) {
+			if (tableauShape == 3 && solGame.obstructed[x][y]) {
+				updateStatus("Only fully exposed cards are playable.");
+				event.preventDefault();
+				event.stopPropagation();
+			} else if (solGame.tableau[x][y].rank == "10" && scoringModel == "pairAdd10butSelf") {
+				updateStatus("This card has no valid mates!");
+				event.preventDefault();
+				event.stopPropagation();
+			} else if (solGame.tableau[x][y].rank == "King" && scoringModel == "pairAdd13") {
+				recordMove();
+				solGame.tableau[x][y] = null;
+				solGame.casualScore++;
+				
+				playSound(scoreCard);
+				renderPlayarea();
+				endingCheck();
+			} else if (solGame.tableau[x][y].rank == "Ace" && scoringModel == "pairAdd15") {
+				recordMove();
+				solGame.tableau[x][y] = null;
+				solGame.casualScore++;
+				
+				playSound(scoreCard);
+				renderPlayarea();
+				endingCheck();
+			} else {
+				selectX = x;
+				selectCard(divRef);
 			}
 		} else {
 			var freeSpace, spaceNeeded;
@@ -1200,6 +1312,7 @@ function playCard(event) {
 				selectDepth = 0;
 				selectX = -1;
 				event.preventDefault();
+				event.stopPropagation();
 			} else if (solGame.tableau[x][y].rank == "King" && scoringModel == "pairAdd13") {
 				recordMove();
 				solGame.tableau[x][y] = null;
@@ -1326,6 +1439,9 @@ function playCard(event) {
 			playSound(scoreCard);
 			renderPlayarea();
 			endingCheck();
+		} else if (solGame.height[x] + 1 >= heightLimit) {
+			updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
+			deselectCard(selectionRef);
 		} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
 			recordMove();
 			solGame.height[x]++;
@@ -1358,6 +1474,9 @@ function playCard(event) {
 		} else if (reserveTerrace) {
 			updateStatus("Invalid move. No building onto the tableau from the reserve pool");
 			deselectCard(selectionRef);
+		} else if (solGame.height[x] + 1 >= heightLimit) {
+			updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
+			deselectCard(selectionRef);
 		} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.reserveSlot[selectX-reserveStart])) {
 			recordMove();
 			solGame.height[x]++;
@@ -1387,6 +1506,9 @@ function playCard(event) {
 		playSound(scoreCard);
 		renderPlayarea();
 		endingCheck();
+	} else if (!pairingGame && solGame.height[x] + selectDepth + 1 >= heightLimit) {
+		updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
+		deselectCard(selectionRef);
 	} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]-selectDepth])) {
 		recordMove();
 		for (var z = 0; z <= selectDepth; z++) {
@@ -1403,11 +1525,8 @@ function playCard(event) {
 		endingCheck();
 	} else {
 		updateStatus("Invalid move. " + buildTxt);
-		for (var z = 0; z <= selectDepth; z++) {
-			yRef = solGame.height[selectX] - selectDepth + z;
-			selectionRef = document.getElementById("x" + selectX + "y" + yRef);
-			deselectCard(selectionRef);
-		}
+		deselectAll();
+		
 		selectDepth = 0;
 		selectX = -1;
 	}
@@ -1472,6 +1591,8 @@ function newGame(greetings, newSeed) {
 			}
 		}
 		
+		var cardCapacity = wizardDecks*(52+totalJokers);
+		
 		//Empties out the foundation piles
 		for (var i = 0; i < wizardDecks * 4; i++) {
 			solGame.foundationPile[i] = null;
@@ -1510,7 +1631,7 @@ function newGame(greetings, newSeed) {
 					}
 				}
 			} else {
-				if (cardsDealt < wizardDecks*52 && i < prefilledReserve) {
+				if (cardsDealt < cardCapacity && i < prefilledReserve) {
 					newCard = assignSeedCard();
 					while (startingCards >= 4 && newCard.rank == baseRank) {
 						solGame.foundationPile[acesFound] = newCard;
@@ -1530,11 +1651,36 @@ function newGame(greetings, newSeed) {
 		downturnLoop = downturnDepth.length;
 
 		// Sets up the tableau
-		if (tableauStructure) {
+		if (tableauShape == 3) {
+			var repeatX = tableauDepth - 1;
+			
+			//Mountain tableau - So called because the cards all share a single base at start
+			for (var y = 0; y < tableauDepth; y++) {
+				var minX = Math.ceil((tableauDepth - y) / 2) - 1;
+				var maxX = minX + y;
+				
+				for (var x = 0; x < mountainWidth; x++) {
+					if (cardsDealt < cardCapacity && (x % repeatX) >= minX && (x % repeatX) <= maxX && x < mountainWidth - (y < tableauDepth-1 ? 1 : 0)) {
+						newCard = assignSeedCard();
+						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
+							solGame.foundationPile[acesFound] = newCard;
+							solGame.casualScore++;
+
+							acesFound++;
+							newCard = assignSeedCard();
+						}
+					
+						solGame.tableau[x][y] = newCard;
+						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
+						solGame.obstructed[x][y] = (y < tableauDepth-1);
+					}
+				}
+			}
+		} else if (tableauStructure) {
 			//Custom tableau (the Override field was valid)
 			for (var y = 0; y < tableauDepth; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
-					if (cardsDealt < wizardDecks*52 && y < tableauStructure[x]) {
+					if (cardsDealt < cardCapacity && y < tableauStructure[x]) {
 						newCard = assignSeedCard();
 						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
 							solGame.foundationPile[acesFound] = newCard;
@@ -1557,7 +1703,7 @@ function newGame(greetings, newSeed) {
 
 				for (var y = 1; y < 7; y++) {
 					for (var x = 0; x < 8; x++) {
-						if (cardsDealt < wizardDecks*52) {
+						if (cardsDealt < cardCapacity) {
 							testCard = assignSeedCard();
 							while (testCard && (getRank(testCard) <= Math.ceil(tableauWidth/4/wizardDecks)) && cardsDealt <= wizardDecks*52) {
 								solGame.tableau[handicap][0] = testCard;
@@ -1565,7 +1711,7 @@ function newGame(greetings, newSeed) {
 								handicap++;
 							}
 							
-							if (testCard && cardsDealt <= wizardDecks*52) {
+							if (testCard && cardsDealt <= wizardDecks*(52+totalJokers)) {
 								solGame.tableau[x][y] = testCard;
 								solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 							}
@@ -1576,7 +1722,7 @@ function newGame(greetings, newSeed) {
 				// Regular dealing
 				for (var y = 0; y < tableauDepth; y++) {
 					for (var x = 0; x < tableauWidth; x++) {
-						if (cardsDealt < wizardDecks*52) {
+						if (cardsDealt < cardCapacity) {
 							newCard = assignSeedCard();
 							while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
 								solGame.foundationPile[acesFound] = newCard;
@@ -1596,7 +1742,7 @@ function newGame(greetings, newSeed) {
 			//Triangular/Trapazoidal tableau
 			for (var y = 0; y < tableauWidth+tableauDepth; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
-					if (cardsDealt < wizardDecks*52 && y <= x + tableauDepth) {
+					if (cardsDealt < wizardDecks*(52+totalJokers) && y <= x + tableauDepth) {
 						newCard = assignSeedCard();
 						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
 							solGame.foundationPile[acesFound] = newCard;
@@ -1649,7 +1795,7 @@ function newGame(greetings, newSeed) {
 		}
 		
 		//Empties out the waste pile and create a stock pile
-		solGame.stockRemain = wizardDecks * (52 + totalJokers) - cardsDealt;
+		solGame.stockRemain = cardCapacity - cardsDealt;
 		solGame.wasteSize = -1;
 		if (golfGame) {
 			if (solGame.stockRemain > 0) {
@@ -1690,7 +1836,7 @@ function newGame(greetings, newSeed) {
 				}
 			}
 			
-			cardsDealt = wizardDecks * 52 - solGame.stockRemain - modifyCount;
+			cardsDealt = cardCapacity - solGame.stockRemain - modifyCount;
 		}
 		
 		renderPlayarea();
@@ -1762,6 +1908,9 @@ function newGame(greetings, newSeed) {
 				case "kingAlbert":
 					title = "King Albert Solitaire";
 					break;
+				case "kingTut":
+					title = "King Tut Solitaire";
+					break;
 				case "klondike3s":
 					title = "Klondike by Threes";
 					break;
@@ -1808,6 +1957,9 @@ function newGame(greetings, newSeed) {
 					break;
 				case "thievesEgypt":
 					title = "Thieves of Egypt";
+					break;
+				case "tripeaks":
+					title = "TriPeaks Solitaire";
 					break;
 				case "wizard":
 					title = "Solitaire Wizard";
