@@ -979,7 +979,7 @@ function endingCheck() {
 				} else if (!reserveTerrace && (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1))) {
 					for (var dx = 0; dx < tableauWidth; dx++) {
 						if (solGame.height[dx] >= 0) {
-							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[x] + 1 < heightLimit) {
+							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[dx] + 1 < heightLimit) {
 								movesPossible[0]++;
 								movesPossible[1]++;
 							}
@@ -1003,7 +1003,7 @@ function endingCheck() {
 			if (solGame.wasteSize >= 0) {
 				for (var w = 0; w < tableauWidth; w++) {
 					if (solGame.height[w] >= 0) {
-						if (buildCheck(solGame.tableau[w][solGame.height[w]],solGame.stockPile[solGame.wasteSize]) && solGame.height[x] + 1 < heightLimit) {
+						if (buildCheck(solGame.tableau[w][solGame.height[w]],solGame.stockPile[solGame.wasteSize]) && solGame.height[w] + 1 < heightLimit) {
 							movesPossible[0]++;
 							movesPossible[1]++;
 						}
@@ -1091,8 +1091,11 @@ function endingCheck() {
 
 //Check the waste to see if additional moves can be done post-redeal
 function validateWaste() {
-	var submoves = 0;
 	var checkCard = wasteDealBy - 1;
+	
+	if (dynamicDealCt) {
+		return true;
+	}
 	
 	for (var g = 0; g < solGame.wasteSize; g++) {
 		if (g % wasteDealBy == wasteDealBy - 1 || g == solGame.wasteSize) {
@@ -1105,7 +1108,7 @@ function validateWaste() {
 						for (var x = 0; x < mountainWidth; x++) {
 							if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
 								if (pairCheck(solGame.tableau[x][y],solGame.stockPile[g])) {
-									submoves++;
+									return true;
 								}
 							}
 						}
@@ -1113,7 +1116,7 @@ function validateWaste() {
 				} else {
 					for (var x = 0; x < tableauWidth; x++) {
 						if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[g])) {
-							submoves++;
+							return true;
 						}
 					}
 				}
@@ -1121,17 +1124,23 @@ function validateWaste() {
 				for (var x = 0; x < tableauWidth; x++) {
 					if (solGame.height[x] >= 0) {
 						if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[g]) && solGame.height[x] + 1 < heightLimit) {
-							submoves++;
+							return true;
 						}
 					} else if (emptyPileRefills == "finalRank" && solGame.stockPile[g].rank == finalRank) {
-						submoves++;
+						return true;
+					}
+				}
+				
+				for (var f = 0; f < wizardDecks*4; f++) {
+					if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[g])) {
+						return true;
 					}
 				}
 			}
 		}
 	}
 	
-	return (submoves > 0);
+	return false;
 }
 
 // Validates the selected (or theoretical) stack for a potential King-Ace combo
