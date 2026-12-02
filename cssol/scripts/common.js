@@ -424,7 +424,7 @@ function renderPlayarea() {
 			if (searchElement && (y <= solGame.height[x] + 2 || y <= solGame.prevHeight[x] + 2 ||
 				y == 0 || solGame.tableau[x][y] || !rectangularTableau || forceRender)) {
 				if (solGame.tableau[x][y]) {
-					renderDiv(searchElement,"play" + (solGame.tableau[x][y].deckID % 6));
+					renderDiv(searchElement,"play" + (solGame.tableau[x][y].deckID % 12));
 					
 					if (y < solGame.downturn[x] &&
 						(downturnPattern == "solid" || downturnPattern == "odd" && y % 2 == 0 || downturnPattern == "even" && y % 2 == 1)) {
@@ -547,7 +547,7 @@ function renderPlayarea() {
 					newTitle = solGame.reserveSlot[i].nameParse();
 					renderDiv(searchElement, "card");
 				} else {
-					renderDiv(searchElement, "play" + (solGame.reserveSlot[i].deckID % 6));
+					renderDiv(searchElement, "play" + (solGame.reserveSlot[i].deckID % 12));
 					
 					newInner = "";
 					newTitle = "Face-down card";
@@ -586,10 +586,10 @@ function renderPlayarea() {
 				var backID = 0;
 				
 				if (checkWaste && traditionalStock) {
-					backID = solGame.stockPile[solGame.wasteSize+1].deckID % 6;
+					backID = solGame.stockPile[solGame.wasteSize+1].deckID % 12;
 				} else {
 					var nextCard = checkNextCard();
-					backID = nextCard.deckID % 6;
+					backID = nextCard.deckID % 12;
 				}
 				
 				if (solGame.stockRemain > (2+wizardDecks)*(i+1)) {

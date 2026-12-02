@@ -17,8 +17,8 @@ function setupCards() {
 		tableauPanel.appendChild(divFrag);
 	}
 
-	for (var b = 0; b < 6; b++) {
-		createDivFrag("back"+b,(7 + b) * COLUMN_WIDTH,4 * 140,0);
+	for (var b = 0; b < 12; b++) {
+		createDivFrag("back"+b,(2 + b) * COLUMN_WIDTH,4 * 140,0);
 		divFrag.style.cursor = "default";
 		divFrag.className = "card";
 		innerFrag = document.createElement("div");

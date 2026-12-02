@@ -52,6 +52,30 @@
   background-image: url("../gfx/backOrange.png");
 }
 
+.back6 {
+  background-image: url("../gfx/backAzure.png");
+}
+
+.back7 {
+  background-image: url("../gfx/backLime.png");
+}
+
+.back8 {
+  background-image: url("../gfx/backIndigo.png");
+}
+
+.back9 {
+  background-image: url("../gfx/backCyan.png");
+}
+
+.back10 {
+  background-image: url("../gfx/backTurquoise.png");
+}
+
+.back11 {
+  background-image: url("../gfx/backPink.png");
+}
+
 .backstack {
   background: #808080;
 }

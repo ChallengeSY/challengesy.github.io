@@ -195,7 +195,7 @@
 		function cycleCardbacks() {
 			findObj = document.getElementById("back-1");
 			if (findObj && findObj.checked) {
-				backId = (backId + 1) % 6;
+				backId = (backId + 1) % 12;
 				
 				findObj = document.getElementById("backSample");
 				if (findObj) {
@@ -216,7 +216,7 @@
 				}
 			}
 			
-			for (b = -1; b <= 6; b++) {
+			for (b = -1; b <= 12; b++) {
 				findObj = document.getElementById("back"+b);
 				if (findObj && findObj.checked) {
 					applyConfig('cardback',b);
@@ -296,6 +296,12 @@
 <input type="radio" id="back4" name="cardback" oninput="applyConfig('cardback',4);" /><label for="back4">Purple</label>
 <input type="radio" id="back5" name="cardback" oninput="applyConfig('cardback',5);" /><label for="back5">Green</label>
 <input type="radio" id="back6" name="cardback" oninput="applyConfig('cardback',6);" /><label for="back6">Orange</label>
+<input type="radio" id="back7" name="cardback" oninput="applyConfig('cardback',7);" /><label for="back7">Azure</label>
+<input type="radio" id="back8" name="cardback" oninput="applyConfig('cardback',8);" /><label for="back8">Turquoise</label>
+<input type="radio" id="back9" name="cardback" oninput="applyConfig('cardback',9);" /><label for="back9">Indigo</label>
+<input type="radio" id="back10" name="cardback" oninput="applyConfig('cardback',10);" /><label for="back10">Cyan</label>
+<input type="radio" id="back11" name="cardback" oninput="applyConfig('cardback',11);" /><label for="back11">Lime</label>
+<input type="radio" id="back12" name="cardback" oninput="applyConfig('cardback',12);" /><label for="back12">Pink</label>
 </fieldset>
 
 <fieldset>
