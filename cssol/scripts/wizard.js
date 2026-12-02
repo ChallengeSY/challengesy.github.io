@@ -815,7 +815,6 @@ function pairCheck(objA, objB, auxConn) {
 }
 
 // Check for victory conditions and available moves
-
 function endingCheck() {
 	if (solGame.casualScore >= maxScore) {
 		gameWon();
@@ -823,9 +822,17 @@ function endingCheck() {
 		var movesPossible = [0, 0];
 		var moveCap = 1;
 		var checkAux = null;
-		if ((solGame.stockRemain > 0 || (solGame.redeals > 0 && solGame.wasteSize > 0)) && stockDealTo >= 0) {
+		if (solGame.stockRemain > 0 && stockDealTo >= 0) {
+			// Stock is not empty; count it as a legal move whenever manual dealing is enabled
 			movesPossible[0]++;
 			movesPossible[1]++;
+		} else if (solGame.redeals > 0 && solGame.wasteSize > 0) {
+			// Check the waste pile. If no new unique moves are possible, treat redeals as a "duplicate" move
+			movesPossible[0]++;
+			
+			if (validateWaste()) {
+				movesPossible[1]++;
+			}
 		}
 		
 		for (var b = 0; b < tableauWidth; b++) {
@@ -953,6 +960,14 @@ function endingCheck() {
 					}
 				}
 			}
+			
+			if (solGame.wasteSize >= 0) {
+				if ((scoringModel == "pairAdd13" && solGame.stockPile[solGame.wasteSize].rank == "King") ||
+					(scoringModel == "pairAdd15" && solGame.stockPile[solGame.wasteSize].rank == "Ace")) {
+					movesPossible[0]++;
+					movesPossible[1]++;
+				}
+			}
 		} else {
 			for (var r = 0; r < 49; r++) {
 				if (solGame.reserveSlot[r] == null) {
@@ -1072,6 +1087,51 @@ function endingCheck() {
 		}
 		console.log(movesPossible[0]+" move(s) possible. ("+movesPossible[1]+" unique)");
 	}
+}
+
+//Check the waste to see if additional moves can be done post-redeal
+function validateWaste() {
+	var submoves = 0;
+	var checkCard = wasteDealBy - 1;
+	
+	for (var g = 0; g < solGame.wasteSize; g++) {
+		if (g % wasteDealBy == wasteDealBy - 1 || g == solGame.wasteSize) {
+			if (pairingGame) {
+				if ((scoringModel == "pairAdd13" && solGame.stockPile[g].rank == "King") ||
+					(scoringModel == "pairAdd15" && solGame.stockPile[g].rank == "Ace")) {
+					submoves++;
+				} else if (tableauShape == 3) {
+					for (var y = 0; y < tableauDepth; y++) {
+						for (var x = 0; x < mountainWidth; x++) {
+							if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
+								if (pairCheck(solGame.tableau[x][y],solGame.stockPile[g])) {
+									submoves++;
+								}
+							}
+						}
+					}
+				} else {
+					for (var x = 0; x < tableauWidth; x++) {
+						if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[g])) {
+							submoves++;
+						}
+					}
+				}
+			} else {
+				for (var x = 0; x < tableauWidth; x++) {
+					if (solGame.height[x] >= 0) {
+						if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[g]) && solGame.height[x] + 1 < heightLimit) {
+							submoves++;
+						}
+					} else if (emptyPileRefills == "finalRank" && solGame.stockPile[g].rank == finalRank) {
+						submoves++;
+					}
+				}
+			}
+		}
+	}
+	
+	return (submoves > 0);
 }
 
 // Validates the selected (or theoretical) stack for a potential King-Ace combo
