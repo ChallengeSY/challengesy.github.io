@@ -22,7 +22,7 @@
 	wizardDecks = parseInt(getParam("decks"));
 	scoringModel = getParam("scoring");
 	var allowAutobuild = true;
-	if (scoringModel == "buildUpSuit" || scoringModel == "buildUpColorAlt") {
+	if (scoringModel == "buildUpSuit" || scoringModel == "buildUpColorAlt" || scoringModel == "buildUpColor" || scoringModel == "buildUpAnySuit") {
 		setBaseRank(getParam("baseRank"));
 		if (baseRank == "") {
 			allowAnyBaseRank = true;
