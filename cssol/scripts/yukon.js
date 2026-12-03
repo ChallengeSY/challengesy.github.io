@@ -28,7 +28,12 @@ function changeDiff(firstTime) {
 	var selected = diffSel.options;
 	
 	if (firstTime) {
-		solGame.difficulty = selected[index].index + 2;
+		if (getParam("diff") != -1 && isFinite(getParam("diff"))) {
+			solGame.difficulty = parseInt(getParam("diff"));
+			diffSel.selectedIndex = solGame.difficulty - 2;
+		} else {
+			solGame.difficulty = selected[index].index + 2;
+		}
 	} else {
 		newGame(false,true);
 		

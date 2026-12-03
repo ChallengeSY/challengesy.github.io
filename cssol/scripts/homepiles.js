@@ -21,6 +21,10 @@ function foundationCheck(objA, objB, reverse) {
 		buildLegal = true;
 	}
 	
+	if (scoringModel.startsWith("buildUp")) {
+		buildFoundString = "Build up foundations ";
+	}
+	
 	if (scoringModel == "buildUpSuit") {
 		if (objA != null && objA.suit == objB.suit) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
@@ -32,7 +36,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 		}
 		
-		buildFoundString = "by suit";
+		buildFoundString += "by suit";
 	} else if (scoringModel == "buildUpColor") {
 		if (objA != null && getColor(objA) == getColor(objB)) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
@@ -44,7 +48,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 		}
 		
-		buildFoundString = "by color";
+		buildFoundString += "by color";
 	} else if (scoringModel == "buildUpColorAlt") {
 		if (objA != null && getColor(objA) != getColor(objB)) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
@@ -56,7 +60,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 		}
 		
-		buildFoundString = "by alternating colors";
+		buildFoundString += "by alternating colors";
 	} else if (scoringModel == "buildUpAnySuit") {
 		if (objA != null) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
@@ -68,10 +72,12 @@ function foundationCheck(objA, objB, reverse) {
 			}
 		}
 		
-		buildFoundString = "regardless of suit";
+		buildFoundString += "regardless of suit";
 	} else {
 		return false;
 	}
+	
+	buildFoundString += " starting with the " + baseRank;
 	
 	if (objA != null && objB.rank == baseRank) {
 		buildLegal = false;
@@ -142,7 +148,7 @@ function playFoundation(event) {
 			renderPlayarea();
 			playSound(scoreCard);
 		} else {
-			updateStatus("Invalid move. Build up foundations "+buildFoundString+" starting with the " + baseRank);
+			updateStatus("Invalid move. "+buildFoundString);
 		}
 		
 		selectX = -1;
@@ -163,7 +169,7 @@ function playFoundation(event) {
 			renderPlayarea();
 			playSound(scoreCard);
 		} else {
-			updateStatus("Invalid move. Build up foundations "+buildFoundString+" starting with the " + baseRank);
+			updateStatus("Invalid move. "+buildFoundString);
 		}
 		
 		selectX = -1;
@@ -189,19 +195,15 @@ function playFoundation(event) {
 			renderPlayarea();
 			
 			if (someMovesInvalid) {
-				updateStatus("Some cards could not be moved to foundation pile. Build up foundations "+buildFoundString+" starting with the " + baseRank);
+				updateStatus("Some cards could not be moved to foundation pile. "+buildFoundString);
 			}
 			playSound(cardDown);
 			playSound(scoreCard);
 			endingCheck();
 		} else {
-			for (var z = 0; z <= selectDepth; z++) {
-				yRef = solGame.height[selectX] - selectDepth + z;
-				selectionRef = document.getElementById("x" + selectX + "y" + yRef);
-				deselectCard(selectionRef);
-			}
+			deselectAll();
 			
-			updateStatus("Invalid move. Build up foundations "+buildFoundString+" starting with the " + baseRank);
+			updateStatus("Invalid move. "+buildFoundString+" starting with the " + baseRank);
 		}
 		
 		selectDepth = 0;

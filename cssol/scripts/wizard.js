@@ -2004,6 +2004,9 @@ function newGame(greetings, newSeed) {
 				case "number12":
 					title = "Number Twelve Solitaire";
 					break;
+				case "rankFile":
+					title = "Rank and File";
+					break;
 				case "relaxedGolf":
 					title = "Relaxed Golf Solitaire";
 					break;

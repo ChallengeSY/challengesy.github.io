@@ -23,17 +23,20 @@ prefilledReserve = 0;
 deckCost = 35;
 
 function changeDiff(firstTime) {
+	var diffSel = document.getElementById("gameDiff");
+	var index = diffSel.selectedIndex;
+	var selected = diffSel.options;
+	
 	if (firstTime) {
-		var index = document.getElementById("gameDiff").selectedIndex;
-		var selected = document.getElementById("gameDiff").options;
-		
-		solGame.difficulty = selected[index].index + 1;
+		if (getParam("diff") != -1 && isFinite(getParam("diff"))) {
+			solGame.difficulty = parseInt(getParam("diff"));
+			diffSel.selectedIndex = solGame.difficulty - 1;
+		} else {
+			solGame.difficulty = selected[index].index + 1;
+		}
 	} else {
 		newGame(false,true);
 		if (solGame.totalMoves == 0) {
-			var index = document.getElementById("gameDiff").selectedIndex;
-			var selected = document.getElementById("gameDiff").options;
-			
 			solGame.difficulty = selected[index].index + 1;
 			updateStatus("Difficulty successfully changed.");
 		} else {
