@@ -36,7 +36,7 @@
 	
 	// Tableau Settings
 	tableauStructure = getParam("tableauOverride");
-	if (tableauStructure != "") {
+	if (tableauStructure != -1 && tableauStructure != "") {
 		tableauStructure = tableauStructure.split("%2C");
 		tableauWidth = tableauStructure.length;
 		tableauShape = -1;
