@@ -295,9 +295,9 @@ function deselectAll() {
 	selectX = -1;
 	selectDepth = 0;
 
-	for (d in selElements) {
-		if (typeof selElements[d].className !== "undefined" && selElements[d].className.endsWith("cardSelected")) {
-			deselectCard(selElements[d--]);
+	for (d = selElements.length-1; d >= 0; d--) {
+		if (typeof selElements[d] !== "undefined" && selElements[d].className.endsWith("cardSelected")) {
+			deselectCard(selElements[d]);
 		}
 	}
 	
