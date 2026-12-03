@@ -11,7 +11,7 @@
 		"<li>If a game goes beyond 20 economic phases, APs simply repeat EPs 19-20 for purposes of economic rolls and fleet launch.</li>",
 		"<li>An AP will try to avoid cosmic storms. Quasars are treated similarly to nebulae. Folds in Space are used as pathfinding permits</li>",
 		"<li>If the AP is about to go beyond Ship Size 2, but Attack or Defense are still at level 0, and this is not the oldest scenario; then one of those is bought instead. Same goes for Ship Size &gt;4, while Attack and Defense are each below level 2</li>",
-		"<li>Missile Boats can be used against them, at least when not playing the oldest scenario. APs treat Jammer exclusively as a counter tech, regardless</li>"],
+		"<li>Missile Boats can be used against them, at least when not playing the oldest scenario. APs treat Jammer exclusively as a counter tech, regardless</li>",
 		"<li>Doomsday Machines are permitted to be used. The <a href=\"javascript:showBox('dmmp')\">MP</a> variant and mechanics are used if this is the case</li></ul>"],
 	"actions":
 		[{
@@ -26,7 +26,8 @@
 	{"heading":"Stardate 2400.3",
 	"commentary":[
 		"While we get on with our home systems, Alien Empires VP has gained a few differences also, on top of the previous bullets:",
-		"<ul><li>AP fleets instantly defeat any space pirates they uncover</li>",
+		"<ul><li>No fleet launches will take place with &lt;12 CP in the Fleet+Expansion banks combined</li>",
+		"<li>AP fleets instantly defeat any space pirates they uncover, but have no benefit from regional maps</li>",
 		"<li>Each mineral acquired by a non-raider AP fleet provide an extra economic roll, instead of a VP. Additionally, there is no limit on extra economic rolls this way, as opposed to a limit of 2 VP from minerals</li>",
 		"<li>The Victory Point quota for the APs is set to a fixed 10 VP, instead of varying by difficulty <i>and</i> number of human players. (As high as 13 VP when playing on Easy alone, or as low as 6 VP when playing a 3-player cooperative scenario on Hard)</li>",
 		"<li>Defense banks are now capped at 50 CP, no matter how many players are working together against the Alien Players. Previously, the cap was at 75 CP when 2 players were working together; and 125 CP when 3 players were working together</li></ul>"],
