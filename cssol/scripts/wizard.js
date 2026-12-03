@@ -826,10 +826,12 @@ function endingCheck() {
 		var movesPossible = [0, 0];
 		var moveCap = 1;
 		var checkAux = null;
-		if (solGame.stockRemain > 0 && stockDealTo >= 0) {
-			// Stock is not empty; count it as a legal move whenever manual dealing is enabled
-			movesPossible[0]++;
-			movesPossible[1]++;
+		if (solGame.stockRemain > 0) {
+			if (stockDealTo >= 0) {
+				// Stock is not empty; count it as a legal move whenever manual dealing is enabled
+				movesPossible[0]++;
+				movesPossible[1]++;
+			}
 		} else if (solGame.redeals > 0 && solGame.wasteSize > 0) {
 			// Check the waste pile. If no new unique moves are possible, treat redeals as a "duplicate" move
 			movesPossible[0]++;
@@ -944,16 +946,17 @@ function endingCheck() {
 				}
 			} else {
 				for (var x = 0; x < tableauWidth; x++) {
-					if (solGame.tableau[x][solGame.height[x]] && 
-						((scoringModel == "pairAdd13" && solGame.tableau[x][solGame.height[x]].rank == "King") ||
-						(scoringModel == "pairAdd15" && solGame.tableau[x][solGame.height[x]].rank == "Ace"))) {
-						movesPossible[0]++;
-						movesPossible[1]++;
-					} else {
-						for (var dx = 0; dx < tableauWidth; dx++) {
-							if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[dx][solGame.height[dx]])) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+					if (solGame.tableau[x][solGame.height[x]]) {
+						if ((scoringModel == "pairAdd13" && solGame.tableau[x][solGame.height[x]].rank == "King") ||
+							(scoringModel == "pairAdd15" && solGame.tableau[x][solGame.height[x]].rank == "Ace")) {
+							movesPossible[0]++;
+							movesPossible[1]++;
+						} else {
+							for (var dx = x+1; dx < tableauWidth; dx++) {
+								if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[dx][solGame.height[dx]])) {
+									movesPossible[0]++;
+									movesPossible[1]++;
+								}
 							}
 						}
 					}
@@ -1637,8 +1640,10 @@ function newGame(greetings, newSeed) {
 		document.getElementById("newGame").disabled = true;
 		document.getElementById("restartGame").disabled = true;
 	} else if (solGame.gameActive) {
-		seedPassword = oldPassword;
-		passField.value = seedPassword;
+		if (passField) {
+			seedPassword = oldPassword;
+			passField.value = seedPassword;
+		}
 	} else {
 		cardsDealt = 0;
 		acesFound = 0;
