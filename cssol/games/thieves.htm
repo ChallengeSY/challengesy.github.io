@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 	<meta name="description" content="JavaScript solitaire games" />
-	<meta name="keywords" content="Golf, Jumbo" />
+	<meta name="keywords" content="Golf, Thieves" />
 	<meta name="author" content="Paul Ruediger" />
 	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 	
-	<title>Jumbo - CSSol</title>
+	<title>Thieves - CSSol</title>
 
 	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
 	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/wizard.js"></script>
-	<script type="text/javascript" src="../scripts/jumbo.js"></script>
+	<script type="text/javascript" src="../scripts/thieves.js"></script>
 </head>
 <body>
 <p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
@@ -25,6 +25,12 @@
 	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
 	&mdash; Score: <span id="casualScore">0</span>
 	<span id="passDisp"><br>Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)"></span>
+	Ruleset: 
+	<select id="gameDiff" class="text" onchange="changeDiff(false)">
+	<option>Relaxed</option>
+	<option selected="selected">Normal</option>
+	<option>Dead King</option>
+	</select>
 	</div>
 	
 	<!-- Playfield elements will be made here -->
@@ -34,7 +40,7 @@
 
 <div id="helpPanel">
 <h2>Instructions</h2>
-<p>Jumbo is a close relative to <a href="golf.htm">Relaxed Golf</a>. They both have a single foundation that builds up and down by rank, allowing King-Ace wraparound. Jumbo also has the perk of introducing 2 jokers into the mixture. These cards serve as <i>any</i> rank (akin to a wildcard), opening up options and also slightly increasing the stock size.</p>
+<p>Thieves is a close relative to <a href="golf.php">Golf</a>. They both have a single foundation that builds up and down by rank, and 3 variants that influence whether King-Ace wrapping is enabled, or whether a regular card can even be placed on a King. Thieves also has the perk of introducing 2 jokers into the mixture. These cards serve as <i>any</i> rank (akin to a wildcard), and one of them can be placed on a King even in a Dead King game.</p>
 
 <p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
 </div>
