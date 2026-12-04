@@ -293,7 +293,7 @@ function setupGame() {
 	
 	// Create tableau
 	if (tableauWidth > 0) {
-		if (tableauShape >= 3) {
+		if (tableauShape == "mount") {
 			// Compute the total width, based on the number of "peaks". A pure pyramid has just 1 peak
 			mountainWidth = tableauDepth*tableauWidth - (tableauWidth-1);
 			shiftTopRow = (tableauDepth % 2 == 0);
@@ -901,7 +901,7 @@ function endingCheck() {
 				}
 			}
 			
-			if (tableauShape == 3) {
+			if (!rectangularTableau) {
 				for (var y = 0; y < tableauDepth; y++) {
 					for (var x = 0; x < mountainWidth; x++) {
 						if (solGame.tableau[x][y] && !solGame.obstructed[x][y] && buildCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
@@ -934,7 +934,7 @@ function endingCheck() {
 					movesPossible[1]++;
 					}
 					
-					if (tableauShape == 3) {
+					if (!rectangularTableau) {
 						for (var dy = 0; dy < tableauDepth; dy++) {
 							for (var dx = 0; dx < tableauWidth; dx++) {
 								if (solGame.tableau[dx][dy] && !solGame.obstructed[dx][dy]) {
@@ -967,7 +967,7 @@ function endingCheck() {
 				}
 			}
 			
-			if (tableauShape == 3) {
+			if (!rectangularTableau) {
 				for (var y = 0; y < tableauDepth; y++) {
 					for (var x = 0; x < mountainWidth; x++) {
 						if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
@@ -1159,7 +1159,7 @@ function validateWaste() {
 				if ((scoringModel == "pairAdd13" && solGame.stockPile[g].rank == "King") ||
 					(scoringModel == "pairAdd15" && solGame.stockPile[g].rank == "Ace")) {
 					submoves++;
-				} else if (tableauShape == 3) {
+				} else if (!rectangularTableau) {
 					for (var y = 0; y < tableauDepth; y++) {
 						for (var x = 0; x < mountainWidth; x++) {
 							if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
@@ -1340,7 +1340,7 @@ function playCard(event) {
 					updateStatus("The game has already ended!");
 				}
 			} else if (y >= 0) {
-				if (tableauShape == 3 && solGame.obstructed[x][y] || (tableauShape < 2 && y < solGame.height[x])) {
+				if (!rectangularTableau && solGame.obstructed[x][y] || (tableauShape < 2 && y < solGame.height[x])) {
 					updateStatus("Only fully exposed cards are playable.");
 				} else if (buildCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
 					recordMove();
@@ -1370,8 +1370,8 @@ function playCard(event) {
 					updateStatus("Invalid move. " + buildTxt);
 				}
 			}
-		} else if (tableauShape == 3) {
-			if (tableauShape == 3 && solGame.obstructed[x][y]) {
+		} else if (!rectangularTableau) {
+			if (solGame.obstructed[x][y]) {
 				updateStatus("Only fully exposed cards are playable.");
 				event.preventDefault();
 				event.stopPropagation();
@@ -1779,7 +1779,7 @@ function newGame(greetings, newSeed) {
 		downturnLoop = downturnDepth.length;
 
 		// Sets up the tableau
-		if (tableauShape == 3) {
+		if (tableauShape == "mount") {
 			var repeatX = tableauDepth - 1;
 			
 			//Mountain tableau - So called because the cards all share a single base at start
@@ -1823,7 +1823,7 @@ function newGame(greetings, newSeed) {
 					}
 				}
 			}
-		} else if (tableauShape == 0) {
+		} else if (tableauShape == "rect") {
 			//Rectangular tableau
 			if (challengeDealing) {
 				// Challenge FreeCell-like dealing

@@ -6,7 +6,7 @@ startingCards = 0;
 
 tableauStructure = null;
 tableauWidth = 6;
-tableauShape = 0;
+tableauShape = "rect";
 tableauDepth = 6;
 
 tableauBuilding = "downAnySuit";

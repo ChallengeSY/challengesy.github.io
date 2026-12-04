@@ -7,7 +7,7 @@ startingCards = 0;
 
 tableauStructure = [1,3,5,7,7,5,3,1];
 tableauWidth = tableauStructure.length;
-tableauShape = -1;
+tableauShape = "rectCust";
 tableauDepth = Math.max(...tableauStructure);
 
 tableauBuilding = "downColorAlt";

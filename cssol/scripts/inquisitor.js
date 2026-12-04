@@ -7,7 +7,7 @@ startingCards = 0;
 
 tableauStructure = null;
 tableauWidth = 10;
-tableauShape = 1;
+tableauShape = "trape";
 tableauDepth = 0;
 
 tableauBuilding = "downSuit";

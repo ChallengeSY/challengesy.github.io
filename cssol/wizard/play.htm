@@ -39,12 +39,12 @@
 	if (tableauStructure != -1 && tableauStructure != "") {
 		tableauStructure = tableauStructure.split("%2C");
 		tableauWidth = tableauStructure.length;
-		tableauShape = -1;
+		tableauShape = "rectCust";
 		tableauDepth = Math.max(...tableauStructure);
 	} else {
 		tableauStructure = null;
 		tableauWidth = Math.min(parseInt(getParam("pilesNum")),49);
-		tableauShape = parseInt(getParam("tableauShape"));
+		tableauShape = getParam("tableauShape");
 		tableauDepth = parseInt(getParam("tableauDepth"));
 	}
 

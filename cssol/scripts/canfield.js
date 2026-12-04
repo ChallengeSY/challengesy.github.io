@@ -8,7 +8,7 @@ startingCards = 1;
 
 tableauStructure = null;
 tableauWidth = 4;
-tableauShape = 0;
+tableauShape = "rect";
 tableauDepth = 1;
 
 tableauBuilding = "downColorAlt";

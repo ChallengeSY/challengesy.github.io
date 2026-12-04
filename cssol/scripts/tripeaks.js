@@ -7,7 +7,7 @@ startingCards = 0;
 
 tableauStructure = null;
 tableauWidth = 3;
-tableauShape = 3;
+tableauShape = "mount";
 tableauDepth = 4;
 
 tableauBuilding = "none";
