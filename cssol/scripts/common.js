@@ -18,6 +18,8 @@ var playHeight = 500;
 var wasteDealBy = 1;
 var useJokers = [0, 0];
 var totalJokers = 0;
+var excludeSuits = [];
+var excludeRanks = [];
 var wasteFanned = false;
 var reverseRender = false;
 var downturnPattern = "solid";
@@ -1145,7 +1147,7 @@ var gameHistory = new Array();
 //solDeck object
 function solDeck(numDecks) {
 
-	this.cards = new Array(numDecks * 52);
+	this.cards = [];
 	var suits = ["Club", "Diamond", "Heart", "Spade"];
 	var ranks = ["Ace", "2", "3", "4", "5", "6", "7", "8", "9",
 		"10", "Jack", "Queen", "King"];
@@ -1159,7 +1161,9 @@ function solDeck(numDecks) {
 	for (var d = 0; d < numDecks; d++) {
 		for (var i = 0; i < 4; i++) {
 			for (var j = 0; j < 13; j++) {
-				this.cards[cardCount++] = new solCard(suits[i], ranks[j], shuffleID);
+				if (excludeRanks.indexOf(ranks[j]) < 0 && excludeSuits.indexOf(suits[i]) < 0) {
+					this.cards[cardCount++] = new solCard(suits[i], ranks[j], shuffleID);
+				}
 			}
 		}
 		for (var k = 0; k < Math.max(...useJokers); k++) {
@@ -1419,14 +1423,17 @@ function jokerInvolved(objA, objB) {
 function shuffleDeck(decks) {
 	passField = document.getElementById("password");
 	bestCasual = 0;
+	var assignCard = 0;
 
 	playDeck.shuffle();
 	seedPassword = "";
 
-	for (var j = 0; j < (52 + totalJokers) * decks; j++) {
-		seedSlot[j] = playDeck.dealCard();
-		seedPassword += seedSlot[j].passValue();
-	}
+	do {
+		seedSlot[assignCard] = playDeck.dealCard();
+		seedPassword += seedSlot[assignCard].passValue();
+		
+		assignCard++;
+	} while (playDeck.cards.length > 0);
 		
 	if (passField) {
 		passField.value = seedPassword;
@@ -1450,7 +1457,7 @@ function readPass(numDecks) {
 		cardCounts[i] = 0;
 	}
 	
-	var maxCards = (52+totalJokers)*numDecks
+	var maxCards = ((13-excludeRanks.length)*(4-excludeSuits.length) + totalJokers)*numDecks;
 	
 	for (var k = 0; k < maxCards; k++) {
 		startChar = k*2;

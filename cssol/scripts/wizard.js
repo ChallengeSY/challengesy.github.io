@@ -184,9 +184,14 @@ function setupGame() {
 			reserveReusable = 0;
 		}
 	} else {
-		calcedReserveWidth = Math.ceil((1 - reserveMultiplier) + Math.max(maxReserve,prefilledReserve) * reserveMultiplier);
+		try {
+			// If reserves are stacked, factor them in
+			calcedReserveWidth = Math.ceil((1 - reserveMultiplier) + (Math.max(maxReserve,prefilledReserve) + Math.max(reserveStacked.length-1,0)*6) * reserveMultiplier);
+		} catch(err) {
+			// Otherwise, factor them out
+			calcedReserveWidth = Math.ceil((1 - reserveMultiplier) + Math.max(maxReserve,prefilledReserve)  * reserveMultiplier);
+		}
 	}
-	
 	
 	calcWidthNeeded = calcedReserveWidth + leftPadding;
 	if (scoringModel != "noneScoreSpider" && !pairingGame) {
@@ -220,8 +225,20 @@ function setupGame() {
 		// Create reserve slots
 		for (var i = 0; i < Math.max(maxReserve,prefilledReserve); i++) {
 			if (stockDealTo < 4) {
-				leftPos = leftPadding * COLUMN_WIDTH + (i * reserveMultiplier * COLUMN_WIDTH);
-				topPos = 0;
+				if (reserveStacked != null && reserveStacked.length > 1) {
+					var k = 0;
+					for (var j = 1; j < reserveStacked.length; j++) {
+						if (i >= reserveStacked[j]) {
+							k += 6;
+						}
+					}
+					
+					leftPos = leftPadding * COLUMN_WIDTH + ((i + k) * reserveMultiplier * COLUMN_WIDTH);
+					topPos = 0;
+				} else {
+					leftPos = leftPadding * COLUMN_WIDTH + (i * reserveMultiplier * COLUMN_WIDTH);
+					topPos = 0;
+				}
 			} else if (stockDealTo == 4) {
 				leftPos = COLUMN_WIDTH * i;
 				topPos = topPadding;
@@ -626,7 +643,11 @@ function buildCheck(objA, objB, auxConn) {
 		} else {
 			switch (scoringModel) {
 				case "golfUpDnAnyNoking":
-					buildTxt = "No building allowed on a King.";
+					if (totalJokers > 0) {
+						buildTxt = "Only a Joker may be placed on a King.";
+					} else {
+						buildTxt = "No building on a King.";
+					}
 					
 					if (getRank(objB) == 13 && !jokerInvolved(objA, objB)) {
 						outcome = false;
@@ -907,9 +928,37 @@ function endingCheck() {
 						movesPossible[1]++;
 					}
 				} else if (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1)) {
-					for (var dx = 0; dx < tableauWidth; dx++) {
-						if (solGame.height[dx] >= 0) {
-							if (pairCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r])) {
+					if ((scoringModel == "pairAdd13" && solGame.reserveSlot[r].rank == "King") ||
+						(scoringModel == "pairAdd15" && solGame.reserveSlot[r].rank == "Ace")) {
+					movesPossible[0]++;
+					movesPossible[1]++;
+					}
+					
+					if (tableauShape == 3) {
+						for (var dy = 0; dy < tableauDepth; dy++) {
+							for (var dx = 0; dx < tableauWidth; dx++) {
+								if (solGame.tableau[dx][dy] && !solGame.obstructed[dx][dy]) {
+									if (pairCheck(solGame.tableau[dx][dy],solGame.reserveSlot[r])) {
+										movesPossible[0]++;
+										movesPossible[1]++;
+									}
+								}
+							}
+						}
+					} else {
+						for (var dx = 0; dx < tableauWidth; dx++) {
+							if (solGame.height[dx] >= 0) {
+								if (pairCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r])) {
+									movesPossible[0]++;
+									movesPossible[1]++;
+								}
+							}
+						}
+					}
+				
+					for (var pr = r+1; pr < 49; pr++) {
+						if (reserveStacked == null || solGame.reserveSlot[pr+1] == null || newSubRestack(pr+1)) {
+							if (pairCheck(solGame.reserveSlot[pr],solGame.reserveSlot[r])) {
 								movesPossible[0]++;
 								movesPossible[1]++;
 							}
@@ -1654,6 +1703,8 @@ function newGame(greetings, newSeed) {
 		}
 		
 		playDeck = new solDeck(wizardDecks);
+		var cardCapacity = playDeck.cards.length;
+		
 		if (newSeed) {
 			shuffleDeck(wizardDecks);
 		} else if (!readPass(wizardDecks)) {
@@ -1669,7 +1720,6 @@ function newGame(greetings, newSeed) {
 			}
 		}
 		
-		var cardCapacity = wizardDecks*(52+totalJokers);
 		
 		//Empties out the foundation piles
 		for (var i = 0; i < wizardDecks * 4; i++) {
@@ -1965,6 +2015,9 @@ function newGame(greetings, newSeed) {
 				case "deadKing":
 					title = "Dead King Golf";
 					break;
+				case "deadKingThieves":
+					title = "Dead King Thieves";
+					break;
 				case "forecell":
 					title = "ForeCell Solitaire";
 					break;
@@ -2009,6 +2062,9 @@ function newGame(greetings, newSeed) {
 					break;
 				case "relaxedGolf":
 					title = "Relaxed Golf Solitaire";
+					break;
+				case "relaxedThieves":
+					title = "Relaxed Thieves Solitaire";
 					break;
 				case "russianSol":
 					title = "Russian Solitaire";

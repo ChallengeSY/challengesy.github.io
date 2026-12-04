@@ -70,8 +70,15 @@
 	if (getParam("dynamicDeal") != -1) {
 		dynamicDealCt = true;
 	}
-	if (getParam("reserveStacked") != -1) {
+	if (getParam("reserveStacks") > 0) {
 		reserveStacked = [0];
+		
+		var divider = Math.ceil(parseInt(getParam("reserveFilled")) / parseInt(getParam("reserveStacks")));
+		
+		for (var i = divider; i < getParam("reserveFilled"); i += divider) {
+			reserveStacked.push(i);
+		}
+		
 		maxReserve = Math.min(parseInt(getParam("reserveSlots")),1);
 	} else {
 		maxReserve = Math.min(parseInt(getParam("reserveSlots")),48);

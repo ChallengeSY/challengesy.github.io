@@ -13,6 +13,7 @@
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/homepiles.js"></script>
 	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../../quickGet.js"></script>
 	<script type="text/javascript" src="../scripts/rushdike.js"></script>
 </head>
 <body>
@@ -27,13 +28,11 @@
 	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
 	&mdash; Score: <span id="casualScore">0</span>
 	<span id="passDisp"><br />Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)" /></span>
-	<span id="invisible" style="display: none">
 	&mdash;
 	<select id="gameDiff" class="text" onchange="changeDiff(false)">
 	<option>Queenie</option>
 	<option selected="selected">Rushdike</option>
 	</select>
-	</span>
 	</div>
 
 	<!-- Playfield elements will be made here -->

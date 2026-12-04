@@ -234,7 +234,7 @@
 		var redealCt = document.forms["solwizard"]["redeals"];
 		var reserveInitial = document.forms["solwizard"]["reserveFilled"];
 		var reserveReuse = document.forms["solwizard"]["reserveSlots"];
-		var reserveStacked = document.forms["solwizard"]["reserveStacked"];
+		var reserveStacks = document.forms["solwizard"]["reserveStacks"];
 
 		unforceOptions(tableauBuilding);
 		unforceOptions(emptyPiles);
@@ -243,7 +243,7 @@
 		redealCt.readOnly = false;
 		reserveInitial.readOnly = false;
 		reserveReuse.readOnly = false;
-		reserveStacked.disabled = false;
+		reserveStacks.readOnly = false;
 		
 		if (scoringModel.selectedIndex >= 4) {
 			baseRank.disabled = true;
@@ -273,7 +273,7 @@
 			forceFinal.checked = false;
 		}
 		
-		if (tableauShape == 2) {
+		if (tableauShape.selectedIndex == 2) {
 			forceOption(emptyPiles, 2);
 			forceValue(autoRefill, 0)
 			computeCost(true);
@@ -321,19 +321,15 @@
 		}
 		
 		if (stockDealTo.selectedIndex == 5) {
-			reserveInitial.value = calcPiles;
-			reserveInitial.readOnly = true;
-			reserveReuse.value = 0;
-			reserveReuse.readOnly = true;
-			reserveStacked.checked = false;
-			reserveStacked.disabled = true;
+			forceValue(reserveInitial,calcPiles);
+			forceValue(reserveReuse,0);
+			forceValue(reserveStacks,calcPiles);
 			
 			computeCost(true);
 		} else if (stockDealTo.selectedIndex == 6) {
-			reserveInitial.value = 0;
-			reserveInitial.readOnly = true;
-			reserveStacked.checked = false;
-			reserveStacked.disabled = true;
+			forceValue(reserveInitial,0);
+			forceValue(reserveReuse,0);
+			forceValue(reserveStacks,0);
 			
 			computeCost(true);
 		}
@@ -538,10 +534,10 @@ Trapdoor will deal the reserve pool to the tableau, then refill it with new card
 </tr>
 <tr>
 <td><b>Reserve Pool</b></td>
-<td><label for="reserveFilled">Initial</label> <input class="text" type="number" name="reserveFilled" id="reserveFilled" size="3" min="0" max="48" value="0" onchange="computeCost(false)" onblur="computeCost(false)" /> / <label for="reserveSlots">Reusable</label> <input class="text" type="number" name="reserveSlots" id="reserveSlots" size="3" min="0" max="48" value="0" /> / <label for="reserveStacked">Stacked</label> <input type="checkbox" name="reserveStacked" id="reserveStacked" value="true" /></td>
+<td><label for="reserveFilled">Initial</label> <input class="text" type="number" name="reserveFilled" id="reserveFilled" size="3" min="0" max="48" value="0" onchange="computeCost(false)" onblur="computeCost(false)" /> / <label for="reserveSlots">Reusable</label> <input class="text" type="number" name="reserveSlots" id="reserveSlots" size="3" min="0" max="48" value="0" /> / <label for="reserveStacks">Stacks</label> <input class="text" type="number" name="reserveStacks" id="reserveStacks" size="3" min="0" max="48" value="0" /></td>
 </tr>
 <tr>
-<td colspan="2" class="helptxt">If stacked, the reserve pool is treated as a series of reserve stacks if dealt from stock. Otherwise, its a single reserve stack.</td>
+<td colspan="2" class="helptxt">If stacks are active, the reserve pool is divided as evenly as possible.</td>
 </tr>
 <tr>
 <td colspan="2" style="text-align: center;">
