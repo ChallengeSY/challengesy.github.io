@@ -57,11 +57,13 @@ function applyDiffSpecs() {
 	switch (solGame.difficulty) {
 		case 1:
 			downturnDepth = [0];
+			tableauBuilding = "downColorAlt";
 
 			baseStatFile = "queenie";
 			break;
 		case 2:
 			downturnDepth = [6];
+			tableauBuilding = "downSuit";
 			
 			baseStatFile = "rushdike";
 			break;
