@@ -1,4 +1,4 @@
-baseStatFile = "jumbo";
+var baseStatFile;
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "golfUpDnAnyWrap";

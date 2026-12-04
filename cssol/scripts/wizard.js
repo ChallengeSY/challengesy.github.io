@@ -2098,6 +2098,9 @@ function newGame(greetings, newSeed) {
 				case "tripeaks":
 					title = "TriPeaks Solitaire";
 					break;
+				case "wish":
+					title = "The Wish";
+					break;
 				case "wizard":
 					title = "Solitaire Wizard";
 					break;
