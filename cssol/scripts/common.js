@@ -2,6 +2,7 @@ var scriptTime = new Date();
 var seedSlot = [];
 var selectX, selectDepth, finishPtr, highestHeight, canFillColumn, seedPassword, oldPassword, cardsDealt;
 var baseStatFile, passField, clockPtr, forceRender, rectangularTableau, divFrag;
+const fieldSel = document.getSelection();
 const reserveStart = 50;
 const COLUMN_WIDTH = 107;
 const FANNING_X = 16;
@@ -289,6 +290,9 @@ function deselectCard(object) {
 	applyClasses(object,newClasses);
 	if (!finishPtr) {
 		playSound(cardDown);
+	}
+	if (fieldSel) {
+		fieldSel.empty();
 	}
 }
 
@@ -754,6 +758,9 @@ function renderPlayarea() {
 		}
 	}
 	updateStatus("&emsp;");
+	if (fieldSel) {
+		fieldSel.empty();
+	}
 }
 
 function renderDiv(workObj, newClass) {
