@@ -1222,8 +1222,6 @@ function validateKAcombo(a, b) {
 
 // Play a card
 function playCard(event) {
-	// event.preventDefault();
-	
 	var divRef, selectionRef, yRef;
 	var baseID, x, y;
 
@@ -1548,6 +1546,8 @@ function playCard(event) {
 
 		selectDepth = 0;
 		selectX = -1;
+		event.preventDefault();
+		event.stopPropagation();
 	} else if (selectX >= 99) {
 		if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
 			recordMove();
@@ -1583,6 +1583,8 @@ function playCard(event) {
 	
 		selectDepth = 0;
 		selectX = -1;
+		event.preventDefault();
+		event.stopPropagation();
 	} else if (selectX >= reserveStart) {
 		if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.reserveSlot[selectX-reserveStart])) {
 			recordMove();
@@ -1618,6 +1620,8 @@ function playCard(event) {
 	
 		selectDepth = 0;
 		selectX = -1;
+		event.preventDefault();
+		event.stopPropagation();
 	} else if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]])) {
 		recordMove();
 		solGame.tableau[x][solGame.height[x]] = null;
@@ -1631,9 +1635,13 @@ function playCard(event) {
 		playSound(scoreCard);
 		renderPlayarea();
 		endingCheck();
+		event.preventDefault();
+		event.stopPropagation();
 	} else if (!pairingGame && solGame.height[x] + selectDepth + 1 >= heightLimit) {
 		updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
 		deselectCard(selectionRef);
+		event.preventDefault();
+		event.stopPropagation();
 	} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]-selectDepth])) {
 		recordMove();
 		for (var z = 0; z <= selectDepth; z++) {
@@ -1648,12 +1656,16 @@ function playCard(event) {
 		playSound(cardDown);
 		renderPlayarea();
 		endingCheck();
+		event.preventDefault();
+		event.stopPropagation();
 	} else {
 		updateStatus("Invalid move. " + buildTxt);
 		deselectAll();
 		
 		selectDepth = 0;
 		selectX = -1;
+		event.preventDefault();
+		event.stopPropagation();
 	}
 }
 

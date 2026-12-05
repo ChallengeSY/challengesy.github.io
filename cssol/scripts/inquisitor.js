@@ -17,7 +17,7 @@ emptyAutoRefills = 0;
 downturnDepth = [0];
 
 stockDealTo = 0;
-wasteDealBy = 1;
+wasteDealBy = 3;
 maxRedeals = 2;
 maxReserve = 0;
 prefilledReserve = 0;
