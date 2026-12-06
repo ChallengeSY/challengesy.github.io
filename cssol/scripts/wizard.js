@@ -143,7 +143,7 @@ function setupGame() {
 	}
 	
 	if (tableauBuilding == "dnUpSuit") {
-		freeSpaceMult = 13;
+		freeSpaceMult = 999;
 	}
 	
 	screenColumns -= leftPadding;
