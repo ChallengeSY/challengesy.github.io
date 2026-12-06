@@ -14,6 +14,7 @@
 	<script type="text/javascript" src="../scripts/reserve.js"></script>
 	<script type="text/javascript" src="../scripts/homepiles.js"></script>
 	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../../quickGet.js"></script>
 	<script type="text/javascript" src="../scripts/canfield.js"></script>
 </head>
 <body>
@@ -28,6 +29,11 @@
 	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
 	&mdash; Score: <span id="casualScore">0</span>
 	<span id="passDisp"><br />Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)" /></span>
+	&mdash;
+	<select id="gameDiff" class="text" onchange="changeDiff(false)">
+	<option>Rainfall</option>
+	<option selected="selected">Canfield</option>
+	</select>
 	</div>
 
 	<!-- Playfield elements will be made here -->
@@ -46,6 +52,9 @@
 <p>When no more plays are possible on the tableau and no more cards can be placed to the foundations, especially from the reserve, one can deal cards from the stock (the undealt cards) three at a time into the waste pile and use these cards to build to the foundations or to the tableau. One can make unlimited redeals as long as there are moves, although Richard Canfield himself restricted the number of times that gamblers could redeal the stock.</p>
 
 <p>The game is won when all cards are placed in the foundations. But as Canfield knew very well, winning this game is unlikely, as one can manage to place an average of five to six cards.</p>
+
+<h3>Ruleset differences</h3>
+<p>Rainfall is an easier variant that allows 1 card to be dealt to waste at a time; at the expense of redeals being reduced to 2.</p>
 
 <p class="footer">Documentation is &copy; <a href="http://en.wikipedia.org">Wikipedia Contributors</a>. Freely distributable under the <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons (BY SA) license 3.0</a></p>
 </div>

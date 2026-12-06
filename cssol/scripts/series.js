@@ -21,7 +21,7 @@ function finishSeriesGame() {
 				}
 			} else {
 				var finalScore = seriesScore + solGame.casualScore * seriesLives;
-				if (seriesSeason == 1) {
+				if (seriesSeason == 1 || seriesSeason == 8) {
 					finalScore -= 20;
 				}
 				

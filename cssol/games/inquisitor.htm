@@ -13,6 +13,7 @@
 	<script type="text/javascript" src="../scripts/common.js"></script>
 	<script type="text/javascript" src="../scripts/homepiles.js"></script>
 	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../../quickGet.js"></script>
 	<script type="text/javascript" src="../scripts/inquisitor.js"></script>
 </head>
 <body>
@@ -27,6 +28,11 @@
 	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
 	&mdash; Score: <span id="casualScore">0</span>
 	<span id="passDisp"><br />Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)" /></span>
+	&mdash;
+	<select id="gameDiff" class="text" onchange="changeDiff(false)">
+	<option>Lady Jane</option>
+	<option selected="selected">Inquisitor</option>
+	</select>
 	</div>
 
 	<!-- Playfield elements will be made here -->
@@ -41,6 +47,9 @@
 <p>Unlike <a href="klondike.php">Klondike</a>, tableau piles are built down by suit. Foundations are still built up by suit. Empty columns may be filled by any card. Builds may be moved.</p>
 
 <p>The stock is dealt 3 cards at a time. The player may go through the stock a maximum of 3 times.</p>
+
+<h3>Ruleset differences</h3>
+<p>Lady Jane is an easier variant that allows building down regardless of suit. In return, the number of redeals is reduced to 1, and that movement is limited to in-suit builds.</p>
 
 <p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
 </div>

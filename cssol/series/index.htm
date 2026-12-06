@@ -20,7 +20,7 @@
 	if (getParam("newSkill") != -1) {
 		seriesGame = 1;
 		seriesDiff = parseInt(getParam("newSkill"));
-		seriesSeason = 7;
+		seriesSeason = 8;
 		if (seriesDiff < 4) {
 			seriesLives = 3;
 		} else {
@@ -42,14 +42,15 @@
 	emptyPileRefills = "finalRank";
 	tableauBuilding = "downColorAlt";
 	tableauMovement = "builds";
-	maxRedeals = 0;
 	deckCost = 52;
-	stockDealTo = 0;
 	forceFinalBottom = false;
 	emptyAutoRefills = 0;
+	tableauShape = "rectCust";
 	
 	// Auxillary Settings
+	stockDealTo = 0;
 	wasteDealBy = 1;
+	maxRedeals = 0;
 	prefilledReserve = 0;
 	maxReserve = 0;
 	
@@ -73,7 +74,7 @@
 				tableauBuilding = "downAnySuit";
 				tableauMovement = "oneCard";
 				maxReserve = 4;
-			} else if (seriesSeason == 5) {
+			} else if (seriesSeason == 5 || seriesSeason == 8) {
 				seriesName = "Westcliff";
 				tableauStructure = [3,3,3,3,3,3,3,3,3,3];
 				downturnDepth = [2];
@@ -127,7 +128,7 @@
 				deckCost = 12;
 				stockDealTo = 1;
 			} else if (seriesSeason == 6) {
-				seriesName = "Black Widow";
+				seriesName = "Spider (Black Widow style)";
 				wizardDecks = 2;
 				tableauStructure = [6,6,6,6,5,5,5,5,5,5];
 				downturnDepth = [5];
@@ -136,6 +137,16 @@
 				emptyPileRefills = "anyCard";
 				stockDealTo = 3;
 				deckCost = 54;
+			} else if (seriesSeason == 8) {
+				seriesName = "Relaxed Thieves";
+				scoringModel = "golfUpDnAnyWrap";
+				tableauStructure = [5,5,5,5,5,5,5];
+				tableauBuilding = "none";
+				tableauMovement = "oneCard";
+				useJokers = [1, 1];
+				emptyPileRefills = "none";
+				stockDealTo = 1;
+				deckCost = 35;
 			}
 			break;
 			
@@ -157,7 +168,7 @@
 				deckCost = 37;
 				emptyAutoRefills = 3;
 			} else if (seriesSeason == 3) {
-				seriesName = "Tarantula";
+				seriesName = "Spider (Tarantula style)";
 				wizardDecks = 2;
 				tableauStructure = [6,6,6,6,5,5,5,5,5,5];
 				downturnDepth = [5];
@@ -198,6 +209,33 @@
 				emptyPileRefills = "none";
 				stockDealTo = 1;
 				deckCost = 35;
+			} else if (seriesSeason == 8) {
+				if (seriesDiff < 2) {
+					seriesName = "Beleaguered Castle";
+					wizardDecks = 1;
+					tableauStructure = [6,6,6,6,6,6,6,6];
+					tableauBuilding = "downAnySuit";
+					tableauMovement = "oneCard";
+					emptyPileRefills = "anyCard";
+					startingCards = 4;
+				} else {
+					seriesName = "the secret game";
+					scoringModel = "pairAdd15";
+					tableauShape = "parallel";
+					tableauWidth = 8;
+					tableauDepth = 4;
+
+					tableauBuilding = "none";
+					tableauMovement = "oneCard";
+					emptyPileRefills = "none";
+					downturnDepth = [3];
+					downturnPattern = "odd";
+					
+					if (seriesDiff < 3) {
+						useJokers = [1, 1];
+					}
+					deckCost = 32;
+				}
 			}
 			break;
 	}
@@ -206,9 +244,10 @@
 		wizardDecks = 0;
 		tableauStructure = [];
 	}
-	tableauWidth = tableauStructure.length;
-	tableauShape = -1;
-	tableauDepth = Math.max(...tableauStructure);
+	if (tableauShape == "rectCust") {
+		tableauWidth = tableauStructure.length;
+		tableauDepth = Math.max(...tableauStructure);
+	}
 
 	allowAutobuild = (scoringModel == "buildUpSuit" || scoringModel == "buildUpColorAlt");
 	</script>
@@ -263,28 +302,27 @@
 	<td class="numeric">1,000</td>
 </tr></tfoot>
 <tbody><tr>
-	<td>Klondike</td>
+	<td>Westcliff</td>
 	<td class="numeric">52</td>
 	<td class="numeric">3</td>
 	<td class="numeric">0</td>
 	<td class="numeric">156</td>
 </tr><tr>
-	<td>Yukon</td>
+	<td>Relaxed Thieves</td>
 	<td class="numeric">52</td>
 	<td class="numeric">4</td>
 	<td class="numeric">128</td>
 	<td class="numeric">336</td>
 </tr><tr>
-	<td>Relaxed Golf</td>
-	<td class="numeric">35</td>
+	<td>Mystery Game</td>
+	<td class="numeric">52</td>
 	<td class="numeric">5</td>
-	<td class="numeric">333</td>
+	<td class="numeric">248</td>
 	<td class="numeric">508</td>
 </tr></tbody>
 </table>
 
 <h3>Skill Levels</h3>
-
 <ol>
 	<li><b>Casual</b>: Simply move onto the next game in the series, whether win or loss. Points are awarded accordingly for non-winning games. No undo penalty</li>
 	<li><b>Regular</b>: Each game must be won before the series can progress. Lives are finite, but are fully replenished with each win. 1 point is deducted per undo</li>

@@ -300,7 +300,29 @@ function setupGame() {
 			rectangularTableau = false;
 			heightLimit = tableauDepth;
 			
-			// Hexagonal grid-- Used by Mountain tableaux
+			// Hexagonal grid-- Used by Mountain and other non-rectangular tableaux
+			for (var y = 0; y < heightLimit; y++) {
+				for (var x = 0; x < mountainWidth; x++) {
+					if (y % 2 == (shiftTopRow ? 0 : 1)) {
+						leftPos = (x + 0.5) * COLUMN_WIDTH;
+					} else {
+						leftPos = x * COLUMN_WIDTH;
+					}
+					topPos = y * FANNING_Y + topPadding;
+					
+					createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
+					autoAddEvents(divFrag);
+					tableauPanel.appendChild(divFrag);
+				}
+			}
+		} else if (tableauShape == "parallel") {
+			// Compute the total width, based on how large a parallelogram would be as it is slanted
+			mountainWidth = tableauWidth + Math.ceil(tableauDepth/2) - 1;
+			shiftTopRow = (tableauDepth % 2 == 0);
+			rectangularTableau = false;
+			heightLimit = tableauDepth;
+			
+			// Hexagonal grid
 			for (var y = 0; y < heightLimit; y++) {
 				for (var x = 0; x < mountainWidth; x++) {
 					if (y % 2 == (shiftTopRow ? 0 : 1)) {
@@ -1549,7 +1571,21 @@ function playCard(event) {
 		event.preventDefault();
 		event.stopPropagation();
 	} else if (selectX >= 99) {
-		if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
+		if (pairingGame && !rectangularTableau && !solGame.obstructed[x][y] && pairCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
+			recordMove();
+			solGame.tableau[x][y] = null;
+			solGame.casualScore++;
+			
+			deleteEntry();
+			if (scoreStockCards) {
+				solGame.casualScore++;
+			}
+			
+			playSound(cardDown);
+			playSound(scoreCard);
+			renderPlayarea();
+			endingCheck();
+		} else if (pairingGame && rectangularTableau && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
 			recordMove();
 			solGame.tableau[x][solGame.height[x]] = null;
 			solGame.height[x]--;
@@ -1586,7 +1622,18 @@ function playCard(event) {
 		event.preventDefault();
 		event.stopPropagation();
 	} else if (selectX >= reserveStart) {
-		if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.reserveSlot[selectX-reserveStart])) {
+		if (pairingGame && !rectangularTableau && !solGame.obstructed[x][y] && pairCheck(solGame.tableau[x][y],solGame.reserveSlot[selectX-reserveStart])) {
+			recordMove();
+			solGame.tableau[x][y] = null;
+			solGame.casualScore++;
+			solGame.reserveSlot[selectX-reserveStart] = null;
+			solGame.casualScore++;
+			
+			playSound(cardDown);
+			playSound(scoreCard);
+			renderPlayarea();
+			endingCheck();
+		} else if (pairingGame && rectangularTableau && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.reserveSlot[selectX-reserveStart])) {
 			recordMove();
 			solGame.tableau[x][solGame.height[x]] = null;
 			solGame.height[x]--;
@@ -1622,7 +1669,20 @@ function playCard(event) {
 		selectX = -1;
 		event.preventDefault();
 		event.stopPropagation();
-	} else if (pairingGame && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]])) {
+	} else if (pairingGame && !rectangularTableau && !solGame.obstructed[x][y] && pairCheck(solGame.tableau[x][y],solGame.tableau[selectX][solGame.height[selectX]])) {
+		recordMove();
+		solGame.tableau[x][y] = null;
+		solGame.casualScore++;
+		solGame.tableau[selectX][solGame.height[selectX]] = null;
+		solGame.casualScore++;
+		
+		playSound(cardDown);
+		playSound(scoreCard);
+		renderPlayarea();
+		endingCheck();
+		event.preventDefault();
+		event.stopPropagation();
+	} else if (pairingGame && rectangularTableau && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]])) {
 		recordMove();
 		solGame.tableau[x][solGame.height[x]] = null;
 		solGame.height[x]--;
@@ -1801,6 +1861,31 @@ function newGame(greetings, newSeed) {
 				
 				for (var x = 0; x < mountainWidth; x++) {
 					if (cardsDealt < cardCapacity && (x % repeatX) >= minX && (x % repeatX) <= maxX && x < mountainWidth - (y < tableauDepth-1 ? 1 : 0)) {
+						newCard = assignSeedCard();
+						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
+							solGame.foundationPile[acesFound] = newCard;
+							solGame.casualScore++;
+
+							acesFound++;
+							newCard = assignSeedCard();
+						}
+					
+						solGame.tableau[x][y] = newCard;
+						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
+						solGame.obstructed[x][y] = (y < tableauDepth-1);
+					}
+				}
+			}
+		} else if (tableauShape == "parallel") {
+			var repeatX = tableauDepth - 1;
+			
+			//Parallelogram tableau - Unique shape that slants what would otherwise be a rectangular tableau
+			for (var y = 0; y < tableauDepth; y++) {
+				var minX = Math.ceil((tableauDepth - y) / 2) - 1;
+				var maxX = minX + tableauWidth;
+				
+				for (var x = minX; x < maxX; x++) {
+					if (cardsDealt < cardCapacity) {
 						newCard = assignSeedCard();
 						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
 							solGame.foundationPile[acesFound] = newCard;
@@ -2057,6 +2142,9 @@ function newGame(greetings, newSeed) {
 				case "klondike3s":
 					title = "Klondike by Threes";
 					break;
+				case "ladyJane":
+					title = "Lady Jane Solitaire";
+					break;
 				case "napoleonExile":
 					title = "Napoleon's Exile";
 					break;
@@ -2068,6 +2156,12 @@ function newGame(greetings, newSeed) {
 					break;
 				case "number12":
 					title = "Number Twelve Solitaire";
+					break;
+				case "parallel14":
+					title = "Parallel XIV";
+					break;
+				case "parallel15":
+					title = "Parallel XV";
 					break;
 				case "rankFile":
 					title = "Rank and File";

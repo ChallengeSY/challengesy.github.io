@@ -1638,6 +1638,13 @@ function saveSeriesFile(gameWon) {
 					winBonus = 168;
 				} else if (seriesSeason == 7) {
 					winBonus = 333;
+				} else if (seriesSeason == 8) {
+					if (seriesDiff < 2) {
+						winBonus = 268;
+						cardsMod = -4;
+					} else {
+						winBonus = 348;
+					}
 				}
 				break;
 		}
