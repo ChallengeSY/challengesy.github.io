@@ -28,6 +28,9 @@
 			allowAnyBaseRank = true;
 		}
 		startingCards = parseInt(getParam("foundationStart"));
+		if (startingCards >= 4) {
+			startingCards *= wizardDecks;
+		}
 	} else {
 		setBaseRank("Ace");
 		startingCards = 0;

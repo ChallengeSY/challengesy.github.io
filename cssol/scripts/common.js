@@ -1419,6 +1419,37 @@ function getRank(object) {
 	}
 }
 
+function distFromBase(object, baseRank, direct) {
+	var ranks = ["Joker", "Ace", "2", "3", "4", "5", "6", "7", "8",
+		"9", "10", "Jack", "Queen", "King"];
+		
+	getRank = [0, 0];
+	
+	for (var i = 0; i < 14; i++) {
+		if (object.rank == ranks[i]) {
+			if (direct > 0) {
+				getRank[0] = i;
+			} else {
+				getRank[1] = i;
+			}
+		}
+		
+		if (baseRank == ranks[i]) {
+			if (direct > 0) {
+				getRank[1] = i;
+			} else {
+				getRank[0] = i;
+			}
+		}
+	}
+	
+	if (getRank[1] > getRank[0]) {
+		return getRank[1] - getRank[0] + 13;
+	} else {
+		return getRank[1] - getRank[0];
+	}
+}
+
 function buildWrap(objA, objB) {
 	return (objA.rank == "Ace" && objB.rank == "King");
 }
@@ -1640,10 +1671,10 @@ function saveSeriesFile(gameWon) {
 					winBonus = 333;
 				} else if (seriesSeason == 8) {
 					if (seriesDiff < 2) {
-						winBonus = 268;
+						winBonus = 336;
 						cardsMod = -4;
 					} else {
-						winBonus = 348;
+						winBonus = 416;
 					}
 				}
 				break;

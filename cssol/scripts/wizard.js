@@ -20,6 +20,10 @@ var shiftTopRow = false;
 var heightLimit = Infinity;
 seriesPassword = "";
 
+var newCard;
+var acesFound = 0;
+var kingsFound = 0;
+
 function setupGame() {
 	var tableauPanel = document.getElementById("tableau");
 	var leftPos, topPos;
@@ -1067,9 +1071,9 @@ function endingCheck() {
 						}
 					}
 					
-					if (scoringModel.startsWith("buildUp") || scoringModel == "buildKASpider") {
+					if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 						for (var f = 0; f < wizardDecks*4; f++) {
-							if (foundationCheck(solGame.foundationPile[f], solGame.reserveSlot[r])) {
+							if (foundationCheck(solGame.foundationPile[f], solGame.reserveSlot[r], f >= wizardDecks*2)) {
 								movesPossible[0]++;
 								movesPossible[1]++;
 							}
@@ -1091,9 +1095,9 @@ function endingCheck() {
 					}
 				}
 				
-				if (scoringModel.startsWith("buildUp") || scoringModel == "buildKASpider") {
+				if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 					for (var f = 0; f < wizardDecks*4; f++) {
-						if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[solGame.wasteSize])) {
+						if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[solGame.wasteSize], f >= wizardDecks*2)) {
 							movesPossible[0]++;
 							movesPossible[1]++;
 						}
@@ -1136,9 +1140,9 @@ function endingCheck() {
 							}
 						}
 						
-						if (scoringModel.startsWith("buildUp") || scoringModel == "buildKASpider") {
+						if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 							for (var f = 0; f < wizardDecks*4; f++) {
-								if (foundationCheck(solGame.foundationPile[f], solGame.tableau[x][solGame.height[x]])) {
+								if (foundationCheck(solGame.foundationPile[f], solGame.tableau[x][solGame.height[x]], f >= wizardDecks*2)) {
 									movesPossible[0]++;
 									movesPossible[1]++;
 									break;
@@ -1729,8 +1733,49 @@ function playCard(event) {
 	}
 }
 
+function loopThruAces() {
+	var workCard = assignSeedCard();
+	if (scoringModel.startsWith("halfNhalf")) {
+		while ((acesFound < startingCards && workCard.rank == baseRank) || (kingsFound < startingCards-wizardDecks*2 && workCard.rank == finalRank)) {
+			if (workCard.rank == baseRank) {
+				if (foundationCheck(solGame.foundationPile[acesFound],workCard,false)) {
+					solGame.foundationPile[acesFound] = workCard;
+					solGame.casualScore++;
+
+					acesFound++;
+					workCard = assignSeedCard();
+				} else {
+					break;
+				}
+			} else {
+				var useIndex = kingsFound + wizardDecks*2;
+				
+				if (foundationCheck(solGame.foundationPile[useIndex],workCard,true)) {
+					solGame.foundationPile[useIndex] = workCard;
+					solGame.casualScore++;
+
+					kingsFound++;
+					workCard = assignSeedCard();
+				} else {
+					break;
+				}
+			}
+		}
+	} else {
+		while (acesFound < startingCards && workCard.rank == baseRank) {
+			solGame.foundationPile[acesFound] = workCard;
+			solGame.casualScore++;
+
+			acesFound++;
+			workCard = assignSeedCard();
+		}
+	}
+	
+	return workCard;
+}
+
 function newGame(greetings, newSeed) {
-	var imgRef, passInvalid, message, newCard, acesFound, downturnLoop;
+	var imgRef, passInvalid, message, downturnLoop;
 	
 	if (newSeed) {
 		message = "Abort this game and start a new game?";
@@ -1768,6 +1813,7 @@ function newGame(greetings, newSeed) {
 	} else {
 		cardsDealt = 0;
 		acesFound = 0;
+		kingsFound = 0;
 		resetInternals();
 		
 		if (baseStatFile == "seriesPlay" && !newSeed) {
@@ -1818,30 +1864,12 @@ function newGame(greetings, newSeed) {
 				
 				for (var j = 0; j < reserveStacked.length; j++) {
 					if (i == reserveStacked[j]) {
-						newCard = assignSeedCard();
-						while (startingCards >= 4 && newCard.rank == baseRank) {
-							solGame.foundationPile[acesFound] = newCard;
-							solGame.casualScore++;
-
-							acesFound++;
-							newCard = assignSeedCard();
-						}
-							
-						solGame.reserveSlot[i] = newCard;
+						solGame.reserveSlot[i] = loopThruAces();
 					}
 				}
 			} else {
 				if (cardsDealt < cardCapacity && i < prefilledReserve) {
-					newCard = assignSeedCard();
-					while (startingCards >= 4 && newCard.rank == baseRank) {
-						solGame.foundationPile[acesFound] = newCard;
-						solGame.casualScore++;
-
-						acesFound++;
-						newCard = assignSeedCard();
-					}
-						
-					solGame.reserveSlot[i] = newCard;
+					solGame.reserveSlot[i] = loopThruAces();
 				} else {
 					solGame.reserveSlot[i] = null;
 				}
@@ -1862,14 +1890,6 @@ function newGame(greetings, newSeed) {
 				for (var x = 0; x < mountainWidth; x++) {
 					if (cardsDealt < cardCapacity && (x % repeatX) >= minX && (x % repeatX) <= maxX && x < mountainWidth - (y < tableauDepth-1 ? 1 : 0)) {
 						newCard = assignSeedCard();
-						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-							solGame.foundationPile[acesFound] = newCard;
-							solGame.casualScore++;
-
-							acesFound++;
-							newCard = assignSeedCard();
-						}
-					
 						solGame.tableau[x][y] = newCard;
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 						solGame.obstructed[x][y] = (y < tableauDepth-1);
@@ -1887,14 +1907,6 @@ function newGame(greetings, newSeed) {
 				for (var x = minX; x < maxX; x++) {
 					if (cardsDealt < cardCapacity) {
 						newCard = assignSeedCard();
-						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-							solGame.foundationPile[acesFound] = newCard;
-							solGame.casualScore++;
-
-							acesFound++;
-							newCard = assignSeedCard();
-						}
-					
 						solGame.tableau[x][y] = newCard;
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 						solGame.obstructed[x][y] = (y < tableauDepth-1);
@@ -1906,16 +1918,7 @@ function newGame(greetings, newSeed) {
 			for (var y = 0; y < tableauDepth; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
 					if (cardsDealt < cardCapacity && y < tableauStructure[x]) {
-						newCard = assignSeedCard();
-						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-							solGame.foundationPile[acesFound] = newCard;
-							solGame.casualScore++;
-
-							acesFound++;
-							newCard = assignSeedCard();
-						}
-					
-						solGame.tableau[x][y] = newCard;
+						solGame.tableau[x][y] = loopThruAces();
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 					}
 				}
@@ -1948,16 +1951,7 @@ function newGame(greetings, newSeed) {
 				for (var y = 0; y < tableauDepth; y++) {
 					for (var x = 0; x < tableauWidth; x++) {
 						if (cardsDealt < cardCapacity) {
-							newCard = assignSeedCard();
-							while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-								solGame.foundationPile[acesFound] = newCard;
-								solGame.casualScore++;
-
-								acesFound++;
-								newCard = assignSeedCard();
-							}
-						
-							solGame.tableau[x][y] = newCard;
+							solGame.tableau[x][y] = loopThruAces();
 							solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 						}
 					}
@@ -1968,16 +1962,7 @@ function newGame(greetings, newSeed) {
 			for (var y = 0; y < tableauWidth+tableauDepth; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
 					if (cardsDealt < wizardDecks*(52+totalJokers) && y <= x + tableauDepth) {
-						newCard = assignSeedCard();
-						while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-							solGame.foundationPile[acesFound] = newCard;
-							solGame.casualScore++;
-
-							acesFound++;
-							newCard = assignSeedCard();
-						}
-					
-						solGame.tableau[x][y] = newCard;
+						solGame.tableau[x][y] = loopThruAces();
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 					}
 				}
@@ -2035,29 +2020,22 @@ function newGame(greetings, newSeed) {
 				solGame.redeals = maxRedeals;
 			}
 			for (var i = 0; i < solGame.stockRemain; i++) {
-				newCard = assignSeedCard();
-				while (startingCards >= 4 && newCard && newCard.rank == baseRank) {
-					solGame.foundationPile[acesFound] = newCard;
-					solGame.casualScore++;
-					solGame.stockRemain--;
-
-					acesFound++;
-					newCard = assignSeedCard();
-				}
-				solGame.stockPile[i] = newCard;
+				solGame.stockPile[i] = loopThruAces();
 			}
 		} else if (startingCards >= 4) {
 			var modifyCount = 0;
 			
-			while (cardsDealt < wizardDecks*52 && acesFound < wizardDecks*4) {
-				newCard = assignSeedCard();
-				if (newCard.rank == baseRank) {
-					solGame.foundationPile[acesFound] = newCard;
-					solGame.casualScore++;
-					solGame.stockRemain--;
-					
-					acesFound++;
-					modifyCount++;
+			if (!scoringModel.startsWith("halfNhalf")) {
+				while (cardsDealt < wizardDecks*52 && acesFound < wizardDecks*4) {
+					newCard = assignSeedCard();
+					if (newCard.rank == baseRank) {
+						solGame.foundationPile[acesFound] = newCard;
+						solGame.casualScore++;
+						solGame.stockRemain--;
+						
+						acesFound++;
+						modifyCount++;
+					}
 				}
 			}
 			
@@ -2129,6 +2107,9 @@ function newGame(greetings, newSeed) {
 					break;
 				case "goldRush":
 					title = "Gold Rush Solitaire";
+					break;
+				case "goodMeasure":
+					title = "Good Measure Solitaire";
 					break;
 				case "kingcell":
 					title = "KingCell Solitaire";

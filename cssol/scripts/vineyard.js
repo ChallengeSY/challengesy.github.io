@@ -1,0 +1,30 @@
+baseStatFile = "vineyard";
+// Wizard Engine Settings
+wizardDecks = 1;
+scoringModel = "buildUpSuit";
+setBaseRank("Ace");
+startingCards = 0;
+
+tableauStructure = null;
+tableauWidth = 10;
+tableauShape = "rect";
+tableauDepth = 6;
+
+tableauBuilding = "downColorAlt";
+tableauMovement = "oneCard";
+emptyPileRefills = "anyCard";
+emptyAutoRefills = 0;
+downturnDepth = [0];
+
+stockDealTo = 0;
+wasteDealBy = 1;
+maxRedeals = 0;
+maxReserve = 0;
+prefilledReserve = 0;
+deckCost = 52;
+
+function mutateSetup() {
+	for (var h = 0; h < 4; h++) {
+		reposElement("home"+h,COLUMN_WIDTH*(h+3),0);
+	}
+}

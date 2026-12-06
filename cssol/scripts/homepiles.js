@@ -8,24 +8,110 @@ setBaseRank("Ace");
 function foundationCheck(objA, objB, reverse) {
 	var buildLegal = false;
 	var buildDirect = 1;
-	if (reverse) {
-		buildDirect = -1;
+	if (scoringModel.startsWith("halfNhalf") && reverse) {
+		buildDirect *= -1;
 	}
 	
-	if (objA == null && baseRank == "") {
+	if (objA == null && baseRank == "" && buildDirect > 0) {
 		setBaseRank(objB.rank);
 		buildLegal = true;
 	}
 	
-	if (objA == null && objB.rank == baseRank) {
+	if (objA == null && objB.rank == baseRank && buildDirect > 0) {
+		var limitSuits = Math.ceil(wizardDecks/2);
+		var activeSuitCount = 0;
+		
+		if (scoringModel == "halfNhalfSuit") {
+			for (var f = 0; f < wizardDecks*2; f++) {
+				if (solGame.foundationPile[f] && solGame.foundationPile[f].suit == objB.suit) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits) {
+				buildFoundString = "No more foundation piles can start with this suit in the forward direction.";
+				return false;
+			}
+		} else if (scoringModel == "halfNhalfColor") {
+			for (var f = 0; f < wizardDecks*2; f++) {
+				if (solGame.foundationPile[f] && getColor(solGame.foundationPile[f]) == getColor(objB)) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits*2) {
+				buildFoundString = "No more foundation piles can start with this color in the forward direction.";
+				return false;
+			}
+		} else if (scoringModel == "halfNhalfColorAlt") {
+			for (var f = 0; f < wizardDecks*2; f++) {
+				if (solGame.foundationPile[f] && 
+					((distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
+					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits*2) {
+				buildFoundString = "No more foundation piles can start with this color in the forward direction.";
+				return false;
+			}
+		}
+		
+		buildLegal = true;
+	} else if (objA == null && objB.rank == finalRank && buildDirect < 0) {
+		var limitSuits = Math.ceil(wizardDecks/2);
+		var activeSuitCount = 0;
+		
+		if (scoringModel == "halfNhalfSuit") {
+			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+				if (solGame.foundationPile[f] && solGame.foundationPile[f].suit == objB.suit) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits) {
+				buildFoundString = "No more foundation piles can start with this suit in the reverse direction.";
+				return false;
+			}
+		} else if (scoringModel == "halfNhalfColor") {
+			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+				if (solGame.foundationPile[f] && getColor(solGame.foundationPile[f]) == getColor(objB)) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits*2) {
+				buildFoundString = "No more foundation piles can start with this color in the reverse direction.";
+				return false;
+			}
+		} else if (scoringModel == "halfNhalfColorAlt") {
+			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+				if (solGame.foundationPile[f] && 
+					((distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
+					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
+					activeSuitCount++;
+				}
+			}
+			
+			if (activeSuitCount >= limitSuits*2) {
+				buildFoundString = "No more foundation piles can start with this color in the reverse direction.";
+				return false;
+			}
+		}
+		
 		buildLegal = true;
 	}
 	
 	if (scoringModel.startsWith("buildUp")) {
 		buildFoundString = "Build up foundations ";
+	} else if (buildDirect > 0) {
+		buildFoundString = "Build up this foundation ";
+	} else {
+		buildFoundString = "Build down this foundation ";
 	}
 	
-	if (scoringModel == "buildUpSuit") {
+	if (scoringModel == "buildUpSuit" || scoringModel == "halfNhalfSuit") {
 		if (objA != null && objA.suit == objB.suit) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
 				buildLegal = true;
@@ -33,11 +119,13 @@ function foundationCheck(objA, objB, reverse) {
 			
 			if (objA.rank == "King" && objB.rank == "Ace" && buildDirect == 1) {
 				buildLegal = true;
+			} else if (objA.rank == "Ace" && objB.rank == "King" && buildDirect == -1) {
+				buildLegal = true;
 			}
 		}
 		
 		buildFoundString += "by suit";
-	} else if (scoringModel == "buildUpColor") {
+	} else if (scoringModel == "buildUpColor" || scoringModel == "halfNhalfColor") {
 		if (objA != null && getColor(objA) == getColor(objB)) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
 				buildLegal = true;
@@ -45,11 +133,13 @@ function foundationCheck(objA, objB, reverse) {
 			
 			if (objA.rank == "King" && objB.rank == "Ace" && buildDirect == 1) {
 				buildLegal = true;
+			} else if (objA.rank == "Ace" && objB.rank == "King" && buildDirect == -1) {
+				buildLegal = true;
 			}
 		}
 		
 		buildFoundString += "by color";
-	} else if (scoringModel == "buildUpColorAlt") {
+	} else if (scoringModel == "buildUpColorAlt" || scoringModel == "halfNhalfColorAlt") {
 		if (objA != null && getColor(objA) != getColor(objB)) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
 				buildLegal = true;
@@ -57,17 +147,21 @@ function foundationCheck(objA, objB, reverse) {
 			
 			if (objA.rank == "King" && objB.rank == "Ace" && buildDirect == 1) {
 				buildLegal = true;
+			} else if (objA.rank == "Ace" && objB.rank == "King" && buildDirect == -1) {
+				buildLegal = true;
 			}
 		}
 		
 		buildFoundString += "by alternating colors";
-	} else if (scoringModel == "buildUpAnySuit") {
+	} else if (scoringModel == "buildUpAnySuit" || scoringModel == "halfNhalfAnySuit") {
 		if (objA != null) {
 			if (rankValue[getRank(objA)] + buildDirect == rankValue[getRank(objB)]) {
 				buildLegal = true;
 			}
 			
 			if (objA.rank == "King" && objB.rank == "Ace" && buildDirect == 1) {
+				buildLegal = true;
+			} else if (objA.rank == "Ace" && objB.rank == "King" && buildDirect == -1) {
 				buildLegal = true;
 			}
 		}
@@ -77,9 +171,13 @@ function foundationCheck(objA, objB, reverse) {
 		return false;
 	}
 	
-	buildFoundString += " starting with the " + baseRank;
+	if (buildDirect > 0) {
+		buildFoundString += " starting with the " + baseRank;
+	} else {
+		buildFoundString += " starting with the " + finalRank;
+	}
 	
-	if (objA != null && objB.rank == baseRank) {
+	if (objA != null && ((objB.rank == baseRank && buildDirect > 0) || (objB.rank == finalRank && buildDirect < 0))) {
 		buildLegal = false;
 	}
 	
@@ -138,7 +236,7 @@ function playFoundation(event) {
 		selectionRef = document.getElementById("waste" + solGame.wasteSize);
 		deselectCard(selectionRef);
 		
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize])) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= wizardDecks*2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.stockPile[solGame.wasteSize];
@@ -159,7 +257,7 @@ function playFoundation(event) {
 		selectionRef = document.getElementById("open" + reserveID);
 		deselectCard(selectionRef);
 
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID])) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= wizardDecks*2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.reserveSlot[reserveID];
@@ -175,13 +273,13 @@ function playFoundation(event) {
 		selectX = -1;
 		endingCheck();
 	} else {
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]])) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= wizardDecks*2)) {
 			recordMove();
 			for (var z = 0; z <= selectDepth; z++) {
 				yRef = solGame.height[selectX] - z;
 				selectionRef = document.getElementById("x" + selectX + "y" + yRef);
 
-				if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][yRef])) {
+				if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][yRef],whichPile >= wizardDecks*2)) {
 					solGame.foundationPile[whichPile] = solGame.tableau[selectX][yRef];
 					solGame.tableau[selectX][yRef] = null;
 					solGame.casualScore++;
@@ -203,7 +301,7 @@ function playFoundation(event) {
 		} else {
 			deselectAll();
 			
-			updateStatus("Invalid move. "+buildFoundString+" starting with the " + baseRank);
+			updateStatus("Invalid move. "+buildFoundString);
 		}
 		
 		selectDepth = 0;
@@ -227,7 +325,7 @@ function autoFoundation(internalSelect, whichPile) {
 		
 		if (solGame.wasteSize < 0) {
 			//Failsafe in case waste pile is empty
-		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize])) {
+		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= wizardDecks*2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.stockPile[solGame.wasteSize];
@@ -247,7 +345,7 @@ function autoFoundation(internalSelect, whichPile) {
 		
 		if (!solGame.reserveSlot[reserveID]) {
 			//Failsafe in case slot is empty
-		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID])) {
+		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= wizardDecks*2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.reserveSlot[reserveID];
@@ -264,7 +362,7 @@ function autoFoundation(internalSelect, whichPile) {
 		selectionRef = document.getElementById("x" + selectX + "y" + solGame.height[selectX]);
 		deselectCard(selectionRef);
 		
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]])) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= wizardDecks*2)) {
 			updateStatus("&emsp;");
 			recordMove();
 			solGame.foundationPile[whichPile] = solGame.tableau[selectX][solGame.height[selectX]];
@@ -369,12 +467,13 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 function autoFinish() {
 	var findObj;
 	
-	if (scoringModel != "buildUpSuit" && scoringModel != "buildUpColorAlt") {
+	if (!scoringModel.startsWith("buildUp") && !scoringModel.startsWith("halfNhalf")) {
 		updateStatus("Autobuild is available in games where foundation piles can be built up one card at a time.");
 		
 		findObj = document.getElementById("autoBuild");
 		if (findObj) {
 			findObj.disabled = true;
+			findObj.style.display = "none";
 		}
 	} else if (solGame.gameActive) {
 		if (baseRank == "") {
