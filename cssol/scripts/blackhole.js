@@ -76,6 +76,8 @@ function mutateSetup() {
 		}
 	}
 	
+	reposElement("stock0",-1,-1); 
+	
 	for (var i = 0; i < 52; i++) {
 		reposElement("waste"+i,280 + Math.floor(i/3),200 + Math.floor(i/3)); 
 	}

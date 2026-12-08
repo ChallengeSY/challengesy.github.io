@@ -49,11 +49,11 @@ function createDivFrag(newId, newX, newY, newZ) {
 	divFrag.id = newId;
 	divFrag.title = "";
 	divFrag.className = "invis";
-	divFrag.style.left = newX+"px";
+	divFrag.style.left = Math.floor(newX)+"px";
 	if (newY >= 0) {
-		divFrag.style.top = newY+"px";
+		divFrag.style.top = Math.floor(newY)+"px";
 	} else {
-		divFrag.style.bottom = newY+"px";
+		divFrag.style.bottom = Math.floor(newY)+"px";
 	}
 	divFrag.style.cursor = "pointer";
 	divFrag.style.zIndex = newZ;

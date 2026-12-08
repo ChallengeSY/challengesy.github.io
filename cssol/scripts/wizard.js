@@ -17,12 +17,14 @@ var reserveFacedown = false;
 var freeSpaceMult = 2;
 var mountainWidth = 0;
 var shiftTopRow = false;
+var overrideFans = Infinity;
 var heightLimit = Infinity;
 seriesPassword = "";
 
 var newCard;
 var acesFound = 0;
 var kingsFound = 0;
+const FAN_MULT = 2.8;
 
 function setupGame() {
 	var tableauPanel = document.getElementById("tableau");
@@ -34,6 +36,7 @@ function setupGame() {
 	var addFoundationPadding;
 	var reserveMultiplier = 1.0;
 	var screenColumns = 11;
+	var screenFans = 5;
 	totalJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
 	maxScore = (52 + totalJokers) * wizardDecks;
@@ -45,6 +48,7 @@ function setupGame() {
 		var screenWidth = window.innerWidth - 20;
 		
 		screenColumns = Math.floor(screenWidth / COLUMN_WIDTH);
+		screenFans = Math.floor(screenWidth / COLUMN_WIDTH / FAN_MULT);
 	}
 
 	if (deckCost < maxScore) {
@@ -266,17 +270,28 @@ function setupGame() {
 	if (scoringModel != "noneScoreSpider" && !pairingGame && !golfGame) {
 		// Create foundation piles
 		for (var i = 0; i < wizardDecks*4; i++) {
-			if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
-				(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > Math.max(tableauWidth + 1,screenColumns) || deckCost >= maxScore)))) {
-				leftPos = Math.max(tableauWidth-wizardDecks*4,0);
-				addFoundationPadding = true;
+			if (tableauShape == "fan") {
+				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > screenFans ||
+					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > screenFans || deckCost >= maxScore)))) {
+					leftPos = Math.floor(Math.max(screenFans*FAN_MULT - wizardDecks*4 - FAN_MULT*2,0)/FAN_MULT);
+					addFoundationPadding = true;
+				} else {
+					leftPos = Math.floor(Math.max(leftPadding,screenFans*FAN_MULT - wizardDecks*4 - FAN_MULT*2)/FAN_MULT);
+				}
+				
+				leftPos = (i + leftPos) * COLUMN_WIDTH * FAN_MULT;
 			} else {
-				leftPos = Math.max(leftPadding,calcWidthNeeded-wizardDecks*4,tableauWidth-wizardDecks*4);
+				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
+					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > Math.max(tableauWidth + 1,screenColumns) || deckCost >= maxScore)))) {
+					leftPos = Math.max(tableauWidth-wizardDecks*4,0);
+					addFoundationPadding = true;
+				} else {
+					leftPos = Math.max(leftPadding,calcWidthNeeded-wizardDecks*4,tableauWidth-wizardDecks*4);
+				}
+				
+				leftPos = (i + leftPos) * COLUMN_WIDTH;
 			}
 			
-			/* leftPos = Math.max((i + (calcWidthNeeded > tableauWidth ? 0 : leftPadding + Math.max(maxReserve,prefilledReserve))),
-				tableauWidth+i-wizardDecks*4) * COLUMN_WIDTH; */
-			leftPos = (i + leftPos) * COLUMN_WIDTH;
 			topPos = (addFoundationPadding ? topPadding : 0);
 			
 			createDivFrag("home"+i,leftPos,topPos,"");
@@ -335,6 +350,19 @@ function setupGame() {
 						leftPos = x * COLUMN_WIDTH;
 					}
 					topPos = y * FANNING_Y + topPadding;
+					
+					createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
+					autoAddEvents(divFrag);
+					tableauPanel.appendChild(divFrag);
+				}
+			}
+		} else if (tableauShape == "fan") {
+			// Fanned piles-- used by, well, fanned tableaux
+			for (var y = 0; y < heightLimit; y++) {
+				for (var x = 0; x < tableauWidth; x++) {
+					var colsSkipped = (x % Math.min(screenFans, overrideFans)) * FAN_MULT * COLUMN_WIDTH;
+					leftPos = colsSkipped + y * FANNING_X;
+					topPos = Math.floor(x / Math.min(screenFans, overrideFans)) * 140 + topPadding;
 					
 					createDivFrag("x"+x+"y"+y,leftPos,topPos,y);
 					autoAddEvents(divFrag);
@@ -552,10 +580,10 @@ function quickDealStock() {
 }
 
 function deleteEntry() {
-	for (var i = solGame.wasteSize; i < 312; i++) {
+	for (var i = solGame.wasteSize; i < 324; i++) {
 		solGame.stockPile[i] = solGame.stockPile[i+1];
 	}
-	solGame.stockPile[312] = null;
+	solGame.stockPile[324] = null;
 	solGame.wasteSize--;
 }
 
@@ -1918,6 +1946,16 @@ function newGame(greetings, newSeed) {
 			for (var y = 0; y < tableauDepth; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
 					if (cardsDealt < cardCapacity && y < tableauStructure[x]) {
+						solGame.tableau[x][y] = loopThruAces();
+						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
+					}
+				}
+			}
+		} else if (tableauShape == "fan") {
+			//Fanned tableau-- piles get cards one at a time
+			for (var x = 0; x < tableauWidth; x++) {
+				for (var y = 0; y < tableauDepth; y++) {
+					if (cardsDealt < cardCapacity) {
 						solGame.tableau[x][y] = loopThruAces();
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 					}
