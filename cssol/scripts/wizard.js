@@ -24,7 +24,7 @@ seriesPassword = "";
 var newCard;
 var acesFound = 0;
 var kingsFound = 0;
-const FAN_MULT = 2.8;
+var FAN_SPACING = 270;
 
 function setupGame() {
 	var tableauPanel = document.getElementById("tableau");
@@ -36,7 +36,7 @@ function setupGame() {
 	var addFoundationPadding;
 	var reserveMultiplier = 1.0;
 	var screenColumns = 11;
-	var screenFans = 5;
+	var screenFans = 6;
 	totalJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
 	maxScore = (52 + totalJokers) * wizardDecks;
@@ -48,7 +48,7 @@ function setupGame() {
 		var screenWidth = window.innerWidth - 20;
 		
 		screenColumns = Math.floor(screenWidth / COLUMN_WIDTH);
-		screenFans = Math.floor(screenWidth / COLUMN_WIDTH / FAN_MULT);
+		screenFans = Math.round(screenWidth / FAN_SPACING);
 	}
 
 	if (deckCost < maxScore) {
@@ -273,13 +273,13 @@ function setupGame() {
 			if (tableauShape == "fan") {
 				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > screenFans ||
 					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > screenFans || deckCost >= maxScore)))) {
-					leftPos = Math.floor(Math.max(screenFans*FAN_MULT - wizardDecks*4 - FAN_MULT*2,0)/FAN_MULT);
+					leftPos = Math.max(screenFans - wizardDecks*4,0);
 					addFoundationPadding = true;
 				} else {
-					leftPos = Math.floor(Math.max(leftPadding,screenFans*FAN_MULT - wizardDecks*4 - FAN_MULT*2)/FAN_MULT);
+					leftPos = Math.max(leftPadding,screenFans - wizardDecks*4);
 				}
 				
-				leftPos = (i + leftPos) * COLUMN_WIDTH * FAN_MULT;
+				leftPos = (i + leftPos) * FAN_SPACING;
 			} else {
 				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
 					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > Math.max(tableauWidth + 1,screenColumns) || deckCost >= maxScore)))) {
@@ -360,7 +360,7 @@ function setupGame() {
 			// Fanned piles-- used by, well, fanned tableaux
 			for (var y = 0; y < heightLimit; y++) {
 				for (var x = 0; x < tableauWidth; x++) {
-					var colsSkipped = (x % Math.min(screenFans, overrideFans)) * FAN_MULT * COLUMN_WIDTH;
+					var colsSkipped = (x % Math.min(screenFans, overrideFans)) * FAN_SPACING;
 					leftPos = colsSkipped + y * FANNING_X;
 					topPos = Math.floor(x / Math.min(screenFans, overrideFans)) * 140 + topPadding;
 					
