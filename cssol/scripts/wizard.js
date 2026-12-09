@@ -440,8 +440,13 @@ function dealStock() {
 	var newCard;
 	var emptyTableau = false;
 	
-	if (solGame.gameActive && selectX != 99) {
+	if (solGame.gameActive) {
 		updateStatus("&emsp;");
+		if (selectX == 99) {
+			deselectAll();
+			selectX = 1;
+		}
+		
 		for (var h = 0; h < tableauWidth; h++) {
 			if (solGame.tableau[h][0] == null) {
 				emptyTableau = true;
@@ -1632,7 +1637,7 @@ function playCard(event) {
 			playSound(scoreCard);
 			renderPlayarea();
 			endingCheck();
-		} else if (solGame.height[x] + 1 >= heightLimit) {
+		} else if (!pairingGame && solGame.height[x] + 1 >= heightLimit) {
 			updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
 			deselectCard(selectionRef);
 		} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
