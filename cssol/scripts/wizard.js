@@ -1193,11 +1193,14 @@ function endingCheck() {
 			setBaseRank("");
 		}
 		
+		var lowStock = ((stockDealTo >= 0 && stockDealTo < 2 && solGame.stockRemain < 2) ||
+			(stockDealTo >= 2 && solGame.stockRemain < tableauWidth));
+		
 		if (movesPossible[0] <= 0) {
 			noMovesLeft();
 		} else if (movesPossible[1] <= 0) {
 			updateStatus("Warning! There appears to be no unique moves...");
-		} else if (movesPossible[0] <= 1 && solGame.totalMoves > 0) {
+		} else if (movesPossible[0] <= 1 && solGame.totalMoves > 0 && lowStock) {
 			updateStatus("Tension is brewing...");
 		}
 		console.log(movesPossible[0]+" move(s) possible. ("+movesPossible[1]+" unique)");

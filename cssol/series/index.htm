@@ -53,6 +53,7 @@
 	maxRedeals = 0;
 	prefilledReserve = 0;
 	maxReserve = 0;
+	secretFound = false;
 	
 	switch (seriesGame) {
 		case 1:
@@ -210,7 +211,9 @@
 				stockDealTo = 1;
 				deckCost = 35;
 			} else if (seriesSeason == 8) {
-				if (seriesDiff < 2) {
+				secretFound = (seiresScore >= 292);
+				
+				if (!secretFound) {
 					seriesName = "Beleaguered Castle";
 					wizardDecks = 1;
 					tableauStructure = [6,6,6,6,6,6,6,6];
@@ -231,9 +234,7 @@
 					downturnDepth = [3];
 					downturnPattern = "odd";
 					
-					if (seriesDiff < 3) {
-						useJokers = [1, 1];
-					}
+					useJokers = [1, 1];
 					deckCost = 32;
 				}
 			}

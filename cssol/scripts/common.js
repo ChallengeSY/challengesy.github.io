@@ -1670,7 +1670,7 @@ function saveSeriesFile(gameWon) {
 				} else if (seriesSeason == 7) {
 					winBonus = 333;
 				} else if (seriesSeason == 8) {
-					if (seriesDiff < 2) {
+					if (!secretFound) {
 						winBonus = 336;
 						cardsMod = -4;
 					} else {
