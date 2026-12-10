@@ -1194,7 +1194,7 @@ function endingCheck() {
 		}
 		
 		var lowStock = ((stockDealTo >= 0 && stockDealTo < 2 && solGame.stockRemain < 2) ||
-			(stockDealTo >= 2 && solGame.stockRemain < tableauWidth));
+			(stockDealTo >= 2 && solGame.stockRemain < tableauWidth) || stockDealTo < 0);
 		
 		if (movesPossible[0] <= 0) {
 			noMovesLeft();
