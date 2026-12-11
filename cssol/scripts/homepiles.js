@@ -510,6 +510,6 @@ function autoFinish() {
 			finishPtr = setInterval(function(){roboBuild(numPiles, numReserve, wastePresent)},25);
 		}
 	} else {
-		updateStatus("A game must be in progress before cards can be automatically moved");
+		updateStatus("The game has already ended!");
 	}
 }

@@ -4,6 +4,7 @@ window.onresize = resizeHeight;
 window.onbeforeunload = function(event) {confirmLeave(event, "")};
 window.ondragover = allowDrop;
 window.ondrop = deselectAll;
+window.onkeydown = readKeyInput;
 var buildTxt = "";
 var allowAnyBaseRank = false;
 var KAbuild = false;
@@ -435,6 +436,8 @@ function reposElement(objId, newX, newY) {
 		}
 	}
 }
+
+/* ------------------------------------------------------------------------ */
 
 function dealStock() {
 	var newCard;
@@ -1211,12 +1214,8 @@ function endingCheck() {
 function validateWaste() {
 	var checkCard = wasteDealBy - 1;
 	
-	if (dynamicDealCt) {
-		return true;
-	}
-	
 	for (var g = 0; g < solGame.wasteSize; g++) {
-		if (g % wasteDealBy == wasteDealBy - 1 || g == solGame.wasteSize) {
+		if (g % wasteDealBy == wasteDealBy - 1 || g == solGame.wasteSize || dynamicDealCt) {
 			if (pairingGame) {
 				if ((scoringModel == "pairAdd13" && solGame.stockPile[g].rank == "King") ||
 					(scoringModel == "pairAdd15" && solGame.stockPile[g].rank == "Ace")) {
@@ -1258,6 +1257,7 @@ function validateWaste() {
 		}
 	}
 	
+	// No matches were found. Count this only as a non-unique move
 	return false;
 }
 
@@ -1766,6 +1766,60 @@ function playCard(event) {
 		selectX = -1;
 		event.preventDefault();
 		event.stopPropagation();
+	}
+}
+
+/* ------------------------------------------------------------------------ */
+
+function readKeyInput(e) {
+	e = e || event;
+	
+	var keyPressed = e.key.toLowerCase();
+	
+	switch (keyPressed) {
+		case "f1":
+			toggleHelp();
+			break;
+		case "f2":
+			try {
+				finishSeriesGame();
+			} catch {
+				newGame(false,true);
+			}
+			break;
+		case "f3":
+			findObj = document.getElementById("restartGame");
+			if (findObj && !findObj.disabled) {
+				restartGame(false);
+			} else {
+				updateStatus("Restart functionality is not available for this game.");
+			}
+			break;
+		case "x":
+			try {
+				if (e.ctrlKey) {
+					autoFinish();
+				}
+			} catch {
+				updateStatus("Autobuild is available in games where foundation piles can be built up one card at a time.");
+				
+				findObj = document.getElementById("autoBuild");
+				if (findObj) {
+					findObj.disabled = true;
+					findObj.style.display = "none";
+				}
+			}
+			break;
+		case "z":
+			if (e.ctrlKey) {
+				findObj = document.getElementById("undoMove");
+				if (findObj) {
+					undoMove();
+				} else {
+					updateStatus("Undo functionality is not available for this game.");
+				}
+			}
+			break;
 	}
 }
 
