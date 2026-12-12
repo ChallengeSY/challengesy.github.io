@@ -141,6 +141,13 @@ function setupGame() {
 			leftPadding = 1;
 		}
 	} else {
+		//Make an empty stock pile, if applicable
+		if (maxRedeals != 0) {
+			createDivFrag("stock0",0,0,0);
+			addEvent(divFrag, "click", redealTableau, false);
+			tableauPanel.appendChild(divFrag);
+		}
+		
 		// Avoid Reserve-related bugs in case there is no stock available
 		if (stockDealTo >= 4) {
 			stockDealTo = 0;
@@ -690,6 +697,57 @@ function playWaste(event) {
 	}
 }
 
+function redealTableau() {
+	if (solGame.redeals > 0) {
+		recordMove();
+		try {
+			// Some games may have unique redeal mechanisms. The rest of the code below is for games that don't need it.
+			redealTableauOverride();
+		} catch {
+			var restockPile = [];
+			
+			// Collect all the cards that are in the tableau
+			for (var x = 0; x < tableauWidth; x++) {
+				for (var y = solGame.height[x]; y >= 0; y--) {
+					restockPile.push(solGame.tableau[x][y]);
+					
+					solGame.tableau[x][y] = null;
+					solGame.height[x]--;
+				}
+			}
+			
+			// Redeal the entire tableau
+			for (var x = 0; x < tableauWidth; x++) {
+				if (restockPile.length >= tableauDepth) {
+					// If there are enough cards in the collected stock to deal the specified number of cards, do so
+					for (var y = tableauDepth-1; y >= 0; y--) {
+						solGame.tableau[x][y] = restockPile.shift();
+					}
+					
+					solGame.height[x] = tableauDepth - 1;
+				} else {
+					// Otherwise, take what remains (if any), and call it a wrap
+					solGame.height[x] = restockPile.length - 1;
+					
+					for (var y = solGame.height[x]; y >= 0; y--) {
+						solGame.tableau[x][y] = restockPile.shift();
+					}
+					
+					break;
+				}
+			}
+		}
+		
+		playSound(redealSnd);
+		forceRender = true;
+		
+		solGame.redeals--;
+		renderPlayarea();
+		endingCheck();
+	}
+}
+
+/* ------------------------------------------------------------------------ */
 // Do these two cards build, according to the configuration?
 
 function buildCheck(objA, objB, auxConn) {
@@ -911,7 +969,7 @@ function endingCheck() {
 		var checkAux = null;
 		if (solGame.stockRemain > 0) {
 			if (stockDealTo >= 0) {
-				// Stock is not empty; count it as a legal move whenever manual dealing is enabled
+				// Stock is not empty; count it as a legal and unique move whenever manual dealing is enabled
 				movesPossible[0]++;
 				movesPossible[1]++;
 			}
@@ -922,6 +980,10 @@ function endingCheck() {
 			if (validateWaste()) {
 				movesPossible[1]++;
 			}
+		} else if (solGame.redeals > 0 && deckCost >= maxScore) {
+			// No waste pile to check. Treat this as a legal and unique move
+			movesPossible[0]++;
+			movesPossible[1]++;
 		}
 		
 		for (var b = 0; b < tableauWidth; b++) {
@@ -1196,7 +1258,7 @@ function endingCheck() {
 			setBaseRank("");
 		}
 		
-		var lowStock = ((stockDealTo >= 0 && stockDealTo < 2 && solGame.stockRemain < 2) ||
+		var lowStock = ((stockDealTo >= 0 && stockDealTo < 2 && solGame.stockRemain <= wasteDealBy) ||
 			(stockDealTo >= 2 && solGame.stockRemain < tableauWidth) || stockDealTo < 0);
 		
 		if (movesPossible[0] <= 0) {
@@ -1282,6 +1344,7 @@ function validateKAcombo(a, b) {
 	return (kaBuildCombo == 13);
 }
 
+/* ------------------------------------------------------------------------ */
 // Play a card
 function playCard(event) {
 	var divRef, selectionRef, yRef;
@@ -2122,6 +2185,7 @@ function newGame(greetings, newSeed) {
 			for (var i = 0; i < solGame.stockRemain; i++) {
 				solGame.stockPile[i] = loopThruAces();
 			}
+			solGame.stockRemain = cardCapacity - cardsDealt - (startingCards - acesFound);
 		} else if (startingCards >= 4) {
 			var modifyCount = 0;
 			
