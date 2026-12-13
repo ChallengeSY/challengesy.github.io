@@ -1858,7 +1858,7 @@ function readKeyInput(e) {
 				updateStatus("Restart functionality is not available for this game.");
 			}
 			break;
-		case "x":
+		case "q":
 			try {
 				if (e.ctrlKey) {
 					autoFinish();
@@ -2182,10 +2182,11 @@ function newGame(greetings, newSeed) {
 			} else {
 				solGame.redeals = maxRedeals;
 			}
+			var acesAlreadyFound = acesFound;
 			for (var i = 0; i < solGame.stockRemain; i++) {
 				solGame.stockPile[i] = loopThruAces();
 			}
-			solGame.stockRemain = cardCapacity - cardsDealt - (startingCards - acesFound);
+			solGame.stockRemain -= acesFound - acesAlreadyFound;
 		} else if (startingCards >= 4) {
 			var modifyCount = 0;
 			
