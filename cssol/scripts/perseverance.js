@@ -10,7 +10,7 @@ tableauWidth = 12;
 tableauShape = "rect";
 tableauDepth = 4;
 
-tableauBuilding = "downSuit";
+tableauBuilding = "dnUpSuit";
 tableauMovement = "builds";
 emptyPileRefills = "none";
 emptyAutoRefills = 0;
@@ -37,6 +37,14 @@ function customRender() {
 		var findObj = document.getElementById("stock0");
 		if (findObj) {
 			findObj.innerHTML = emptyStockPile();
+
+			var tooltip = "Stock: " + solGame.stockRemain;
+			if (solGame.redeals == Infinity) {
+				tooltip += " \nRedeals: Endless";
+			} else {
+				tooltip += " \nRedeals: Ineffective";
+			}
+			findObj.title = tooltip;
 		}
 	}
 }
