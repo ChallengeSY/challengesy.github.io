@@ -23,6 +23,8 @@ maxReserve = 0;
 prefilledReserve = 0;
 deckCost = 52;
 
+forceFinalBottom = true;
+
 function mutateSetup() {
 	for (var h = 0; h < 4; h++) {
 		reposElement("home"+h,COLUMN_WIDTH*(h+3),0);

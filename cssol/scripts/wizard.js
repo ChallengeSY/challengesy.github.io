@@ -2135,11 +2135,11 @@ function newGame(greetings, newSeed) {
 		if (forceFinalBottom) {
 			//Re-arranges the tableau so that the final ranks are on the bottom, if activated
 			for (var x = 0; x < tableauWidth; x++) {
-				affPile = new Array();
+				affPile = [];
 				affCount = 0;
 
 				// Stage 1: Tally the Final Rank cards, preserving order in the process.
-				for (var y = 0; y < tableauWidth+tableauDepth; y++) {
+				for (var y = 0; y < tableauDepth; y++) {
 					if (solGame.tableau[x][y]) {
 						if (solGame.tableau[x][y].rank == finalRank) {
 							affPile[affCount] = solGame.tableau[x][y];
@@ -2149,7 +2149,7 @@ function newGame(greetings, newSeed) {
 				}
 				
 				//Stage 2: Tally the rest of the cards, preserving order as before.
-				for (var y = 0; y < tableauWidth+tableauDepth; y++) {
+				for (var y = 0; y < tableauDepth; y++) {
 					if (solGame.tableau[x][y]) {
 						if (solGame.tableau[x][y].rank != finalRank) {
 							affPile[affCount] = solGame.tableau[x][y];
@@ -2159,7 +2159,7 @@ function newGame(greetings, newSeed) {
 				}
 				
 				//Stage 3: Apply the updated stack of cards
-				for (var y = 0; y < 4; y++) {
+				for (var y = 0; y < tableauDepth; y++) {
 					if (solGame.tableau[x][y]) {
 						solGame.tableau[x][y] = affPile[y];
 					}
