@@ -427,6 +427,8 @@ function setupGame() {
 	} catch(err) {
 		// Blank catch. Not all games have a difficulty system.
 	}
+	
+	tableauPanel.onmouseup = emptySelection;
 	resizeHeight();
 	loadSoundEffects();
 	newGame(true,(baseStatFile != "seriesPlay" || seriesPassword == ""));

@@ -282,6 +282,12 @@ function selectCard(object) {
 	}
 }
 
+function emptySelection() {
+	if (fieldSel) {
+		fieldSel.empty();
+	}
+}
+
 function deselectCard(object) {
 	newClasses = object.className;
 	if (object.className.endsWith("cardSelected")) {
@@ -291,9 +297,7 @@ function deselectCard(object) {
 	if (!finishPtr) {
 		playSound(cardDown);
 	}
-	if (fieldSel) {
-		fieldSel.empty();
-	}
+	emptySelection();
 }
 
 function deselectAll() {
