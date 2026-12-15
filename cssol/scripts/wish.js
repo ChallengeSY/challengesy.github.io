@@ -21,11 +21,7 @@ wasteDealBy = 1;
 maxRedeals = 0;
 maxReserve = 0;
 prefilledReserve = 0;
-deckCost = 52;
+deckCost = 32;
 
 // Some ranks are omitted to facilitate the simplified gameplay
 excludeRanks = ["2", "3", "4", "5", "6"];
-
-function mutateSetup() {
-	maxScore = 32;
-}

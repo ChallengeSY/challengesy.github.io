@@ -15,6 +15,7 @@ var playMus = (getStorage("playMus") && isFinite(getStorage("playMus")) ? getSto
 var useJokeStyle = (scriptTime.getUTCDate() == 1 && scriptTime.getUTCMonth() == 3);
 var emptyAutoRefills = 0;
 var undoCount = 0;
+var handicapCards = 0;
 var playHeight = 500;
 var wasteDealBy = 1;
 var useJokers = [0, 0];
@@ -216,7 +217,7 @@ function resetInternals() {
 	
 	scoreIndi = document.getElementById("casualScore");
 	if (scoreIndi) {
-		document.getElementById("casualScore").innerHTML = solGame.casualScore;
+		scoreIndi.innerHTML = solGame.casualScore - handicapCards;
 	}
 	
 	undoCount = 0;
@@ -745,7 +746,7 @@ function renderPlayarea() {
 	}
 	searchElement = document.getElementById("casualScore");
 	if (searchElement) {
-		searchElement.innerHTML = solGame.casualScore;
+		searchElement.innerHTML = solGame.casualScore - handicapCards;
 	}
 	searchElement = document.getElementById("moneyScore");
 	if (searchElement) {

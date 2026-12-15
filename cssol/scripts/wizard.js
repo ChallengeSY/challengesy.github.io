@@ -40,7 +40,7 @@ function setupGame() {
 	var screenFans = 6;
 	totalJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
-	maxScore = (52 + totalJokers) * wizardDecks;
+	maxScore = ((13-excludeRanks.length) * (4-excludeSuits.length) + totalJokers) * wizardDecks;
 	pairingGame = (scoringModel.startsWith("pair"));
 	golfGame = (scoringModel.startsWith("golf"));
 	traditionalStock = (!golfGame);
@@ -403,9 +403,14 @@ function setupGame() {
 	} else if (pairingGame) {
 		scoreStockCards = (stockDealTo > 1 || emptyAutoRefills > 0 || reserveReusable > 0 || emptyPileRefills == "anyCard");
 		if (scoringModel == "pairAdd10butSelf") {
-			maxScore -= 4 * wizardDecks;
-		} else if (scoringModel == "pairSameSuit" && wizardDecks % 2 > 0) {
-			maxScore -= 4;
+			if (excludeRanks.indexOf("10") < 0) {
+				maxScore -= (4 - excludeSuits.length) * wizardDecks;
+			}
+		} else if (scoringModel == "pairSameSuit") {
+			var scoreFloor = (4 - excludeSuits.length) * 2;
+			maxScore = Math.floor(maxScore/scoreFloor) * scoreFloor;
+		} else if (scoringModel == "pairSameRank" && excludeSuits.length % 2 != 0) {
+			maxScore -= 13 - excludeRanks.length;
 		}
 		
 		if (!scoreStockCards) {
@@ -2207,6 +2212,12 @@ function newGame(greetings, newSeed) {
 			}
 			
 			cardsDealt = cardCapacity - solGame.stockRemain - modifyCount;
+		}
+		
+		if (startingCards >= 4) {
+			handicapCards = startingCards;
+		} else {
+			handicapCards = 0;
 		}
 		
 		renderPlayarea();
