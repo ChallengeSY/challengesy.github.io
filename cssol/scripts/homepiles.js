@@ -18,7 +18,7 @@ function foundationCheck(objA, objB, reverse) {
 	}
 	
 	if (objA == null && objB.rank == baseRank && buildDirect > 0) {
-		var limitSuits = Math.ceil(wizardDecks/2);
+		var limitSuits = wizardDecks/2;
 		var activeSuitCount = 0;
 		
 		if (scoringModel == "halfNhalfSuit") {
@@ -29,7 +29,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits) {
-				buildFoundString = "No more foundation piles can start with this suit in the forward direction.";
+				buildFoundString = "No more foundation piles can start with this suit in the ascending direction.";
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColor") {
@@ -40,7 +40,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits*2) {
-				buildFoundString = "No more foundation piles can start with this color in the forward direction.";
+				buildFoundString = "No more foundation piles can start with this color in the ascending direction.";
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColorAlt") {
@@ -53,14 +53,14 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits*2) {
-				buildFoundString = "No more foundation piles can start with this color in the forward direction.";
+				buildFoundString = "No more foundation piles can start with this color in the ascending direction.";
 				return false;
 			}
 		}
 		
 		buildLegal = true;
 	} else if (objA == null && objB.rank == finalRank && buildDirect < 0) {
-		var limitSuits = Math.ceil(wizardDecks/2);
+		var limitSuits = wizardDecks/2;
 		var activeSuitCount = 0;
 		
 		if (scoringModel == "halfNhalfSuit") {
@@ -71,7 +71,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits) {
-				buildFoundString = "No more foundation piles can start with this suit in the reverse direction.";
+				buildFoundString = "No more foundation piles can start with this suit in the descending direction.";
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColor") {
@@ -82,7 +82,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits*2) {
-				buildFoundString = "No more foundation piles can start with this color in the reverse direction.";
+				buildFoundString = "No more foundation piles can start with this color in the descending direction.";
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColorAlt") {
@@ -95,7 +95,7 @@ function foundationCheck(objA, objB, reverse) {
 			}
 			
 			if (activeSuitCount >= limitSuits*2) {
-				buildFoundString = "No more foundation piles can start with this color in the reverse direction.";
+				buildFoundString = "No more foundation piles can start with this color in the descending direction.";
 				return false;
 			}
 		}

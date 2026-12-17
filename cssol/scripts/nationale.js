@@ -15,6 +15,7 @@ tableauMovement = "oneCard";
 emptyPileRefills = "anyCard";
 emptyAutoRefills = 0;
 downturnDepth = [0];
+allowTableauWrapping = true;
 
 stockDealTo = 0;
 wasteDealBy = 1;

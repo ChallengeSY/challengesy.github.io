@@ -279,15 +279,15 @@ function setupGame() {
 		// Create foundation piles
 		for (var i = 0; i < wizardDecks*4; i++) {
 			if (tableauShape == "fan") {
-				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > screenFans ||
-					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > screenFans || deckCost >= maxScore)))) {
-					leftPos = Math.max(screenFans - wizardDecks*4,0);
+				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > screenFans*2 ||
+					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > screenFans*2 || deckCost >= maxScore)))) {
+					leftPos = Math.max(screenFans*2 - wizardDecks*4 - 1,0);
 					addFoundationPadding = true;
 				} else {
-					leftPos = Math.max(leftPadding,screenFans - wizardDecks*4);
+					leftPos = Math.max(leftPadding,screenFans*2 - wizardDecks*4 - 1);
 				}
 				
-				leftPos = (i + leftPos) * FAN_SPACING;
+				leftPos = (i + leftPos) * FAN_SPACING/2;
 			} else {
 				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
 					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > Math.max(tableauWidth + 1,screenColumns) || deckCost >= maxScore)))) {
@@ -833,8 +833,7 @@ function buildCheck(objA, objB, auxConn) {
 	} else {
 		switch (tableauBuilding) {
 			case "downSuit":
-				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
-					(objB.rank == "King" && objA.rank == "Ace")) &&
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					objA.suit == objB.suit && ((objB.rank != finalRank && objA.rank != baseRank) || allowTableauWrapping)) {
 					outcome = true;
 				}
@@ -843,39 +842,35 @@ function buildCheck(objA, objB, auxConn) {
 			case "dnUpSuit":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
 					rankValue[getRank(objA)] == rankValue[getRank(objB)] - 1 ||
-					(objB.rank == "King" && objA.rank == "Ace") || (objB.rank == "Ace" && objA.rank == "King")) &&
-					objA.suit == objB.suit) {
+					buildWrap(objA, objB) || buildWrap(objB, objA)) && objA.suit == objB.suit &&
+					((objA.rank != finalRank && objA.rank != baseRank) || (objB.rank != finalRank && objB.rank != baseRank) || allowTableauWrapping)) {
 					outcome = true;
 				}
 				buildTxt = "Build up or down by suit.";
 				break;
 			case "downDiffSuit":
-				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
-					(objB.rank == "King" && objA.rank == "Ace")) &&
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					objA.suit != objB.suit && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
 				buildTxt = "Build down by any non-matching suit.";
 				break;
 			case "downColor":
-				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
-					(objB.rank == "King" && objA.rank == "Ace")) &&
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					getColor(objA) == getColor(objB) && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
 				buildTxt = "Build down by color.";
 				break;
 			case "downColorAlt":
-				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
-					(objB.rank == "King" && objA.rank == "Ace")) &&
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					getColor(objA) != getColor(objB) && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
 				buildTxt = "Build down by alternating colors.";
 				break;
 			case "downAnySuit":
-				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
-					(objB.rank == "King" && objA.rank == "Ace")) &&
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					(objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
