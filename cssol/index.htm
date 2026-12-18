@@ -14,7 +14,7 @@
 	<script type="text/javascript" src="scripts/library.js"></script>
 	<script type="text/javascript" src="../quickGet.js"></script>
 </head>
-<body>
+<body onload="initLib()">
 
 <p id="banner"><img src="gfx/banner.png" alt="" /></p>
 <p>Welcome to <span class="bold">CSYience Solitaire</span>, an HTML5 solitaire site! No downloads required; just play!</p>
@@ -37,7 +37,7 @@ Quickly play these most common games. Or, you can seek a random game!<br />
 
 <div class="center" style="display: none;" id="free">
 <h3>Free Play</h3>
-This collapsible catalog contains a fair variety of pre-designed games.
+This collapsible catalog contains <span id="gameCount">many</span> pre-designed games.
 <table style="margin-left: auto; margin-right: auto;">
 <thead><tr>
 	<th>Game</th>
@@ -123,7 +123,7 @@ writeRow("Zebra","About 15%",2,5,1,"zebra");
 writeHeader("Gypsy-type", "gypsy");
 writeRow("Gypsy","Up to 10%",2,6,0,"gypsy");
 writeRow("Agnes Sorel","About 0.5%",1,3,0,"agnesSorel");
-writeRow("Blockade","About 85%",2,6,0,"blockade");
+writeRow("Blockade","33 - 85%",2,6,0,"blockade");
 writeRow("Easthaven","16 - 30%",1,4,0,"easthaven");
 writeRow("Eclipse","16 - 55%",2,6,0,"eclipse");
 writeRow("Hypotenuse","2 - 8%",2,5,0,"hypotenuse");

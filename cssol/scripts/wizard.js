@@ -20,6 +20,8 @@ var mountainWidth = 0;
 var shiftTopRow = false;
 var overrideFans = Infinity;
 var heightLimit = Infinity;
+var screenColumns = 11;
+var screenFans = 6;
 seriesPassword = "";
 
 var newCard;
@@ -36,8 +38,6 @@ function setupGame() {
 	var topPadding = 0;
 	var addFoundationPadding;
 	var reserveMultiplier = 1.0;
-	var screenColumns = 11;
-	var screenFans = 6;
 	totalJokers = useJokers.reduce((accumulator, currentValue) => accumulator + currentValue,0);
 	
 	maxScore = ((13-excludeRanks.length) * (4-excludeSuits.length) + totalJokers) * wizardDecks;

@@ -3,6 +3,11 @@ skillBalance = ["Luck only", "Strongly favors luck", "Favors luck",
 	"Favors skill", "Strongly favors skill", "Skill only"];
 
 gameLibrary = [{game: "parallel15", weight: 1}];
+excludeCt = gameLibrary.length;
+
+function initLib() {
+	document.getElementById("gameCount").innerHTML = gameLibrary.length - excludeCt;
+}
 
 function openMenu(submenu) {
 	var subMenuArray = ['quick', 'free', 'series'];
