@@ -24,7 +24,7 @@ prefilledReserve = 0;
 deckCost = 24;
 
 function mutateSetup() {
-	for (var z = 0; z < 27; z++) {
+	for (var z = 0; z < 20; z++) {
 		reposElement("stock"+z,COLUMN_WIDTH*8+z,z);
 	}
 	

@@ -28,6 +28,8 @@ function changeDiff(firstTime) {
 	var index = diffSel.selectedIndex;
 	var selected = diffSel.options;
 	
+	var oldDiff;
+	
 	if (firstTime) {
 		if (getParam("diff") != -1 && isFinite(getParam("diff"))) {
 			solGame.difficulty = parseInt(getParam("diff"));
@@ -36,16 +38,25 @@ function changeDiff(firstTime) {
 			solGame.difficulty = selected[index].index + 1;
 		}
 	} else {
+		oldDiff = solGame.difficulty - 1;
+		solGame.difficulty = selected[index].index + 1;
+		applyDiffSpecs();
 		newGame(false,true);
 		
 		if (solGame.totalMoves == 0) {
 			solGame.difficulty = selected[index].index + 1;
-			updateStatus("Difficulty successfully changed.")
+			updateStatus("Difficulty successfully changed.");
 		} else {
-			diffSel.selectedIndex = solGame.difficulty - 1;
+			document.getElementById("gameDiff").selectedIndex = oldDiff;
+			solGame.difficulty = oldDiff + 1;
+			applyDiffSpecs();
 		}
 	}
 
+	applyDiffSpecs();
+}
+
+function applyDiffSpecs() {
 	switch (solGame.difficulty) {
 		case 1:
 			baseStatFile = "ladyJane";
@@ -61,3 +72,4 @@ function changeDiff(firstTime) {
 			break;
 	}
 }
+

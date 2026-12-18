@@ -25,13 +25,6 @@ deckCost = 156;
 
 function mutateSetup() {
 	firstFoundation = parseInt(document.getElementById("home0").style.top);
-	var screenColumns = 12;
-	
-	if (window.innerWidth) {
-		var screenWidth = window.innerWidth - 20;
-		
-		screenColumns = Math.floor(screenWidth / COLUMN_WIDTH);
-	}
 	
 	for (var y = 0; y < 156; y++) {
 		for (var x = 0; x < 12; x++) {

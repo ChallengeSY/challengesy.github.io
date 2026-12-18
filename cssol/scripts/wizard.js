@@ -837,7 +837,7 @@ function buildCheck(objA, objB, auxConn) {
 					objA.suit == objB.suit && ((objB.rank != finalRank && objA.rank != baseRank) || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build down by suit.";
+				buildTxt = "Build down tableau by suit.";
 				break;
 			case "dnUpSuit":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
@@ -846,39 +846,39 @@ function buildCheck(objA, objB, auxConn) {
 					((objA.rank != finalRank && objA.rank != baseRank) || (objB.rank != finalRank && objB.rank != baseRank) || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build up or down by suit.";
+				buildTxt = "Build up or down tableau by suit.";
 				break;
 			case "downDiffSuit":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					objA.suit != objB.suit && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build down by any non-matching suit.";
+				buildTxt = "Build down tableau by any non-matching suit.";
 				break;
 			case "downColor":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					getColor(objA) == getColor(objB) && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build down by color.";
+				buildTxt = "Build down tableau by color.";
 				break;
 			case "downColorAlt":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					getColor(objA) != getColor(objB) && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build down by alternating colors.";
+				buildTxt = "Build down tableau by alternating colors.";
 				break;
 			case "downAnySuit":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					(objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
-				buildTxt = "Build down regardless of suit.";
+				buildTxt = "Build down tableau regardless of suit.";
 				break;
 			case "sameRank":
 				outcome = (rankValue[getRank(objA)] == rankValue[getRank(objB)]);
-				buildTxt = "Build by same rank.";
+				buildTxt = "Build tableau by same rank.";
 				break;
 		}
 		
@@ -2052,8 +2052,6 @@ function newGame(greetings, newSeed) {
 				}
 			}
 		} else if (tableauShape == "parallel") {
-			var repeatX = tableauDepth - 1;
-			
 			//Parallelogram tableau - Unique shape that slants what would otherwise be a rectangular tableau
 			for (var y = 0; y < tableauDepth; y++) {
 				var minX = Math.ceil((tableauDepth - y) / 2) - 1;
@@ -2065,6 +2063,26 @@ function newGame(greetings, newSeed) {
 						solGame.tableau[x][y] = newCard;
 						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 						solGame.obstructed[x][y] = (y < tableauDepth-1);
+					}
+				}
+			}
+		} else if (tableauShape == "finalSeams") {
+			//Unique tableau shape that causes the final rank card (usually a King) to start a fresh tableau pile
+			for (var x = 0; x < wizardDecks*4+1; x++) {
+				for (var y = 0; y < maxScore; y++) {
+					if (cardsDealt < maxScore || newCard != null) {
+						if (newCard == null) {
+							newCard = loopThruAces();
+						}
+
+						if (newCard != null) {
+							if (newCard.rank != finalRank || y == 0) {
+								solGame.tableau[x][y] = newCard;
+								newCard = null;
+							} else {
+								break;
+							}
+						}
 					}
 				}
 			}
@@ -2254,6 +2272,9 @@ function newGame(greetings, newSeed) {
 				case "beleaguered":
 					title = "Beleaguered Castle";
 					break;
+				case "big40":
+					title = "Big Forty Solitaire";
+					break;
 				case "block10":
 					title = "Block Ten Solitaire";
 					break;
@@ -2298,6 +2319,9 @@ function newGame(greetings, newSeed) {
 					break;
 				case "ladyJane":
 					title = "Lady Jane Solitaire";
+					break;
+				case "lexington":
+					title = "Lexington Harp";
 					break;
 				case "napoleonExile":
 					title = "Napoleon's Exile";
