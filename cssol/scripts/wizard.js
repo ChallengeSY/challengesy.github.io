@@ -2281,6 +2281,9 @@ function newGame(greetings, newSeed) {
 				case "challengeFC":
 					title = "Challenge FreeCell";
 					break;
+				case "chineseD":
+					title = "Chinese Discipline";
+					break;
 				case "deadKing":
 					title = "Dead King Golf";
 					break;
@@ -2356,13 +2359,18 @@ function newGame(greetings, newSeed) {
 				case "seahaven":
 					title = "Seahaven Towers";
 					break;
+				case "simonJester":
+					title = "Simon Jester";
+					break;
 				case "spider1":
 					// Fall thru
 				case "spider2":
 					title = "Spider Solitaire";
 					break;
-				case "simonJester":
-					title = "Simon Jester";
+				case "spiderette1":
+					// Fall thru
+				case "spiderette2":
+					title = "Spiderette Solitaire";
 					break;
 				case "spidercells":
 					title = "SpiderCells Solitaire";

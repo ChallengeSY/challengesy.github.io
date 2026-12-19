@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 	<meta name="description" content="JavaScript solitaire games" />
-	<meta name="keywords" content="Klondike, FreeCell, Spider, Golf, Yukon, Wizard, JavaScript, PHP, HTML5" />
+	<meta name="keywords" content="Klondike, FreeCell, Spider, Golf, Yukon, Wizard, JavaScript, HTML5" />
 	<meta name="author" content="Paul Ruediger" />
 	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 	
@@ -12,7 +12,6 @@
 	<link type="image/x-icon" href="cssol.ico" rel="icon" />
 	<script type="text/javascript" src="scripts/common.js"></script>
 	<script type="text/javascript" src="scripts/library.js"></script>
-	<script type="text/javascript" src="../quickGet.js"></script>
 </head>
 <body onload="initLib()">
 
@@ -80,7 +79,10 @@ writeRow("Applegate","Up to 12%",1,6,0,"applegate");
 writeRow("Chelicera","20 - 28%",1,6,0,"scorpion?diff=2");
 writeRow("Scorpion","10 - 25%",1,6,0,"scorpion");
 writeRow("Simon Jester","About 75%",2,7,0,"simonJester");
-writeRow("SpiderCells","45 - 90%",1,8,0,"spidercells");
+writeRow("SpiderCells","45 - 90%",1,7,0,"spidercells");
+writeRow("Spiderette (1 suit)","90 - 99%",2,5,0,"spiderette?diff=1");
+writeRow("Spiderette (2 suits)","2 - 80%",2,5,0,"spiderette?diff=2");
+writeRow("Spiderette (4 suits)","1 - 15%",2,5,0,"spiderette");
 writeRow("Spidike","15 - 60%",1,6,0,"spidike");
 writeRow("Trillium","About 75%",2,7,0,"trillium");
 writeHeader("Golf-type", "golf");
@@ -96,6 +98,7 @@ writeRow("TriPeaks","About 40%",1,5,0,"tripeaks");
 writeHeader("Yukon-type", "yukon");
 writeRow("Yukon","25 - 35%",1,5,0,"yukon");
 writeRow("Australian Patience","Up to 20%",1,5,0,"ausPat");
+writeRow("Chinese Discipline","36 - 50%",1,5,0,"chineseD");
 writeRow("Mississippi","About 33%",2,5,0,"mississippi");
 writeRow("Odessa","3 - 10%",1,4,0,"odessa");
 writeRow("Queenie","70 - 90%",1,5,0,"rushdike?diff=1");
@@ -158,6 +161,7 @@ writeRow("King Tut","4 - 6%",1,4,"&infin;","kingTut");
 writeRow("The Wish","About 25%",1,3,0,"wish");
 writeHeader("Misc games", "misc");
 writeRow("Fan","6 - 38%",1,7,0,"fan");
+writeRow("Gold Mine","35 - 50%",1,6,0,"goldMine");
 writeRow("Terrace","5 - 35%",2,7,0,"terrace");
 writeRow("Blackjack","About 49% (varies daily)","4-6",5,"&infin;","blackjack");
 document.write("</tbody>");

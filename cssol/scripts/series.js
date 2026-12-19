@@ -42,10 +42,10 @@ function finishSeriesGame() {
 		deleteSeriesFile();
 		seriesLives = 0;
 		solGame.gameActive = false;
-		self.location = "../index.htm";
+		self.location = "../index."+webExt;
 	} else if (nextGame) {
 		solGame.gameActive = false;
-		self.location = "index.htm";
+		self.location = "index."+webExt;
 	} else if (redoGame) {
 		seriesLives--;
 		solGame.gameActive = false;

@@ -2,6 +2,8 @@ var scriptTime = new Date();
 var seedSlot = [];
 var selectX, selectDepth, finishPtr, highestHeight, canFillColumn, seedPassword, oldPassword, cardsDealt;
 var baseStatFile, passField, clockPtr, forceRender, rectangularTableau, divFrag;
+const webExt = "htm";
+var connectDb = (webExt == "php");
 const fieldSel = document.getSelection();
 const reserveStart = 50;
 const COLUMN_WIDTH = 107;
@@ -42,7 +44,6 @@ var bestCasual = 0;
 forceRender = false;
 rectangularTableau = true;
 traditionalStock = true;
-allowLogs = true;
 stockDealTo = 0;
 
 function createDivFrag(newId, newX, newY, newZ) {
@@ -142,6 +143,35 @@ function exportLog(gameWon) {
 				appendStatus("<br />A perfect score has been achieved on this series!");
 			}
 			appendStatus(" <a href=\"javascript:readSeriesStats('"+genStatsLink+"')\">Check your stats!</a>");
+		}
+	} else if (connectDb) {
+		// This block of code is reserved for database systems
+		if (baseStatFile == "wizard") {
+			if (gameWon > 0) {
+				appendStatus("<br />Solitaire Wizard games are unranked. Thanks for playing.");
+			}
+		} else if (baseStatFile != "") {
+			if (window.XMLHttpRequest) {
+				//Code for modern browsers
+				logRequest = new XMLHttpRequest();
+			} else {
+				//Legacy code, for ancient IE versions 5 and 6
+				logRequest = new ActiveXObject("Microsoft.XMLHTTP");
+			}
+
+			logRequest.open("POST","../scripts/logGame.php",true);
+			logRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+			logRequest.send("game=" + baseStatFile + "&password=" + seedPassword + "&time=" + solGame.dealTime + "&moves=" + (solGame.totalMoves + undoCount) + "&won=" + gameWon);
+			
+			logRequest.onreadystatechange = function() {
+				if (logRequest.readyState === 4) {
+					if (logRequest.status==200) {
+						appendStatus("<br />"+logRequest.responseText);
+					} else {
+						appendStatus("<br /><span style=\"color: rgb(255,128,0); font-weight: bold;\">Error</span>: "+logRequest.status);
+					}
+				}
+			}
 		}
 	}
 }
@@ -926,10 +956,14 @@ function setBaseRank(newBaseRank) {
 	}
 }
 
-function getDealTime() {
+function getDealTime(override) {
 	var gameSeconds, gameMinutes, gameHours, clearTime, remainingTime;
 	
-	remainingTime = solGame.dealTime;
+	if (override) {
+		remainingTime = override;
+	} else {
+		remainingTime = solGame.dealTime;
+	}
 	gameHours = Math.floor(remainingTime/3600);
 	remainingTime = remainingTime - gameHours * 3600;
 	gameMinutes = Math.floor(remainingTime/60);

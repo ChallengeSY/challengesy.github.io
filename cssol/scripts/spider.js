@@ -28,7 +28,7 @@ function customRender() {
 	var useSuits = [null, null];
 	
 	if (solGame.totalMoves <= 0) {
-		changeDiff(true);
+		applyDiffSpecs();
 	}
 	
 	if (solGame.difficulty < 3) {
@@ -95,6 +95,13 @@ function changeDiff(firstTime) {
 			diffSel.selectedIndex = solGame.difficulty - 1;
 		}
 	}
+	
+	applyDiffSpecs();
+}
+
+function applyDiffSpecs() {
+	var diffSel = document.getElementById("gameDiff");
+	solGame.difficulty = diffSel.selectedIndex + 1;
 	
 	tableauMovement = "spiderStyle";
 
