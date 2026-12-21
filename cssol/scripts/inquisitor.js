@@ -60,6 +60,7 @@ function applyDiffSpecs() {
 	switch (solGame.difficulty) {
 		case 1:
 			baseStatFile = "ladyJane";
+			overrideTitle = "Lady Jane Solitaire";
 			tableauBuilding = "downAnySuit";
 			tableauMovement = "spiderStyle";
 			maxRedeals = 1;

@@ -49,10 +49,12 @@ function changeDiff(firstTime) {
 		case 1:
 			baseStatFile = "napoleonExile";
 			tableauBuilding = "downAnySuit";
+			overrideTitle = "Napoleon's Exile";
 			break;
 		case 2:
 			baseStatFile = "40thieves";
 			tableauBuilding = "downSuit";
+			overrideTitle = "Forty Thieves Solitaire";
 			break;
 	}
 }

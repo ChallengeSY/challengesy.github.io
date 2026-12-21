@@ -1,4 +1,5 @@
 baseStatFile = "goldMine";
+overrideTitle = "Gold Mine Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

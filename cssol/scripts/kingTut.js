@@ -1,4 +1,5 @@
-var baseStatFile = "kingTut";
+baseStatFile = "kingTut";
+overrideTitle = "King Tut Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "pairAdd13";

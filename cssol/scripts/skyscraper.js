@@ -1,4 +1,5 @@
-var baseStatFile = "skyscraper";
+baseStatFile = "skyscraper";
+overrideTitle = "Skyscraper Tower";
 // Wizard Engine Settings
 wizardDecks = 3;
 scoringModel = "buildUpSuit";

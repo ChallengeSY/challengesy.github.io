@@ -1,4 +1,5 @@
 baseStatFile = "parallel15";
+overrideTitle = "Parallel XV";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "pairAdd15";

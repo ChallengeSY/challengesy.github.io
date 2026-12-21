@@ -88,8 +88,8 @@ function foundationCheck(objA, objB, reverse) {
 		} else if (scoringModel == "halfNhalfColorAlt") {
 			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
 				if (solGame.foundationPile[f] && 
-					((distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
-					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
+					((distFromBase(solGame.foundationPile[f],finalRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
+					(distFromBase(solGame.foundationPile[f],finalRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
 					activeSuitCount++;
 				}
 			}
@@ -390,7 +390,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			if (reserveCount > 0 && (reserveReusable > 0 || reserveStacked != null)) {
 				for (var j = 0; j < reserveCount; j++) {
 					if (solGame.reserveSlot[j] && (!solGame.reserveSlot[j+1] || !reserveStacked || newSubRestack(j+1))) {
-						for (i = 0; i < 24; i++) {
+						for (i = 0; i < wizardDecks*4; i++) {
 							success = autoFoundation(j+reserveStart,i);
 							
 							if (success) {
@@ -403,7 +403,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			
 			// Waste pile comes next
 			if (wastePresent) {
-				for (i = 0; i < 24; i++) {
+				for (i = 0; i < wizardDecks*4; i++) {
 					success = autoFoundation(99,i);
 					
 					if (success) {
@@ -415,7 +415,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			// Tableau next
 			for (var x = 0; x < pileCount; x++) {
 				if (solGame.height[x] >= 0) {
-					for (i = 0; i < 24; i++) {
+					for (i = 0; i < wizardDecks*4; i++) {
 						success = autoFoundation(x,i);
 						
 						if (success) {
@@ -429,7 +429,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			if (reserveCount > 0) {
 				for (var j = 0; j < reserveCount; j++) {
 					if (solGame.reserveSlot[j] && (!solGame.reserveSlot[j+1] || !reserveStacked || newSubRestack(j+1))) {
-						for (i = 0; i < 24; i++) {
+						for (i = 0; i < wizardDecks*4; i++) {
 							success = autoFoundation(j+reserveStart,i);
 							
 							if (success) {
@@ -442,7 +442,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 		}
 		
 		if (solGame.gameActive) {
-			updateStatus("Auto-building cards...");
+			updateStatus("Autobuilding cards...");
 		}
 		
 		if (solGame.gameActive == false) {

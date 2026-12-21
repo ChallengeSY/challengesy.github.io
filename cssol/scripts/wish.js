@@ -1,4 +1,5 @@
 baseStatFile = "wish";
+overrideTitle = "The Wish";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "pairSameRank";

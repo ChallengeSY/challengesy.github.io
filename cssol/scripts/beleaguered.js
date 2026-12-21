@@ -75,10 +75,12 @@ function applyDiffSpecs() {
 		case 1:
 			startingCards = 4;
 			baseStatFile = "beleaguered";
+			overrideTitle = "Beleaguered Castle Solitaire";
 			break;
 		case 2:
 			startingCards = 0;
 			baseStatFile = "streetsAlleys";
+			overrideTitle = "Streets and Alleys";
 			break;
 	}
 }

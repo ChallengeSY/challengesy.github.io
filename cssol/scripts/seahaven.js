@@ -1,4 +1,5 @@
-var baseStatFile = "seahaven";
+baseStatFile = "seahaven";
+overrideTitle = "Seahaven Towers";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

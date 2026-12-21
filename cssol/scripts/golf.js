@@ -47,6 +47,7 @@ function changeDiff(firstTime) {
 	switch (solGame.difficulty) {
 		case 1:
 			baseStatFile = "relaxedGolf";
+			overrideTitle = "Relaxed Golf Solitaire";
 			scoringModel = "golfUpDnAnyWrap";
 			break;
 		case 2:
@@ -55,6 +56,7 @@ function changeDiff(firstTime) {
 			break;
 		case 3:
 			baseStatFile = "deadKing";
+			overrideTitle = "Dead King Golf";
 			scoringModel = "golfUpDnAnyNoking";
 			break;
 	}

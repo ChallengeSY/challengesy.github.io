@@ -1,4 +1,5 @@
 baseStatFile = "goodMeasure";
+overrideTitle = "Good Measure Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

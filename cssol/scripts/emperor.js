@@ -49,6 +49,7 @@ function changeDiff(firstTime) {
 		case 1:
 			baseStatFile = "rankFile";
 			tableauMovement = "builds";
+			overrideTitle = "Rank and File Solitaire";
 			break;
 		case 2:
 			baseStatFile = "emperor";

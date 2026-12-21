@@ -5,6 +5,7 @@ window.onbeforeunload = function(event) {confirmLeave(event, "")};
 window.ondragover = allowDrop;
 window.ondrop = deselectAll;
 window.onkeydown = readKeyInput;
+var overrideTitle = "";
 var buildTxt = "";
 var allowAnyBaseRank = false;
 var KAbuild = false;
@@ -451,6 +452,25 @@ function reposElement(objId, newX, newY) {
 	}
 }
 
+function writeCommands(allowUndo) {
+	document.write("<input id=\"newGame\" class=\"button\" type=\"button\" value=\"New\" onclick=\"newGame(false,true)\" title=\"Starts a new game\" />&nbsp;");
+	if (allowUndo) {
+		document.write("<input id=\"restartGame\" class=\"button\" type=\"button\" value=\"Restart\" onclick=\"restartGame(false)\" title=\"Restarts the game using the same password seed\" />&nbsp;");
+	}
+	if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf")) {
+		document.write("<input id=\"autoBuild\" class=\"button\" type=\"button\" value=\"Autobuild\" onclick=\"autoFinish()\" title=\"Automatically builds foundations where possible\" />&nbsp;");
+	}
+	document.write("<input id=\"helpButton\" class=\"button\" type=\"button\" value=\"Help\" onclick=\"toggleHelp()\" title=\"Toggles game instructions\" />&nbsp;");
+	if (allowUndo) {
+		document.write("<input id=\"undoMove\" class=\"button\" type=\"button\" value=\"Undo\" onclick=\"undoMove()\" title=\"Undoes the last move\" />&nbsp;");
+		document.write("<input id=\"passButton\" class=\"button\" type=\"button\" value=\"Password\" onclick=\"togglePass()\" title=\"Toggles seed password display\" />&nbsp;");
+	}
+	document.write("&mdash; Score: <span id=\"casualScore\">0</span>");
+	if (allowUndo) {
+		document.write("<span id=\"passDisp\"><br />Password: <input id=\"password\" class=\"text\" type=\"text\" size=\"60\" onchange=\"newGame(false,false)\" /></span>");
+	}
+}
+
 /* ------------------------------------------------------------------------ */
 
 function dealStock() {
@@ -862,6 +882,15 @@ function buildCheck(objA, objB, auxConn) {
 				}
 				buildTxt = "Build down tableau by color.";
 				break;
+			case "dnUpColor":
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
+					rankValue[getRank(objA)] == rankValue[getRank(objB)] - 1 ||
+					buildWrap(objA, objB) || buildWrap(objB, objA)) && getColor(objA) == getColor(objB) &&
+					((objA.rank != finalRank && objA.rank != baseRank) || (objB.rank != finalRank && objB.rank != baseRank) || allowTableauWrapping)) {
+					outcome = true;
+				}
+				buildTxt = "Build up or down tableau by color.";
+				break;
 			case "downColorAlt":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					getColor(objA) != getColor(objB) && (objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
@@ -869,12 +898,30 @@ function buildCheck(objA, objB, auxConn) {
 				}
 				buildTxt = "Build down tableau by alternating colors.";
 				break;
+			case "dnUpColorAlt":
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
+					rankValue[getRank(objA)] == rankValue[getRank(objB)] - 1 ||
+					buildWrap(objA, objB) || buildWrap(objB, objA)) && getColor(objA) != getColor(objB) &&
+					((objA.rank != finalRank && objA.rank != baseRank) || (objB.rank != finalRank && objB.rank != baseRank) || allowTableauWrapping)) {
+					outcome = true;
+				}
+				buildTxt = "Build up or down tableau by alternating colors.";
+				break;
 			case "downAnySuit":
 				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 || buildWrap(objA, objB)) &&
 					(objB.rank != finalRank && objA.rank != baseRank || allowTableauWrapping)) {
 					outcome = true;
 				}
 				buildTxt = "Build down tableau regardless of suit.";
+				break;
+			case "dnUpAnySuit":
+				if ((rankValue[getRank(objA)] == rankValue[getRank(objB)] + 1 ||
+					rankValue[getRank(objA)] == rankValue[getRank(objB)] - 1 ||
+					buildWrap(objA, objB) || buildWrap(objB, objA)) &&
+					((objA.rank != finalRank && objA.rank != baseRank) || (objB.rank != finalRank && objB.rank != baseRank) || allowTableauWrapping)) {
+					outcome = true;
+				}
+				buildTxt = "Build up or down tableau regardless of suit.";
 				break;
 			case "sameRank":
 				outcome = (rankValue[getRank(objA)] == rankValue[getRank(objB)]);
@@ -938,6 +985,22 @@ function pairCheck(objA, objB, auxConn) {
 			}
 			buildTxt = "Remove pairs that add up to eleven. (Face cards are instead removed if they match in rank.)";
 			break;
+		case "pairAdd12":
+			if (rankValue[getRank(objA)] + rankValue[getRank(objB)] == 11) {
+				outcome = true;
+			} else if (rankValue[getRank(objA)] >= 12 && rankValue[getRank(objA)] == rankValue[getRank(objB)]) {
+				outcome = true;
+			}
+			buildTxt = "Remove pairs that add up to twelve. (Kings and Queens are instead removed if they match in rank.)";
+			break;
+		case "pairAdd12royal":
+			if (rankValue[getRank(objA)] + rankValue[getRank(objB)] == 11) {
+				outcome = true;
+			} else if (rankValue[getRank(objA)] >= 12 && rankValue[getRank(objB)] >= 12 && rankValue[getRank(objA)] != rankValue[getRank(objB)]) {
+				outcome = true;
+			}
+			buildTxt = "Remove pairs that add up to twelve. (Kings and Queens are instead removed if one is paired with the other.)";
+			break;
 		case "pairAdd13":
 			if (rankValue[getRank(objA)] + rankValue[getRank(objB)] == 13) {
 				outcome = true;
@@ -966,33 +1029,34 @@ function endingCheck() {
 	if (solGame.casualScore >= maxScore) {
 		gameWon();
 	} else {
-		var movesPossible = [0, 0];
+		var movesPoss = [0, 0];
 		var moveCap = 1;
 		var checkAux = null;
+		
 		if (solGame.stockRemain > 0) {
 			if (stockDealTo >= 0) {
 				// Stock is not empty; count it as a legal and unique move whenever manual dealing is enabled
-				movesPossible[0]++;
-				movesPossible[1]++;
+				movesPoss[0]++;
+				movesPoss[1]++;
 			}
 		} else if (solGame.redeals > 0 && solGame.wasteSize > 0) {
 			// Check the waste pile. If no new unique moves are possible, treat redeals as a "duplicate" move
-			movesPossible[0]++;
+			movesPoss[0]++;
 			
 			if (validateWaste()) {
-				movesPossible[1]++;
+				movesPoss[1]++;
 			}
 		} else if (solGame.redeals > 0 && deckCost >= maxScore) {
 			// No waste pile to check. Treat this as a legal and unique move
-			movesPossible[0]++;
-			movesPossible[1]++;
+			movesPoss[0]++;
+			movesPoss[1]++;
 		}
 		
 		for (var b = 0; b < tableauWidth; b++) {
 			if (solGame.height[b] < 0) {
 				if (emptyPileRefills == "anyCard") {
-					movesPossible[0]++;
-					movesPossible[1]++;
+					movesPoss[0]++;
+					movesPoss[1]++;
 					moveCap = moveCap * freeSpaceMult;
 				}
 			}
@@ -1012,15 +1076,15 @@ function endingCheck() {
 			for (var r = 0; r < 49; r++) {
 				if (solGame.reserveSlot[r] == null) {
 					if (r < reserveReusable) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+						movesPoss[0]++;
+						movesPoss[1]++;
 					}
 				} else if (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1)) {
 					for (var dx = 0; dx < tableauWidth; dx++) {
 						if (solGame.height[dx] >= 0) {
 							if (buildCheck(solGame.reserveSlot[r],solGame.stockPile[solGame.wasteSize])) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							}
 						}
 					}
@@ -1031,8 +1095,8 @@ function endingCheck() {
 				for (var y = 0; y < tableauDepth; y++) {
 					for (var x = 0; x < mountainWidth; x++) {
 						if (solGame.tableau[x][y] && !solGame.obstructed[x][y] && buildCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						}
 					}
 				}
@@ -1040,8 +1104,8 @@ function endingCheck() {
 				for (var a = 0; a < tableauWidth; a++) {
 					if (solGame.height[a] >= 0) {
 						if (buildCheck(solGame.tableau[a][solGame.height[a]],solGame.stockPile[solGame.wasteSize])) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						}
 					}
 				}
@@ -1050,14 +1114,14 @@ function endingCheck() {
 			for (var r = 0; r < 49; r++) {
 				if (solGame.reserveSlot[r] == null) {
 					if (r < reserveReusable) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+						movesPoss[0]++;
+						movesPoss[1]++;
 					}
 				} else if (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1)) {
 					if ((scoringModel == "pairAdd13" && solGame.reserveSlot[r].rank == "King") ||
 						(scoringModel == "pairAdd15" && solGame.reserveSlot[r].rank == "Ace")) {
-					movesPossible[0]++;
-					movesPossible[1]++;
+					movesPoss[0]++;
+					movesPoss[1]++;
 					}
 					
 					if (!rectangularTableau) {
@@ -1065,8 +1129,8 @@ function endingCheck() {
 							for (var dx = 0; dx < tableauWidth; dx++) {
 								if (solGame.tableau[dx][dy] && !solGame.obstructed[dx][dy]) {
 									if (pairCheck(solGame.tableau[dx][dy],solGame.reserveSlot[r])) {
-										movesPossible[0]++;
-										movesPossible[1]++;
+										movesPoss[0]++;
+										movesPoss[1]++;
 									}
 								}
 							}
@@ -1075,8 +1139,8 @@ function endingCheck() {
 						for (var dx = 0; dx < tableauWidth; dx++) {
 							if (solGame.height[dx] >= 0) {
 								if (pairCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r])) {
-									movesPossible[0]++;
-									movesPossible[1]++;
+									movesPoss[0]++;
+									movesPoss[1]++;
 								}
 							}
 						}
@@ -1085,8 +1149,8 @@ function endingCheck() {
 					for (var pr = r+1; pr < 49; pr++) {
 						if (reserveStacked == null || solGame.reserveSlot[pr+1] == null || newSubRestack(pr+1)) {
 							if (pairCheck(solGame.reserveSlot[pr],solGame.reserveSlot[r])) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							}
 						}
 					}
@@ -1099,22 +1163,22 @@ function endingCheck() {
 						if (solGame.tableau[x][y] && !solGame.obstructed[x][y]) {
 							if ((scoringModel == "pairAdd13" && solGame.tableau[x][y].rank == "King") ||
 								(scoringModel == "pairAdd15" && solGame.tableau[x][y].rank == "Ace")) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							} else {
 								for (var dy = 0; dy < tableauDepth; dy++) {
 									for (var dx = 0; dx < mountainWidth; dx++) {
 										if (solGame.tableau[dx][dy] && !solGame.obstructed[dx][dy] && (x != dx || y != dy) && pairCheck(solGame.tableau[x][y],solGame.tableau[dx][dy])) {
-											movesPossible[0]++;
-											movesPossible[1]++;
+											movesPoss[0]++;
+											movesPoss[1]++;
 										}
 									}
 								}
 							}
 							
 							if (solGame.wasteSize >= 0 && pairCheck(solGame.tableau[x][y],solGame.stockPile[solGame.wasteSize])) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							}
 						}
 					}
@@ -1124,21 +1188,21 @@ function endingCheck() {
 					if (solGame.tableau[x][solGame.height[x]]) {
 						if ((scoringModel == "pairAdd13" && solGame.tableau[x][solGame.height[x]].rank == "King") ||
 							(scoringModel == "pairAdd15" && solGame.tableau[x][solGame.height[x]].rank == "Ace")) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						} else {
 							for (var dx = x+1; dx < tableauWidth; dx++) {
 								if (pairCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[dx][solGame.height[dx]])) {
-									movesPossible[0]++;
-									movesPossible[1]++;
+									movesPoss[0]++;
+									movesPoss[1]++;
 								}
 							}
 						}
 					}
 							
 					if (solGame.wasteSize >= 0 && pairCheck(solGame.tableau[x][solGame.height[x]],solGame.stockPile[solGame.wasteSize])) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+						movesPoss[0]++;
+						movesPoss[1]++;
 					}
 				}
 			}
@@ -1146,36 +1210,36 @@ function endingCheck() {
 			if (solGame.wasteSize >= 0) {
 				if ((scoringModel == "pairAdd13" && solGame.stockPile[solGame.wasteSize].rank == "King") ||
 					(scoringModel == "pairAdd15" && solGame.stockPile[solGame.wasteSize].rank == "Ace")) {
-					movesPossible[0]++;
-					movesPossible[1]++;
+					movesPoss[0]++;
+					movesPoss[1]++;
 				}
 			}
 		} else {
 			for (var r = 0; r < 49; r++) {
 				if (solGame.reserveSlot[r] == null) {
 					if (r < reserveReusable) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+						movesPoss[0]++;
+						movesPoss[1]++;
 						moveCap++;
 					}
 				} else if (!reserveTerrace && (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1))) {
 					for (var dx = 0; dx < tableauWidth; dx++) {
 						if (solGame.height[dx] >= 0) {
 							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[dx] + 1 < heightLimit) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							}
 						} else if (emptyPileRefills == "finalRank" && solGame.reserveSlot[r].rank == finalRank) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						}
 					}
 					
 					if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 						for (var f = 0; f < wizardDecks*4; f++) {
 							if (foundationCheck(solGame.foundationPile[f], solGame.reserveSlot[r], f >= wizardDecks*2)) {
-								movesPossible[0]++;
-								movesPossible[1]++;
+								movesPoss[0]++;
+								movesPoss[1]++;
 							}
 						}
 					}
@@ -1186,20 +1250,20 @@ function endingCheck() {
 				for (var w = 0; w < tableauWidth; w++) {
 					if (solGame.height[w] >= 0) {
 						if (buildCheck(solGame.tableau[w][solGame.height[w]],solGame.stockPile[solGame.wasteSize]) && solGame.height[w] + 1 < heightLimit) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						}
 					} else if (emptyPileRefills == "finalRank" && solGame.stockPile[solGame.wasteSize].rank == finalRank) {
-						movesPossible[0]++;
-						movesPossible[1]++;
+						movesPoss[0]++;
+						movesPoss[1]++;
 					}
 				}
 				
 				if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 					for (var f = 0; f < wizardDecks*4; f++) {
 						if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[solGame.wasteSize], f >= wizardDecks*2)) {
-							movesPossible[0]++;
-							movesPossible[1]++;
+							movesPoss[0]++;
+							movesPoss[1]++;
 						}
 					}
 				}
@@ -1214,26 +1278,26 @@ function endingCheck() {
 									if (x != dx) {
 										if (solGame.height[dx] >= 0) {
 											if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.tableau[x][y]) && solGame.height[x] + solGame.height[dx]-y + 1 < heightLimit) {
-												movesPossible[0]++;
+												movesPoss[0]++;
 												
 												if (((solGame.height[x] == 0 && emptyPileRefills != "anyCard") ||
-													(y > 0 && (!buildCheck(solGame.tableau[x][y-1],solGame.tableau[x][y],checkAux)) || y == solGame.downturn[x])) && 
+													((y > 0 && buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.tableau[x][y],checkAux) && !buildCheck(solGame.tableau[x][y-1],solGame.tableau[x][y],checkAux)) || y == solGame.downturn[x])) && 
 													((solGame.tableau[x][y].rank != finalRank && solGame.tableau[dx][solGame.height[dx]].rank != baseRank) || y > 0)) {
-													movesPossible[1]++;
+													movesPoss[1]++;
 												}
 											}
 										} else if (emptyPileRefills == "finalRank" && solGame.tableau[x][y].rank == finalRank) {
 											if (y > 0) {
-												movesPossible[0]++;
-												movesPossible[1]++;
+												movesPoss[0]++;
+												movesPoss[1]++;
 											}
 										}
 									}
 								}
 								
 								if (validateKAcombo(x,y)) {
-									movesPossible[0]++;
-									movesPossible[1]++;
+									movesPoss[0]++;
+									movesPoss[1]++;
 								}
 							} else {
 								break;
@@ -1243,8 +1307,8 @@ function endingCheck() {
 						if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
 							for (var f = 0; f < wizardDecks*4; f++) {
 								if (foundationCheck(solGame.foundationPile[f], solGame.tableau[x][solGame.height[x]], f >= wizardDecks*2)) {
-									movesPossible[0]++;
-									movesPossible[1]++;
+									movesPoss[0]++;
+									movesPoss[1]++;
 									break;
 								}
 							}
@@ -1263,14 +1327,14 @@ function endingCheck() {
 		var lowStock = ((stockDealTo >= 0 && stockDealTo < 2 && solGame.stockRemain <= wasteDealBy) ||
 			(stockDealTo >= 2 && solGame.stockRemain < tableauWidth) || stockDealTo < 0);
 		
-		if (movesPossible[0] <= 0) {
+		if (movesPoss[0] <= 0) {
 			noMovesLeft();
-		} else if (movesPossible[1] <= 0) {
+		} else if (movesPoss[1] <= 0) {
 			updateStatus("Warning! There appears to be no unique moves...");
-		} else if (movesPossible[0] <= 1 && solGame.totalMoves > 0 && lowStock) {
+		} else if (movesPoss[0] <= 1 && solGame.totalMoves > 0 && lowStock) {
 			updateStatus("Tension is brewing...");
 		}
-		console.log(movesPossible[0]+" move(s) possible. ("+movesPossible[1]+" unique)");
+		console.log(movesPoss[0]+" move(s) possible. ("+movesPoss[1]+" unique)");
 	}
 }
 
@@ -2236,169 +2300,17 @@ function newGame(greetings, newSeed) {
 		renderPlayarea();
 		
 		if (greetings) {
-			var title = "";
+			var title = baseStatFile.charAt(0).toUpperCase()+baseStatFile.substring(1)+" Solitaire";
 			
-			switch (baseStatFile) {
-				case "seriesPlay":
-					title = seriesName;
-					if (seriesName.search(" ") < 0) { 
-						title = title + " Solitaire";
-					}
-					break;
-				case "8off":
-					title = "Eight Off Solitaire";
-					break;
-				case "10across":
-					title = "Ten Across Solitaire";
-					break;
-				case "40thieves":
-					title = "Forty Thieves Solitaire";
-					break;
-				case "agnesBernauer":
-					title = "Agnes Bernauer";
-					break;
-				case "agnesSorel":
-					title = "Agnes Sorel";
-					break;
-				case "ausPat":
-					title = "Australian Patience";
-					break;
-				case "bakers13":
-					title = "Baker's Dozen Solitaire";
-					break;
-				case "bakersGame":
-					title = "Baker's Game Solitaire";
-					break;
-				case "beleaguered":
-					title = "Beleaguered Castle";
-					break;
-				case "big40":
-					title = "Big Forty Solitaire";
-					break;
-				case "block10":
-					title = "Block Ten Solitaire";
-					break;
-				case "challengeFC":
-					title = "Challenge FreeCell";
-					break;
-				case "chineseD":
-					title = "Chinese Discipline";
-					break;
-				case "deadKing":
-					title = "Dead King Golf";
-					break;
-				case "deadKingThieves":
-					title = "Dead King Thieves";
-					break;
-				case "forecell":
-					title = "ForeCell Solitaire";
-					break;
-				case "fourteen":
-					title = "Fourteen Out";
-					break;
-				case "freecell":
-					title = "FreeCell Solitaire";
-					break;
-				case "garden":
-					title = "the Flower Garden";
-					break;
-				case "goldRush":
-					title = "Gold Rush Solitaire";
-					break;
-				case "goodMeasure":
-					title = "Good Measure Solitaire";
-					break;
-				case "kingcell":
-					title = "KingCell Solitaire";
-					break;
-				case "kingAlbert":
-					title = "King Albert Solitaire";
-					break;
-				case "kingTut":
-					title = "King Tut Solitaire";
-					break;
-				case "klondike3s":
-					title = "Klondike by Threes";
-					break;
-				case "ladyJane":
-					title = "Lady Jane Solitaire";
-					break;
-				case "lexington":
-					title = "Lexington Harp";
-					break;
-				case "napoleonExile":
-					title = "Napoleon's Exile";
-					break;
-				case "napoleonSquare":
-					title = "Napoleon's Square";
-					break;
-				case "nwTerritory":
-					title = "Northwest Territory";
-					break;
-				case "number12":
-					title = "Number Twelve Solitaire";
-					break;
-				case "parallel14":
-					title = "Parallel XIV";
-					break;
-				case "parallel15":
-					title = "Parallel XV";
-					break;
-				case "rankFile":
-					title = "Rank and File";
-					break;
-				case "relaxedGolf":
-					title = "Relaxed Golf Solitaire";
-					break;
-				case "relaxedThieves":
-					title = "Relaxed Thieves Solitaire";
-					break;
-				case "russianSol":
-					title = "Russian Solitaire";
-					break;
-				case "seahaven":
-					title = "Seahaven Towers";
-					break;
-				case "simonJester":
-					title = "Simon Jester";
-					break;
-				case "spider1":
-					// Fall thru
-				case "spider2":
-					title = "Spider Solitaire";
-					break;
-				case "spiderette1":
-					// Fall thru
-				case "spiderette2":
-					title = "Spiderette Solitaire";
-					break;
-				case "spidercells":
-					title = "SpiderCells Solitaire";
-					break;
-				case "skyscraper":
-					title = "Skyscraper Tower";
-					break;
-				case "streetsAlleys":
-					title = "Streets and Alleys";
-					break;
-				case "superFC":
-					title = "Super Challenge FreeCell";
-					break;
-				case "thievesEgypt":
-					title = "Thieves of Egypt";
-					break;
-				case "tripeaks":
-					title = "TriPeaks Solitaire";
-					break;
-				case "wish":
-					title = "The Wish";
-					break;
-				case "wizard":
-					title = "Solitaire Wizard";
-					break;
-				default:
-					title = baseStatFile.charAt(0).toUpperCase()+baseStatFile.substring(1)+" Solitaire";
-					break;
+			if (baseStatFile == "seriesPlay") {
+				title = seriesName;
+				if (seriesName.search(" ") < 0) { 
+					title = title + " Solitaire";
+				}
+			} else if (baseStatFile == "wizard") {
+				title = "Solitaire Wizard";
+			} else if (overrideTitle != "") {
+				title = overrideTitle;
 			}
 			
 			updateStatus("Welcome to "+title+".");

@@ -21,8 +21,7 @@
 	// Scoring Settings
 	wizardDecks = parseInt(getParam("decks"));
 	scoringModel = getParam("scoring");
-	var allowAutobuild = true;
-	if (scoringModel == "buildUpSuit" || scoringModel == "buildUpColorAlt" || scoringModel == "buildUpColor" || scoringModel == "buildUpAnySuit") {
+	if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf")) {
 		setBaseRank(getParam("baseRank"));
 		if (baseRank == "") {
 			allowAnyBaseRank = true;
@@ -34,12 +33,11 @@
 	} else {
 		setBaseRank("Ace");
 		startingCards = 0;
-		allowAutobuild = false;
 	}
 	
 	// Tableau Settings
 	tableauStructure = getParam("tableauOverride");
-	if (tableauStructure != -1 && tableauStructure != "") {
+	if (readParameter("tableauShape") != "mount" && readParameter("tableauShape") != "parallel" && strlen(readParameter("tableauOverride")) > 0) {
 		tableauStructure = tableauStructure.split("%2C");
 		tableauWidth = tableauStructure.length;
 		tableauShape = "rectCust";
@@ -94,18 +92,7 @@
 <p id="banner"><a href="index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
 <div id="tableau">
 	<div id="commandPanel">
-	<input id="newGame" class="button" type="button" value="New" onclick="newGame(false,true)" title="Starts a new game" />
-	<input id="restartGame" class="button" type="button" value="Restart" onclick="restartGame(false)" title="Restarts the game using the same password" />
-	<script type="text/javascript">
-	if (allowAutobuild) {
-		document.write('<input id="autoBuild" class="button" type="button" value="Autobuild" onclick="autoFinish()" title="Automatically builds foundations where possible" />');
-	}
-	</script>
-	<input id="helpButton" class="button" type="button" value="Specs" onclick="toggleHelp(false)" title="Toggles game specifications" />
-	<input id="undoMove" class="button" type="button" value="Undo" onclick="undoMove()" title="Undoes the last move" />
-	<input id="passButton" class="button" type="button" value="Password" onclick="togglePass()" title="Toggles seed password display" />
-	&mdash; Score: <span id="casualScore">0</span>
-	<span id="passDisp"><br>Password: <input id="password" class="text" type="text" size="60" onchange="newGame(false,false)"></span>
+	<script type="text/javascript">writeCommands(true);</script>
 	</div>
 
 	<!-- Playfield elements will be made here -->
@@ -122,13 +109,8 @@ document.write("Scoring: "+getParam("scoring")+" &mdash; ");
 document.write("Tableau Building: "+getParam("tableauBuilding")+" &mdash; ");
 document.write("Movement: "+getParam("movement")+" &mdash; ");
 document.write("Empty Piles: "+getParam("tableauEmpty")+" &mdash; ");
-document.write("Reserve stacked: ");
-if (getParam("reserveStacked") != -1) {
-	document.write("true");
-} else {
-	document.write("false");
-}
-document.write(" &mdash; Redeals: ");
+document.write("Reserve stacks: "+getParam("reserveStacks")+" &mdash; ");
+document.write("Redeals: ");
 if (getParam("redeals") == "-1") {
 	document.write("Endless");
 } else {

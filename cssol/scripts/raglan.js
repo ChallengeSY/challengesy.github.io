@@ -67,6 +67,7 @@ function applyDiffSpecs() {
 			prefilledReserve = 7;
 			
 			baseStatFile = "kingAlbert";
+			overrideTitle = "King Albert Solitaire";
 			break;
 	}
 }

@@ -1,4 +1,5 @@
 baseStatFile = "spidercells";
+overrideTitle = "SpiderCells Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "noneScoreSpider";

@@ -1,3 +1,4 @@
+overrideTitle = "Spiderette Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildKASpider";

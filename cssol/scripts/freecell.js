@@ -63,25 +63,31 @@ function applyDiffSpecs() {
 			baseStatFile = "kingcell";
 			tableauBuilding = "downAnySuit";
 			emptyPileRefills = "finalRank";
+			overrideTitle = "KingCell Solitaire";
 			break;
 		case 2:
 			baseStatFile = "freecell";
+			overrideTitle = "FreeCell Solitaire";
 			break;
 		case 3:
 			baseStatFile = "challengeFC";
+			overrideTitle = "Challenge FreeCell";
 			challengeDealing = true;
 			break;
 		case 4:
 			baseStatFile = "forecell";
+			overrideTitle = "ForeCell Solitaire";
 			emptyPileRefills = "finalRank";
 			prefilledReserve = 4;
 			break;
 		case 5:
 			baseStatFile = "bakersGame";
+			overrideTitle = "Baker's Game Solitaire";
 			tableauBuilding = "downSuit";
 			break;
 		case 6:
 			baseStatFile = "superFC";
+			overrideTitle = "Super Challenge FreeCell";
 			emptyPileRefills = "finalRank";
 			challengeDealing = true;
 			break;

@@ -1,4 +1,5 @@
-var baseStatFile = "8off";
+baseStatFile = "8off";
+overrideTitle = "Eight Off Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

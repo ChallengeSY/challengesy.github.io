@@ -1,4 +1,5 @@
-var baseStatFile = "blackhole";
+baseStatFile = "blackhole";
+overrideTitle = "Black Hole Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "golfUpDnAnyWrap";

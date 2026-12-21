@@ -1,4 +1,5 @@
 baseStatFile = "simonJester";
+overrideTitle = "Simon Jester";
 // Wizard Engine Settings
 wizardDecks = 2;
 scoringModel = "buildKASpider";

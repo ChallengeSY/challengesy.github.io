@@ -66,6 +66,7 @@ function changeDiff(firstTime) {
 			break;
 		case 2:
 			baseStatFile = "garden";
+			overrideTitle = "the Flower Garden";
 			tableauMovement = "oneCard";
 			break;
 	}

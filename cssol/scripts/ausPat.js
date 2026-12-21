@@ -1,4 +1,5 @@
 baseStatFile = "ausPat";
+overrideTitle = "Australian Patience";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

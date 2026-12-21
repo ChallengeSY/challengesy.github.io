@@ -67,11 +67,13 @@ function applyDiffSpecs() {
 			break;
 		case 2:
 			baseStatFile = "goldRush";
+			overrideTitle = "Gold Rush Solitaire";
 			maxRedeals = 2;
 			dynamicDealCt = true;
 			break;
 		case 3:
 			baseStatFile = "klondike3s";
+			overrideTitle = "Klondike by Threes";
 			break;
 		case 4:
 			baseStatFile = "saratoga";

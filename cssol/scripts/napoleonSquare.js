@@ -1,4 +1,5 @@
 baseStatFile = "napoleonSquare";
+overrideTitle = "Napoleon's Square";
 // Wizard Engine Settings
 wizardDecks = 2;
 scoringModel = "buildUpSuit";

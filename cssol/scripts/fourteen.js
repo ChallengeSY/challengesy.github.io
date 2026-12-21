@@ -1,4 +1,5 @@
 baseStatFile = "fourteen";
+overrideTitle = "Fourteen Out";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "pairAdd14";

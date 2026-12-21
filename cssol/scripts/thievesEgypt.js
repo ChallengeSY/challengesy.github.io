@@ -1,4 +1,5 @@
 baseStatFile = "thievesEgypt";
+overrideTitle = "Thieves of Egypt";
 // Wizard Engine Settings
 wizardDecks = 2;
 scoringModel = "buildUpSuit";

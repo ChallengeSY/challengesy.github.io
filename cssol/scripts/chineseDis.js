@@ -1,4 +1,5 @@
-baseStatFile = "chineseD";
+baseStatFile = "chineseDis";
+overrideTitle = "Chinese Discipline";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

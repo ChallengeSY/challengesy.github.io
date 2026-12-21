@@ -1,4 +1,5 @@
 baseStatFile = "nwTerritory";
+overrideTitle = "Northwest Territory";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

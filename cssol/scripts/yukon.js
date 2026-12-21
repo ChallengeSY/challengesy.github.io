@@ -52,6 +52,7 @@ function changeDiff(firstTime) {
 			break;
 		case 3:
 			baseStatFile = "russianSol";
+			overrideTitle = "Russian Solitaire";
 			tableauBuilding = "downSuit";
 			break;
 	}

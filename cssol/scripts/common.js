@@ -206,7 +206,6 @@ function undoMove() {
 			playSound(cardDown);
 			if (!traditionalStock || stockDealTo < 0 || stockDealTo > 1) {
 				cardsDealt = wizardDecks * (52+totalJokers) - solGame.stockRemain;
-				console.log(cardsDealt);
 			}
 		
 			if (allowAnyBaseRank && solGame.casualScore <= 0) {
@@ -1456,36 +1455,38 @@ function getRank(object) {
 			return i;
 		}
 	}
+	
+	return -1;
 }
 
 function distFromBase(object, baseRank, direct) {
 	var ranks = ["Joker", "Ace", "2", "3", "4", "5", "6", "7", "8",
 		"9", "10", "Jack", "Queen", "King"];
 		
-	getRank = [0, 0];
+	interRank = [0, 0];
 	
 	for (var i = 0; i < 14; i++) {
 		if (object.rank == ranks[i]) {
 			if (direct > 0) {
-				getRank[0] = i;
+				interRank[0] = i;
 			} else {
-				getRank[1] = i;
+				interRank[1] = i;
 			}
 		}
 		
 		if (baseRank == ranks[i]) {
 			if (direct > 0) {
-				getRank[1] = i;
+				interRank[1] = i;
 			} else {
-				getRank[0] = i;
+				interRank[0] = i;
 			}
 		}
 	}
 	
-	if (getRank[1] > getRank[0]) {
-		return getRank[1] - getRank[0] + 13;
+	if (interRank[1] > interRank[0]) {
+		return interRank[1] - interRank[0] + 13;
 	} else {
-		return getRank[1] - getRank[0];
+		return interRank[1] - interRank[0];
 	}
 }
 

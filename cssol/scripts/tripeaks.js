@@ -1,4 +1,5 @@
-var baseStatFile = "tripeaks";
+baseStatFile = "tripeaks";
+overrideTitle = "TriPeaks Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "golfUpDnAnyWrap";

@@ -1,4 +1,5 @@
 baseStatFile = "10across";
+overrideTitle = "Ten Across Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "noneScoreSpider";

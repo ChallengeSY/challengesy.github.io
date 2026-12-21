@@ -1,4 +1,5 @@
 baseStatFile = "agnesSorel";
+overrideTitle = "Agnes Sorel";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";

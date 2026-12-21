@@ -1,3 +1,4 @@
+overrideTitle = "Spider Solitaire";
 // Wizard Engine Settings
 wizardDecks = 2;
 scoringModel = "buildKASpider";

@@ -1,4 +1,5 @@
 baseStatFile = "bakers13";
+overrideTitle = "Baker's Dozen Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
 scoringModel = "buildUpSuit";
