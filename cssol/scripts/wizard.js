@@ -64,7 +64,7 @@ function setupGame() {
 			tableauPanel.appendChild(divFrag);
 		}
 		
-		topPadding = 145 + wizardDecks*5;
+		topPadding = 150;
 		if (!golfGame && window.innerHeight && window.innerHeight <= 768) {
 			// Small height detected. Prohibit fanned waste pile in non-Golf games
 			if (stockDealTo == 1) {
