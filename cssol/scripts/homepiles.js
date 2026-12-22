@@ -47,7 +47,7 @@ function foundationCheck(objA, objB, reverse) {
 			for (var f = 0; f < wizardDecks*2; f++) {
 				if (solGame.foundationPile[f] && 
 					((distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
-					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
+					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && getColor(solGame.foundationPile[f]) != getColor(objB)))) {
 					activeSuitCount++;
 				}
 			}
@@ -88,8 +88,8 @@ function foundationCheck(objA, objB, reverse) {
 		} else if (scoringModel == "halfNhalfColorAlt") {
 			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
 				if (solGame.foundationPile[f] && 
-					((distFromBase(solGame.foundationPile[f],finalRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
-					(distFromBase(solGame.foundationPile[f],finalRank,1) % 2 == 1 && !getColor(solGame.foundationPile[f]) == getColor(objB)))) {
+					((distFromBase(solGame.foundationPile[f],finalRank,-1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
+					(distFromBase(solGame.foundationPile[f],finalRank,-1) % 2 == 1 && getColor(solGame.foundationPile[f]) != getColor(objB)))) {
 					activeSuitCount++;
 				}
 			}

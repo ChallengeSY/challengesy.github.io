@@ -23,6 +23,20 @@ maxReserve = 0;
 prefilledReserve = 0;
 deckCost = 4;
 
+reverseRender = true;
+
+function customRender() {
+	emptyAutoRefills = 0;
+	
+	/*
+	 * If the tableau has been emptied and the game has not been won,
+	 * silently deal a new row of cards. This process saves a move.
+	 */
+	if (solGame.casualScore + solGame.stockRemain == 52 && solGame.casualScore < maxScore) {
+		emptyAutoRefills = 1;
+	}
+}
+
 function mutateSetup() {
 	for (var y = 0; y < 52; y++) {
 		for (var x = 0; x < 4; x++) {

@@ -1222,16 +1222,18 @@ function endingCheck() {
 						movesPoss[1]++;
 						moveCap++;
 					}
-				} else if (!reserveTerrace && (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1))) {
-					for (var dx = 0; dx < tableauWidth; dx++) {
-						if (solGame.height[dx] >= 0) {
-							if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[dx] + 1 < heightLimit) {
+				} else if (reserveStacked == null || solGame.reserveSlot[r+1] == null || newSubRestack(r+1)) {
+					if (!reserveTerrace) {
+						for (var dx = 0; dx < tableauWidth; dx++) {
+							if (solGame.height[dx] >= 0) {
+								if (buildCheck(solGame.tableau[dx][solGame.height[dx]],solGame.reserveSlot[r]) && solGame.height[dx] + 1 < heightLimit) {
+									movesPoss[0]++;
+									movesPoss[1]++;
+								}
+							} else if (emptyPileRefills == "finalRank" && solGame.reserveSlot[r].rank == finalRank) {
 								movesPoss[0]++;
 								movesPoss[1]++;
 							}
-						} else if (emptyPileRefills == "finalRank" && solGame.reserveSlot[r].rank == finalRank) {
-							movesPoss[0]++;
-							movesPoss[1]++;
 						}
 					}
 					

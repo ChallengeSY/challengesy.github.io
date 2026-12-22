@@ -1,4 +1,4 @@
-var baseStatFile = "terrace";
+baseStatFile = "terrace";
 // Wizard Engine Settings
 wizardDecks = 2;
 scoringModel = "buildUpColorAlt";
@@ -25,9 +25,6 @@ reserveStacked = [0];
 prefilledReserve = 11;
 reserveTerrace = true;
 deckCost = 15;
-
-wizardDecks = 2;
-maxScore = 104;
 
 reverseRender = true;
 

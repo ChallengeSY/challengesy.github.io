@@ -1483,11 +1483,7 @@ function distFromBase(object, baseRank, direct) {
 		}
 	}
 	
-	if (interRank[1] > interRank[0]) {
-		return interRank[1] - interRank[0] + 13;
-	} else {
-		return interRank[1] - interRank[0];
-	}
+	return (interRank[0] - interRank[1] + 13) % 13;
 }
 
 function buildWrap(objA, objB) {
