@@ -20,8 +20,8 @@ function playReserve(event) {
 		updateStatus("The game has already ended!");
 		event.preventDefault();
 		event.stopPropagation();
-	} else if (reserveTerrace && solGame.casualScore <= 0) {
-		updateStatus("The reserve pool is not usable until at least 1 card has been scored.");
+	} else if (reserveTerrace && baseRank == "") {
+		updateStatus("The reserve pool is not usable until a base rank has been established.");
 		skipSounds = 2;
 		event.preventDefault();
 		event.stopPropagation();

@@ -1,7 +1,9 @@
 var finishPtr;
 var KAbuild = false;
 var maxScore = 52;
+var foundationPiles = 24;
 var foundationsReusable = false;
+var allowFoundationWrapping = false;
 var buildFoundString = "";
 setBaseRank("Ace");
 
@@ -22,7 +24,7 @@ function foundationCheck(objA, objB, reverse) {
 		var activeSuitCount = 0;
 		
 		if (scoringModel == "halfNhalfSuit") {
-			for (var f = 0; f < wizardDecks*2; f++) {
+			for (var f = 0; f < foundationPiles/2; f++) {
 				if (solGame.foundationPile[f] && solGame.foundationPile[f].suit == objB.suit) {
 					activeSuitCount++;
 				}
@@ -33,7 +35,7 @@ function foundationCheck(objA, objB, reverse) {
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColor") {
-			for (var f = 0; f < wizardDecks*2; f++) {
+			for (var f = 0; f < foundationPiles/2; f++) {
 				if (solGame.foundationPile[f] && getColor(solGame.foundationPile[f]) == getColor(objB)) {
 					activeSuitCount++;
 				}
@@ -44,7 +46,7 @@ function foundationCheck(objA, objB, reverse) {
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColorAlt") {
-			for (var f = 0; f < wizardDecks*2; f++) {
+			for (var f = 0; f < foundationPiles/2; f++) {
 				if (solGame.foundationPile[f] && 
 					((distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
 					(distFromBase(solGame.foundationPile[f],baseRank,1) % 2 == 1 && getColor(solGame.foundationPile[f]) != getColor(objB)))) {
@@ -64,7 +66,7 @@ function foundationCheck(objA, objB, reverse) {
 		var activeSuitCount = 0;
 		
 		if (scoringModel == "halfNhalfSuit") {
-			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+			for (var f = foundationPiles/2; f < foundationPiles; f++) {
 				if (solGame.foundationPile[f] && solGame.foundationPile[f].suit == objB.suit) {
 					activeSuitCount++;
 				}
@@ -75,7 +77,7 @@ function foundationCheck(objA, objB, reverse) {
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColor") {
-			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+			for (var f = foundationPiles/2; f < foundationPiles; f++) {
 				if (solGame.foundationPile[f] && getColor(solGame.foundationPile[f]) == getColor(objB)) {
 					activeSuitCount++;
 				}
@@ -86,7 +88,7 @@ function foundationCheck(objA, objB, reverse) {
 				return false;
 			}
 		} else if (scoringModel == "halfNhalfColorAlt") {
-			for (var f = wizardDecks*2; f < wizardDecks*4; f++) {
+			for (var f = foundationPiles/2; f < foundationPiles; f++) {
 				if (solGame.foundationPile[f] && 
 					((distFromBase(solGame.foundationPile[f],finalRank,-1) % 2 == 0 && getColor(solGame.foundationPile[f]) == getColor(objB)) ||
 					(distFromBase(solGame.foundationPile[f],finalRank,-1) % 2 == 1 && getColor(solGame.foundationPile[f]) != getColor(objB)))) {
@@ -101,6 +103,10 @@ function foundationCheck(objA, objB, reverse) {
 		}
 		
 		buildLegal = true;
+	} else if (!allowFoundationWrapping && objA != null && ((objA.rank == finalRank && buildDirect > 0) ||
+		(objA.rank == baseRank && buildDirect < 0))) {
+		buildFoundString = "This foundation pile can accept no more cards.";
+		return false;
 	}
 	
 	if (scoringModel.startsWith("buildUp")) {
@@ -177,10 +183,6 @@ function foundationCheck(objA, objB, reverse) {
 		buildFoundString += " starting with the " + finalRank;
 	}
 	
-	if (objA != null && ((objB.rank == baseRank && buildDirect > 0) || (objB.rank == finalRank && buildDirect < 0))) {
-		buildLegal = false;
-	}
-	
 	return buildLegal;
 }
 
@@ -236,7 +238,7 @@ function playFoundation(event) {
 		selectionRef = document.getElementById("waste" + solGame.wasteSize);
 		deselectCard(selectionRef);
 		
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= wizardDecks*2)) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= foundationPiles/2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.stockPile[solGame.wasteSize];
@@ -257,7 +259,7 @@ function playFoundation(event) {
 		selectionRef = document.getElementById("open" + reserveID);
 		deselectCard(selectionRef);
 
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= wizardDecks*2)) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= foundationPiles/2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.reserveSlot[reserveID];
@@ -273,13 +275,13 @@ function playFoundation(event) {
 		selectX = -1;
 		endingCheck();
 	} else {
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= wizardDecks*2)) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= foundationPiles/2)) {
 			recordMove();
 			for (var z = 0; z <= selectDepth; z++) {
 				yRef = solGame.height[selectX] - z;
 				selectionRef = document.getElementById("x" + selectX + "y" + yRef);
 
-				if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][yRef],whichPile >= wizardDecks*2)) {
+				if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][yRef],whichPile >= foundationPiles/2)) {
 					solGame.foundationPile[whichPile] = solGame.tableau[selectX][yRef];
 					solGame.tableau[selectX][yRef] = null;
 					solGame.casualScore++;
@@ -325,7 +327,7 @@ function autoFoundation(internalSelect, whichPile) {
 		
 		if (solGame.wasteSize < 0) {
 			//Failsafe in case waste pile is empty
-		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= wizardDecks*2)) {
+		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.stockPile[solGame.wasteSize],whichPile >= foundationPiles/2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.stockPile[solGame.wasteSize];
@@ -345,7 +347,7 @@ function autoFoundation(internalSelect, whichPile) {
 		
 		if (!solGame.reserveSlot[reserveID]) {
 			//Failsafe in case slot is empty
-		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= wizardDecks*2)) {
+		} else if (foundationCheck(solGame.foundationPile[whichPile],solGame.reserveSlot[reserveID],whichPile >= foundationPiles/2)) {
 			recordMove();
 			updateStatus("&emsp;");
 			solGame.foundationPile[whichPile] = solGame.reserveSlot[reserveID];
@@ -362,7 +364,7 @@ function autoFoundation(internalSelect, whichPile) {
 		selectionRef = document.getElementById("x" + selectX + "y" + solGame.height[selectX]);
 		deselectCard(selectionRef);
 		
-		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= wizardDecks*2)) {
+		if (foundationCheck(solGame.foundationPile[whichPile],solGame.tableau[selectX][solGame.height[selectX]],whichPile >= foundationPiles/2)) {
 			updateStatus("&emsp;");
 			recordMove();
 			solGame.foundationPile[whichPile] = solGame.tableau[selectX][solGame.height[selectX]];
@@ -390,7 +392,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			if (reserveCount > 0 && (reserveReusable > 0 || reserveStacked != null)) {
 				for (var j = 0; j < reserveCount; j++) {
 					if (solGame.reserveSlot[j] && (!solGame.reserveSlot[j+1] || !reserveStacked || newSubRestack(j+1))) {
-						for (i = 0; i < wizardDecks*4; i++) {
+						for (i = 0; i < foundationPiles; i++) {
 							success = autoFoundation(j+reserveStart,i);
 							
 							if (success) {
@@ -403,7 +405,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			
 			// Waste pile comes next
 			if (wastePresent) {
-				for (i = 0; i < wizardDecks*4; i++) {
+				for (i = 0; i < foundationPiles; i++) {
 					success = autoFoundation(99,i);
 					
 					if (success) {
@@ -415,7 +417,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			// Tableau next
 			for (var x = 0; x < pileCount; x++) {
 				if (solGame.height[x] >= 0) {
-					for (i = 0; i < wizardDecks*4; i++) {
+					for (i = 0; i < foundationPiles; i++) {
 						success = autoFoundation(x,i);
 						
 						if (success) {
@@ -429,7 +431,7 @@ function roboBuild(pileCount, reserveCount, wastePresent) {
 			if (reserveCount > 0) {
 				for (var j = 0; j < reserveCount; j++) {
 					if (solGame.reserveSlot[j] && (!solGame.reserveSlot[j+1] || !reserveStacked || newSubRestack(j+1))) {
-						for (i = 0; i < wizardDecks*4; i++) {
+						for (i = 0; i < foundationPiles; i++) {
 							success = autoFoundation(j+reserveStart,i);
 							
 							if (success) {

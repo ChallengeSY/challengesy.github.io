@@ -18,13 +18,14 @@
 	<script type="text/javascript" src="../scripts/canfield.js"></script>
 </head>
 <body>
-<p id="banner"><a href="index.php"><img src="../gfx/banner.png" alt="" /></a></p>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
 <div id="tableau">
 	<div id="commandPanel">
 	<script type="text/javascript">writeCommands(true);</script>
 	&mdash;
 	<select id="gameDiff" class="text" onchange="changeDiff(false)">
-	<option>Rainfall</option>
+	<option style="display: none;">Rainfall</option>
+	<option>Rainbow</option>
 	<option selected="selected">Canfield</option>
 	</select>
 	</div>
@@ -47,7 +48,7 @@
 <p>The game is won when all cards are placed in the foundations. But as Canfield knew very well, winning this game is unlikely, as one can manage to place an average of five to six cards.</p>
 
 <h3>Ruleset differences</h3>
-<p>Rainfall is an easier variant that allows 1 card to be dealt to waste at a time; at the expense of redeals being reduced to 2.</p>
+<p>Rainbow is an easier variant that allows 1 card to be dealt to waste at a time, and tableau piles to build down regardless of suit; at the expense of redeals being reduced to 0.</p>
 
 <p class="footer">Documentation is &copy; <a href="http://en.wikipedia.org">Wikipedia Contributors</a>. Freely distributable under the <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons (BY SA) license 3.0</a></p>
 </div>

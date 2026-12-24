@@ -2,7 +2,7 @@ skillBalance = ["Luck only", "Strongly favors luck", "Favors luck",
 	"Slightly favors luck", "Even balance", "Slightly favors skill",
 	"Favors skill", "Strongly favors skill", "Skill only"];
 
-gameLibrary = [{game: "parallel15", weight: 3}];
+gameLibrary = [];
 excludeCt = gameLibrary.length;
 extraVariants = 0;
 fetchCooldown = 0;
@@ -97,7 +97,7 @@ function openMenu(submenu) {
 				["Westcliff", "Courtyard", "Northwest Territory"],
 				["Fourteen Out", "Black Widow", "Seahaven Towers"],
 				["Klondike", "Yukon", "Relaxed Golf"],
-				["Westcliff", "Relaxed Thieves", "Mystery Game"]];
+				["Westcliff", "Relaxed Thieves", "Parallel XV"]];
 			
 			if (seriesGame < 1 || seriesGame > 3 || seriesLives <= 0) {
 				saveInfo.innerHTML = "<button class=\"interact\" disabled=\"disabled\" title=\"There is no saved series to resume\">Resume series</button>";
@@ -159,7 +159,7 @@ function writeRow(namee, winRateT, decks, skill, redeals, playLink, statFile) {
 				gameId = statFile;
 			}
 			
-			// Number of wins
+			// Number of wins and plays
 			document.write("<td><span id=\""+gameId+"W\">0</span> / <span id=\""+gameId+"G\">0</span> (<span id=\""+gameId+"P\">--</span>%)</td>");
 			
 			// Best Time and Best Moves
@@ -168,8 +168,15 @@ function writeRow(namee, winRateT, decks, skill, redeals, playLink, statFile) {
 		
 		if (linkParts.length < 2) {
 			document.write("<td style=\"font-size: 125%;\"><a class=\"interact\" href=\"games/"+linkParts[0]+"."+webExt+"\">Play</a></td>");
+			var ticketCt = Math.max((4 - parseInt(decks)) * 5,(5 - parseInt(decks)) * 2 + 1);
+			if (linkParts[0] == "agnesSorel") {
+				ticketCt = 0; // Exclude this game from the random feature
+			} else if (skill < 2) {
+				// Treat Luck only games as if they were 4-deck games, if they didn't already have that many decks
+				ticketCt = Math.min(ticketCt, 5);
+			}
 			
-			gameLibrary.push({game: linkParts[0], weight: Math.max((4 - parseInt(decks)) * 5,(5 - parseInt(decks)) * 2 + 1)});
+			gameLibrary.push({game: linkParts[0], weight: ticketCt});
 		} else {
 			document.write("<td style=\"font-size: 125%;\"><a class=\"interact\" href=\"games/"+linkParts[0]+"."+webExt+"?"+linkParts[1]+"\">Play</a></td>");
 			extraVariants++;

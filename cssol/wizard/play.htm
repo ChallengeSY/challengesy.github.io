@@ -37,7 +37,7 @@
 	
 	// Tableau Settings
 	tableauStructure = getParam("tableauOverride");
-	if (readParameter("tableauShape") != "mount" && readParameter("tableauShape") != "parallel" && strlen(readParameter("tableauOverride")) > 0) {
+	if (getParam("tableauShape") != "mount" && getParam("tableauShape") != "parallel" && getParam("tableauOverride") != -1 && getParam("tableauOverride") != "") {
 		tableauStructure = tableauStructure.split("%2C");
 		tableauWidth = tableauStructure.length;
 		tableauShape = "rectCust";
@@ -57,10 +57,6 @@
 	downturnPattern = getParam("downturnPatt");
 	if (getParam("finalBottom") != -1) {
 		forceFinalBottom = true;
-	}
-	
-	if (tableauMovement == "spiderStyle" && tableauBuilding != "downSuitAny" && tableauBuilding != "downColor") {
-		tableauMovement == "builds";
 	}
 	
 
@@ -89,12 +85,12 @@
 	</script>
 </head>
 <body>
-<p id="banner"><a href="index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<p id="banner"><a href="index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
 <div id="tableau">
 	<div id="commandPanel">
 	<script type="text/javascript">writeCommands(true);</script>
 	</div>
-
+	
 	<!-- Playfield elements will be made here -->
 </div>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 	<meta name="description" content="JavaScript solitaire games" />
-	<meta name="keywords" content="FreeCell" />
+	<meta name="keywords" content="FreeCell, Tuxedo" />
 	<meta name="author" content="Paul Ruediger" />
 	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 	
@@ -17,7 +17,7 @@
 	<script type="text/javascript" src="../scripts/tuxedo.js"></script>
 </head>
 <body>
-<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
 <div id="tableau">
 	<div id="commandPanel">
 	<script type="text/javascript">writeCommands(true);</script>
@@ -30,28 +30,9 @@
 
 <div id="helpPanel">
 <h2>Instructions</h2>
-<p>Tuxedo is a <a href="freecell.htm">FreeCell</a>-related card game played with a 52-card standard deck. However, there are a few differences</p>
+<p>Tuxedo is a <a href="freecell.htm">FreeCell</a>-related card game. Like FreeCell, empty piles may be filled by any card, foundation piles are built up by suit, and the game is won when all cards are in the foundations.</p>
 
-<h3>Construction and layout</h3>
-<ul>
-<li>One standard 52-card deck is used.</li>
-<li>There are seven open cells and four open foundations.</li>
-<li>Cards are dealt into seven cascades, 7 cards each... Except for the first, fourth, and seventh cascade; which instead have 8 cards each.</li>
-</ul>
-<h3>Building during play</h3>
-<ul>
-<li>The top card of each cascade begins a tableau pile.</li>
-<li>Tableaux must be built down by suit.</li>
-<li>Foundations are built up by suit.</li>
-</ul>
-<h3>Moves</h3>
-<ul>
-<li>Any cell card or top card of any cascade may be moved to build on a tableau pile, or moved to an empty cell, an empty cascade, or its foundation.</li>
-<li>Builds of cards can also be moved to build on existing tableaus, or moved to empty cascades, regardless of empty cells.</li>
-</ul>
-
-<h3>Victory</h3>
-<P>The game is won after all cards are moved to their foundation piles.</p>
+<p>Unlike FreeCell, tableau piles are built down by suit, there are 7 reserve slots, and that builds of cards may be moved.</p>
 
 <p class="footer">Documentation is &copy; <a href="http://en.wikipedia.org">Wikipedia Contributors</a>. Freely distributable under the <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons (BY SA) license 3.0</a></p>
 </div>

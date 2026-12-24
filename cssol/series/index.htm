@@ -211,31 +211,20 @@
 				stockDealTo = 1;
 				deckCost = 35;
 			} else if (seriesSeason == 8) {
-				secretFound = (seriesScore >= 372);
-				
-				if (!secretFound) {
-					seriesName = "Beleaguered Castle";
-					tableauStructure = [6,6,6,6,6,6,6,6];
-					tableauBuilding = "downAnySuit";
-					tableauMovement = "oneCard";
-					emptyPileRefills = "anyCard";
-					startingCards = 4;
-				} else {
-					seriesName = "the secret game";
-					scoringModel = "pairAdd15";
-					tableauShape = "parallel";
-					tableauWidth = 8;
-					tableauDepth = 4;
+				seriesName = "Parallel XV";
+				scoringModel = "pairAdd15";
+				tableauShape = "parallel";
+				tableauWidth = 8;
+				tableauDepth = 4;
 
-					tableauBuilding = "none";
-					tableauMovement = "oneCard";
-					emptyPileRefills = "none";
-					downturnDepth = [3];
-					downturnPattern = "odd";
-					
-					useJokers = [1, 1];
-					deckCost = 32;
-				}
+				tableauBuilding = "none";
+				tableauMovement = "oneCard";
+				emptyPileRefills = "none";
+				downturnDepth = [3];
+				downturnPattern = "odd";
+				
+				useJokers = [1, 1];
+				deckCost = 32;
 			}
 			break;
 	}
@@ -253,7 +242,7 @@
 	</script>
 </head>
 <body>
-<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="" /></a></p>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
 <div id="tableau">
 	<div id="commandPanel">
 	<input id="newGame" class="button" type="button" value="Finish" onclick="finishSeriesGame()" title="Records the current game into the series system" />

@@ -14,7 +14,8 @@ var facedownHints = (getStorage("downturnHints") && isFinite(getStorage("downtur
 var preferDeckId = (getStorage("cardback") && isFinite(getStorage("cardback")) ? getStorage("cardback") : -1);
 var playSfx = (getStorage("playSfx") && isFinite(getStorage("playSfx")) ? getStorage("playSfx") : 1);
 var playMus = (getStorage("playMus") && isFinite(getStorage("playMus")) ? getStorage("playMus") : -1);
-var useJokeStyle = (scriptTime.getUTCDate() == 1 && scriptTime.getUTCMonth() == 3);
+var lastFool = (getStorage("cssolFools") && isFinite(getStorage("cssolFools")) ? getStorage("cssolFools") : -1);
+var enableFools = (scriptTime.getUTCDate() == 1 && scriptTime.getUTCMonth() == 3);
 var emptyAutoRefills = 0;
 var undoCount = 0;
 var handicapCards = 0;
@@ -143,6 +144,16 @@ function exportLog(gameWon) {
 				appendStatus("<br />A perfect score has been achieved on this series!");
 			}
 			appendStatus(" <a href=\"javascript:readSeriesStats('"+genStatsLink+"')\">Check your stats!</a>");
+		}
+	} else if (excludeSuits.length >= 4) {
+		if (gameWon > 0) {
+			excludeSuits = [];
+			useJokers[0] -= 26;
+			useJokers[1] -= 26;
+			lastFool = scriptTime.getUTCFullYear();
+			setStorage("cssolFools", lastFool);
+			
+			appendStatus("<br />April Fools! We hope you enjoyed seeing a barrage of jokers!");
 		}
 	} else if (connectDb) {
 		// This block of code is reserved for database systems
@@ -1257,28 +1268,8 @@ solCard.prototype.innerCode = function() {
 	var suitPip = "&" + this.suit.toLowerCase() + "s;";
 	var faceImg = "";
 	var cornerRank = this.rank.charAt(0);
-	var jokeSuit = null;
 	if (this.rank == "10") {
 		cornerRank = "10";
-	}
-	
-	if (useJokeStyle) {
-		switch (this.suit) {
-			case "Black":
-				// Fall thru
-			case "Spade":
-				jokeSuit = "diamond";
-				break;
-			case "Heart":
-				jokeSuit = "club";
-				break;
-			case "Diamond":
-				jokeSuit = "spade";
-				break;
-			case "Club":
-				jokeSuit = "heart";
-				break;
-		}
 	}
 
 	if (this.rank == "Joker") {
@@ -1684,7 +1675,7 @@ function saveSeriesFile(gameWon) {
 	
 	if (gameWon) {
 		var winBonus = 0;
-		var cardsMod = 0;
+		var cardsMod = -handicapCards;
 		switch (seriesGame) {
 			case 2:
 				if (seriesSeason < 3 || seriesSeason > 6) {
@@ -1696,7 +1687,6 @@ function saveSeriesFile(gameWon) {
 			case 3:
 				if (seriesSeason == 1) {
 					winBonus = 268;
-					cardsMod = -4;
 				} else if (seriesSeason == 2) {
 					winBonus = 248;
 				} else if (seriesSeason == 3 || seriesSeason == 4) {
@@ -1706,12 +1696,7 @@ function saveSeriesFile(gameWon) {
 				} else if (seriesSeason == 7) {
 					winBonus = 333;
 				} else if (seriesSeason == 8) {
-					if (!secretFound) {
-						winBonus = 336;
-						cardsMod = -4;
-					} else {
-						winBonus = 416;
-					}
+					winBonus = 416;
 				}
 				break;
 		}

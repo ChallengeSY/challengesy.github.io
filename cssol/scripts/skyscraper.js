@@ -37,8 +37,8 @@ function mutateSetup() {
 		}
 	}
 	
-	for (var h = 0; h < 12; h++) {
-		if (screenColumns >= 15) {
+	if (screenColumns >= 15) {
+		for (var h = 0; h < 12; h++) {
 			reposElement("home"+h,((h % 3)+12)*COLUMN_WIDTH,Math.floor(h/3)*140);
 		}	
 	}

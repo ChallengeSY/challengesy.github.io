@@ -45,9 +45,14 @@ function setupGame() {
 	pairingGame = (scoringModel.startsWith("pair"));
 	golfGame = (scoringModel.startsWith("golf"));
 	traditionalStock = (!golfGame);
+	try {
+		foundationPiles = Math.min(foundationPiles, wizardDecks*4);
+	} catch {
+		foundationPiles = 0;
+	}
 	
 	if (window.innerWidth) {
-		var screenWidth = window.innerWidth - 20;
+		var screenWidth = window.innerWidth - 16;
 		
 		screenColumns = Math.floor(screenWidth / COLUMN_WIDTH);
 		screenFans = Math.round(screenWidth / FAN_SPACING);
@@ -155,6 +160,12 @@ function setupGame() {
 		}
 	}
 	
+	if ((golfGame || pairingGame) && baseStatFile != "seriesPlay" && enableFools && lastFool < scriptTime.getUTCFullYear() && excludeRanks.length == 0 && excludeSuits.length == 0) {
+		excludeSuits = ["Club", "Diamond", "Heart", "Spade"];
+		useJokers[0] += 26;
+		useJokers[1] += 26;
+	}
+	
 	if (tableauBuilding == "dnUpSuit") {
 		freeSpaceMult = 999;
 	}
@@ -212,7 +223,7 @@ function setupGame() {
 	
 	calcWidthNeeded = calcedReserveWidth + leftPadding;
 	if (scoringModel != "noneScoreSpider" && !pairingGame) {
-		calcWidthNeeded = calcWidthNeeded + wizardDecks*4;
+		calcWidthNeeded = calcWidthNeeded + foundationPiles;
 	}
 	
 	if (stockDealTo == 5 && maxScore - deckCost > 0) {
@@ -268,7 +279,7 @@ function setupGame() {
 		}
 		reserveReusable = maxReserve;
 		
-		if ((scoringModel == "noneScoreSpider" || pairingGame || wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns)) &&
+		if ((scoringModel == "noneScoreSpider" || pairingGame || foundationPiles + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns)) &&
 			deckCost >= maxScore) {
 			topPadding = topPadding + 140;
 		}
@@ -278,24 +289,24 @@ function setupGame() {
 
 	if (scoringModel != "noneScoreSpider" && !pairingGame && !golfGame) {
 		// Create foundation piles
-		for (var i = 0; i < wizardDecks*4; i++) {
+		for (var i = 0; i < foundationPiles; i++) {
 			if (tableauShape == "fan") {
-				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > screenFans*2 ||
+				if (stockDealTo != 4 && (foundationPiles + calcedReserveWidth > screenFans*2 ||
 					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > screenFans*2 || deckCost >= maxScore)))) {
-					leftPos = Math.max(screenFans*2 - wizardDecks*4 - 1,0);
+					leftPos = Math.max(screenFans*2 - foundationPiles - 1,0);
 					addFoundationPadding = true;
 				} else {
-					leftPos = Math.max(leftPadding,screenFans*2 - wizardDecks*4 - 1);
+					leftPos = Math.max(leftPadding,screenFans*2 - foundationPiles - 1);
 				}
 				
 				leftPos = (i + leftPos) * FAN_SPACING/2;
 			} else {
-				if (stockDealTo != 4 && (wizardDecks*4 + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
+				if (stockDealTo != 4 && (foundationPiles + calcedReserveWidth > Math.max(tableauWidth + 1,screenColumns) ||
 					(Math.max(maxReserve,prefilledReserve,reserveFound) == 0 && (calcWidthNeeded > Math.max(tableauWidth + 1,screenColumns) || deckCost >= maxScore)))) {
-					leftPos = Math.max(tableauWidth-wizardDecks*4,0);
+					leftPos = Math.max(tableauWidth-foundationPiles,0);
 					addFoundationPadding = true;
 				} else {
-					leftPos = Math.max(leftPadding,calcWidthNeeded-wizardDecks*4,tableauWidth-wizardDecks*4);
+					leftPos = Math.max(leftPadding,calcWidthNeeded-foundationPiles,tableauWidth-foundationPiles);
 				}
 				
 				leftPos = (i + leftPos) * COLUMN_WIDTH;
@@ -1238,7 +1249,7 @@ function endingCheck() {
 					}
 					
 					if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
-						for (var f = 0; f < wizardDecks*4; f++) {
+						for (var f = 0; f < foundationPiles; f++) {
 							if (foundationCheck(solGame.foundationPile[f], solGame.reserveSlot[r], f >= wizardDecks*2)) {
 								movesPoss[0]++;
 								movesPoss[1]++;
@@ -1262,7 +1273,7 @@ function endingCheck() {
 				}
 				
 				if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
-					for (var f = 0; f < wizardDecks*4; f++) {
+					for (var f = 0; f < foundationPiles; f++) {
 						if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[solGame.wasteSize], f >= wizardDecks*2)) {
 							movesPoss[0]++;
 							movesPoss[1]++;
@@ -1307,8 +1318,8 @@ function endingCheck() {
 						}
 						
 						if (scoringModel.startsWith("buildUp") || scoringModel.startsWith("halfNhalf") || scoringModel == "buildKASpider") {
-							for (var f = 0; f < wizardDecks*4; f++) {
-								if (foundationCheck(solGame.foundationPile[f], solGame.tableau[x][solGame.height[x]], f >= wizardDecks*2)) {
+							for (var f = 0; f < foundationPiles; f++) {
+								if (foundationCheck(solGame.foundationPile[f], solGame.tableau[x][solGame.height[x]], f >= foundationPiles/2)) {
 									movesPoss[0]++;
 									movesPoss[1]++;
 									break;
@@ -1378,7 +1389,7 @@ function validateWaste() {
 					}
 				}
 				
-				for (var f = 0; f < wizardDecks*4; f++) {
+				for (var f = 0; f < foundationPiles; f++) {
 					if (foundationCheck(solGame.foundationPile[f], solGame.stockPile[g])) {
 						return true;
 					}
@@ -1472,7 +1483,7 @@ function playCard(event) {
 
 		} else if (selectX >= reserveStart) {
 			if (reserveTerrace) {
-				updateStatus("Invalid move. No building onto the tableau from the reserve pool");
+				updateStatus("Invalid move. No building onto the tableau from the reserve pool.");
 				deselectCard(selectionRef);
 			} else if ((solGame.reserveSlot[selectX-reserveStart].rank == finalRank && emptyPileRefills == "finalRank") || emptyPileRefills == "anyCard") {
 				recordMove();
@@ -2277,7 +2288,7 @@ function newGame(greetings, newSeed) {
 			var modifyCount = 0;
 			
 			if (!scoringModel.startsWith("halfNhalf")) {
-				while (cardsDealt < wizardDecks*52 && acesFound < wizardDecks*4) {
+				while (cardsDealt < wizardDecks*52 && acesFound < foundationPiles) {
 					newCard = assignSeedCard();
 					if (newCard.rank == baseRank) {
 						solGame.foundationPile[acesFound] = newCard;

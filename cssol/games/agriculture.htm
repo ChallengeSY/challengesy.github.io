@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Terrace, Agriculture" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Agriculture - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/reserve.js"></script>
+	<script type="text/javascript" src="../scripts/homepiles.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/agriculture.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
+<div id="tableau">
+	<div id="commandPanel">
+	<script type="text/javascript">writeCommands(true);</script>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Agriculture is an original <a href="terrace.htm">Terrace</a>-like solitaire card game. 3 decks are shuffled, and then a stacked reserve of 17 cards are dealt, a single card is sent to the foundations to set the base <i>ascending</i> rank. 12 tableau piles then receive 1 card each.</p>
+
+<p>The foundation piles use a <q>half &amp; half</q> system: The top half builds up by alternating colors starting from the base ascending rank. The bottom half builds down by alternating colors starting from one rank below the base ascending rank. Ranks wrap around (as necessary) and colors are restricted (to 3 of each given rank and direction per color) to accomplish the goal of sending 156 cards to the foundations.</p>
+
+<p>The tableau piles build up or down by alternating colors, with movement limited to single cards. Empty piles are automatically filled from the waste/stock pile; this is the only way to refill empty piles.</p>
+
+<p>The reserve pool's cards may be moved <i>only</i> to the foundations. The stock pile is dealt 1 card at a time to waste. There are no redeals.</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>

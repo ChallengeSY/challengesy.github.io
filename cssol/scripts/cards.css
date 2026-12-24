@@ -92,6 +92,9 @@
 	visibility: hidden;
 }
 
+// Temporary theme style
+.spades, .clubs, .blacks {color: #008000;}
+
 .reds, .hearts, .diamonds { color: #ff0000; }
 
 .indexA, .indexB {

@@ -86,7 +86,14 @@ function applyDiffSpecs() {
 			maxRedeals = 2;
 			break;
 		case 2:
+			baseStatFile = "rainbow";
+			tableauBuilding = "downAnySuit";
+			wasteDealBy = 1;
+			maxRedeals = 0;
+			break;
+		case 3:
 			baseStatFile = "canfield";
+			tableauBuilding = "downColorAlt";
 			wasteDealBy = 3;
 			maxRedeals = -1;
 			break;

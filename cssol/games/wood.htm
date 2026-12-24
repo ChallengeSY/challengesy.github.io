@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Terrace, Wood" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Wood - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/reserve.js"></script>
+	<script type="text/javascript" src="../scripts/homepiles.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/wood.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
+<div id="tableau">
+	<div id="commandPanel">
+	<script type="text/javascript">writeCommands(true);</script>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Wood is a <a href="terrace.htm">Terrace</a> relative. Like Terrace, alternating colors is the primary building method for tableau piles (descending) and foundations (ascending), that movement is limited to one card at a time, the stacked reserve pool's cards can be moved only to foundation piles, and that there are no redeals.</p>
+
+<p>Unlike Terrace, there are only 8 piles instead of 9, and one card is sent to the foundation piles right away (setting a base rank for all foudnations). Additionally; empty tableau piles are <i>not</i> immediately filled from the waste/stock, and can be filled by any card aside from the reserve pool; allowing for movement of multiple cards as capacity permits.</p>
+
+<p class="footer">Documentation is &copy; <a href="http://en.wikipedia.org">Wikipedia Contributors</a>. Freely distributable under the <a href="http://creativecommons.org/licenses/by-sa/3.0/">Creative Commons (BY SA) license 3.0</a></p>
+</div>
+
+</body>
+</html>

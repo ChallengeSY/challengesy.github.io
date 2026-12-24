@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Gypsy, Swiss" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Swiss Patience - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/homepiles.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/swissPat.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
+<div id="tableau">
+	<div id="commandPanel">
+	<script type="text/javascript">writeCommands(true);</script>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Swiss Patience is a single-deck card game based on the double-deck <a href="gypsy.htm">Gypsy</a>.</p>
+
+<p>The game begins by having 25 cards dealt into 9 piles. The middle pile has 5 cards, and each subsequent adjacent pile has 1 fewer card the further away the pile is from the center. Afterwards, the tableau is to be built down by alternating colors, and movement is limited to such builds of cards. Empty piles can be filled by an Ace. Foundations piles build up by suit, starting with a 2.</p>
+
+<p>The remaining cards form the stockpile, which the player goes through one row at a time directly onto the tableau. It is not required that all columns are not empty before a new row can be dealt.</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>

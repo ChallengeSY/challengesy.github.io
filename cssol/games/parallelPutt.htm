@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta name="description" content="JavaScript solitaire games" />
+	<meta name="keywords" content="Parallelogram, Putt, Golf" />
+	<meta name="author" content="Paul Ruediger" />
+	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
+	
+	<title>Parallel Putt - CSSol</title>
+
+	<link type="text/css" href="../scripts/cards.css" rel="stylesheet" />
+	<link type="image/x-icon" href="../cssol.ico" rel="icon" />
+	<script type="text/javascript" src="../scripts/common.js"></script>
+	<script type="text/javascript" src="../scripts/wizard.js"></script>
+	<script type="text/javascript" src="../scripts/parallelPutt.js"></script>
+</head>
+<body>
+<p id="banner"><a href="../index.htm"><img src="../gfx/banner.png" alt="Banner" /></a></p>
+<div id="tableau" style="max-height: 400px;">
+	<div id="commandPanel">
+	<script type="text/javascript">writeCommands(true);</script>
+	</div>
+
+	<!-- Playfield elements will be made here -->
+</div>
+
+<p id="statusBar"></p>
+
+<div id="helpPanel">
+<h2>Instructions</h2>
+<p>Parallel Putt is an original <a href="golf.htm">Golf</a>-type solitaire game. Cards are dealt to the tableau such that each row is slanted half a card off the previous row; forming a parallelogram shape, 4 rows each containing 8 cards.</p>
+
+<p>The objective is to collapse the tableau into a single foundation pile. This foundation builds up or down, regardless of suit, and permits King-Ace wrapping. A pair of jokers are available to assist in this process, as is a stock pile. There are no redeals.</p>
+
+<p>The game is won if the 32 cards in the paralellogram are secured.</p>
+
+<p class="footer">Documentation is &copy; Paul Ruediger. Freely distributable under the <a href="http://creativecommons.org/licenses/by/4.0/">Creative Commons (BY) license 4.0</a></p>
+</div>
+
+</body>
+</html>
