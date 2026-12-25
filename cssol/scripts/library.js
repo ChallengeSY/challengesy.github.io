@@ -117,7 +117,7 @@ function openMenu(submenu) {
 	}
 }
 
-function writeHeader(namee, toggleLink) {
+function writeHeader(namee, toggleLink, ruleSummary) {
 	var numCols = (connectDb ? 8 : 6);
 	
 	if (toggleLink != "klondike") {
@@ -127,6 +127,11 @@ function writeHeader(namee, toggleLink) {
 	document.write("<td colspan=\""+numCols+"\"><a href=\"javascript:toggleList('"+toggleLink+"')\">"+namee+"</a></td>");
 	document.write("</tr>");
 	document.write("<tbody id=\""+toggleLink+"\" style=\"display: none;\">");
+	if (ruleSummary) {
+		document.write("<tr>");
+		document.write("<td colspan=\""+numCols+"\">" + ruleSummary + "</td>");
+		document.write("</tr>");
+	}
 }
 
 function toggleList(namee) {
