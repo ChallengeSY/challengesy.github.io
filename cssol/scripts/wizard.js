@@ -407,7 +407,9 @@ function setupGame() {
 	if (scoringModel == "buildKASpider" || scoringModel == "noneScoreSpider") {
 		solGame.spiderCon = tableauBuilding;
 		
-		if (tableauMovement == "spiderStyle" || tableauBuilding == "dnUpSuit") {
+		if (tableauMovement.startsWith("dnUp")) {
+			solGame.spiderCon = "down" + tableauMovement.substring(4);
+		} else if (tableauMovement == "spiderStyle") {
 			solGame.spiderCon = "downSuit";
 		} else if (tableauMovement == "taranStyle") {
 			solGame.spiderCon = "downColor";
@@ -1830,7 +1832,7 @@ function playCard(event) {
 		} else if (reserveTerrace) {
 			updateStatus("Invalid move. No building onto the tableau from the reserve pool");
 			deselectCard(selectionRef);
-		} else if (solGame.height[x] + 1 >= heightLimit) {
+		} else if (!pairingGame && solGame.height[x] + 1 >= heightLimit) {
 			updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
 			deselectCard(selectionRef);
 		} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.reserveSlot[selectX-reserveStart])) {
@@ -1882,6 +1884,9 @@ function playCard(event) {
 	} else if (!pairingGame && solGame.height[x] + selectDepth + 1 >= heightLimit) {
 		updateStatus("Invalid move. Tableau piles can have a maximum of "+heightLimit+" cards.");
 		deselectCard(selectionRef);
+		
+		selectDepth = 0;
+		selectX = -1;
 		event.preventDefault();
 		event.stopPropagation();
 	} else if (buildCheck(solGame.tableau[x][solGame.height[x]],solGame.tableau[selectX][solGame.height[selectX]-selectDepth])) {

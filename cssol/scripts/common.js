@@ -382,6 +382,8 @@ function cardsConnected(cardBottom, cardTop) {
 		return (getColor(cardBottom) != getColor(cardTop) && rankValue[getRank(cardTop)] == rankValue[getRank(cardBottom)] + 1);
 	} else if (solGame.spiderCon == "downAnySuit") {
 		return (rankValue[getRank(cardTop)] == rankValue[getRank(cardBottom)] + 1);
+	} else if (solGame.spiderCon == "sameRank") {
+		return (rankValue[getRank(cardTop)] == rankValue[getRank(cardBottom)]);
 	}
 	return false;
 }
@@ -460,6 +462,11 @@ function renderPlayarea() {
 			}
 		}
 	}
+	
+	var spiderThresh = 12;
+	if (solGame.spiderCon == "sameRank") {
+		spiderThresh = 4;
+	}
 
 	//Tableau
 	for (x = 0; x < 49; x++) {
@@ -467,7 +474,7 @@ function renderPlayarea() {
 			if (y == 0) {
 				solGame.prevHeight[x] = solGame.height[x];
 
-				if (spiderCombo > 0 && spiderCombo < 12) {
+				if (spiderCombo > 0 && spiderCombo < spiderThresh) {
 					spiderScore--;
 				}
 				spiderCombo = 0;
@@ -490,11 +497,11 @@ function renderPlayarea() {
 						newInner = solGame.tableau[x][y].innerCode();
 						newTitle = solGame.tableau[x][y].nameParse();
 						
-						if ((y == 0 && solGame.tableau[x][y].rank == "King") || (y > 0 && y > solGame.downturn[x] && cardsConnected(solGame.tableau[x][y],solGame.tableau[x][y-1]))) {
+						if ((y == 0 && (solGame.tableau[x][y].rank == "King" || solGame.spiderCon == "sameRank")) || (y > 0 && y > solGame.downturn[x] && cardsConnected(solGame.tableau[x][y],solGame.tableau[x][y-1]))) {
 							spiderScore++;
 							spiderCombo++;
 						} else {
-							if (spiderCombo > 0 && spiderCombo < 12) {
+							if (spiderCombo > 0 && spiderCombo < spiderThresh) {
 								spiderScore--;
 							}
 							spiderCombo = 0;
@@ -503,7 +510,7 @@ function renderPlayarea() {
 				} else {
 					newInner = "";
 					
-					if (spiderCombo > 0 && spiderCombo < 12) {
+					if (spiderCombo > 0 && spiderCombo < spiderThresh) {
 						spiderScore--;
 					}
 					spiderCombo = 0;
@@ -562,7 +569,7 @@ function renderPlayarea() {
 			}
 		}
 	} else {
-		//Mountain tableau have greater complexity, thanks to potentially having 2 other cards sitting on top of each card
+		//Mountain/Parallelogram tableaux have greater complexity, thanks to potentially having 2 other cards sitting on top of each card
 		var firstRowShift = (parseInt(document.getElementById("x0y0").style.left) > 0);
 		
 		for (var y = 0; y < 323; y++) {
@@ -1002,9 +1009,13 @@ function getDealTime(override) {
 	return clearTime;
 }
 
+const qualReq = "<br />To qualify, please start a <b>new game</b> without using the password feature.";
+
 //Common end-game messages
 function gameWon() {
-	if (solGame.recordWin || baseStatFile == "wizard") {
+	if (solGame.totalMoves <= 0) {
+		updateStatus("Congratulations! You won a game by doing absolutely nothing!" + qualReq);
+	} else if (solGame.recordWin || baseStatFile == "wizard") {
 		solGame.recordWin = false;
 		var compliment = "Congratulations!";
 		if (undoCount <= 0) {
@@ -1014,14 +1025,14 @@ function gameWon() {
 		updateStatus(compliment+" You won the game in "+getDealTime()+" and in "+(solGame.totalMoves + undoCount)+" moves!");
 		exportLog(1);
 	} else {
-		updateStatus("Congratulations! You won the game!<br />To qualify, please start a <b>new game</b> without using the password feature");
+		updateStatus("Congratulations! You won the game!" + qualReq);
 	}
 	playSound(gameWonSnd);
 	solGame.gameActive = false;
 }
 
 function noMovesLeft() {
-	if (solGame.totalMoves == 0) {
+	if (solGame.totalMoves <= 0) {
 		updateStatus("Well... No moves can be made at all!");
 	} else {
 		updateStatus("Defeat! No legal moves remain!");
