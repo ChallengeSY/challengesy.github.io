@@ -2188,7 +2188,27 @@ function newGame(greetings, newSeed) {
 					}
 				}
 			}
-		} else if (tableauShape == "rect") {
+		} else if (tableauShape == "trape") {
+			//Triangular/Trapazoidal tableau
+			for (var y = 0; y < tableauWidth+tableauDepth; y++) {
+				for (var x = 0; x < tableauWidth; x++) {
+					if (cardsDealt < wizardDecks*(52+totalJokers) && y <= x + tableauDepth) {
+						solGame.tableau[x][y] = loopThruAces();
+						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
+					}
+				}
+			}
+		} else if (tableauShape == "trapeRev") {
+			//Reverse Trapazoidal tableau
+			for (var y = 0; y < tableauWidth+tableauDepth; y++) {
+				for (var x = 0; x < tableauWidth; x++) {
+					if (cardsDealt < wizardDecks*(52+totalJokers) && y < tableauWidth - x + tableauDepth) {
+						solGame.tableau[x][y] = loopThruAces();
+						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
+					}
+				}
+			}
+		} else {
 			//Rectangular tableau
 			if (challengeDealing) {
 				// Challenge FreeCell-like dealing
@@ -2219,16 +2239,6 @@ function newGame(greetings, newSeed) {
 							solGame.tableau[x][y] = loopThruAces();
 							solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 						}
-					}
-				}
-			}
-		} else {
-			//Triangular/Trapazoidal tableau
-			for (var y = 0; y < tableauWidth+tableauDepth; y++) {
-				for (var x = 0; x < tableauWidth; x++) {
-					if (cardsDealt < wizardDecks*(52+totalJokers) && y <= x + tableauDepth) {
-						solGame.tableau[x][y] = loopThruAces();
-						solGame.downturn[x] = Math.min(y,downturnDepth[x % downturnLoop]);
 					}
 				}
 			}

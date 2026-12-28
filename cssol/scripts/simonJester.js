@@ -6,10 +6,10 @@ scoringModel = "buildKASpider";
 setBaseRank("Ace");
 startingCards = 0;
 
-tableauStructure = [13,13,12,11,10,9,8,7,6,5,4,3,2,1];
-tableauWidth = tableauStructure.length;
-tableauShape = "rectCust";
-tableauDepth = Math.max(...tableauStructure);
+tableauStructure = null;
+tableauWidth = 14;
+tableauShape = "trapeRev";
+tableauDepth = 0;
 
 tableauBuilding = "downAnySuit";
 tableauMovement = "spiderStyle";
