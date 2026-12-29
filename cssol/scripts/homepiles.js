@@ -1,7 +1,6 @@
 var finishPtr;
 var KAbuild = false;
 var maxScore = 52;
-var foundationPiles = 24;
 var foundationsReusable = false;
 var allowFoundationWrapping = false;
 var buildFoundString = "";

@@ -45,10 +45,8 @@ function setupGame() {
 	pairingGame = (scoringModel.startsWith("pair"));
 	golfGame = (scoringModel.startsWith("golf"));
 	traditionalStock = (!golfGame);
-	try {
-		foundationPiles = Math.min(foundationPiles, wizardDecks*4);
-	} catch {
-		foundationPiles = 0;
+	if (typeof foundationPiles === "undefined") {
+		foundationPiles = wizardDecks*4;
 	}
 	
 	if (window.innerWidth) {
