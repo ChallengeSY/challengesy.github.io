@@ -1476,7 +1476,7 @@ function playCard(event) {
 				} else if (finalRank == "") {
 					updateStatus("Invalid move. Empty tableau piles may not be filled, while foundation piles are empty");
 				} else {
-					updateStatus("Invalid move. Empty tableau piles may be filled only by a " + finalRank);
+					updateStatus("Invalid move. " + finalRank + " required to fill an empty tableau pile");
 				}
 				deselectCard(selectionRef);
 			}
@@ -1500,7 +1500,7 @@ function playCard(event) {
 				} else if (finalRank == "") {
 					updateStatus("Invalid move. Empty tableau piles may not be filled, while foundation piles are empty");
 				} else {
-					updateStatus("Invalid move. Empty tableau piles may be filled only by a " + finalRank);
+					updateStatus("Invalid move. " + finalRank + " required to fill an empty tableau pile");
 				}
 				deselectCard(selectionRef);
 			}
@@ -1527,7 +1527,7 @@ function playCard(event) {
 			} else if (!canFillColumn) {
 				updateStatus("Invalid move. Movement capacity insufficient to fill an empty tableau pile");
 			} else {
-				updateStatus("Invalid move. Empty tableau piles may be filled only by a " + finalRank);
+				updateStatus("Invalid move. " + finalRank + " required to fill an empty tableau pile");
 			}
 			deselectAll();
 			

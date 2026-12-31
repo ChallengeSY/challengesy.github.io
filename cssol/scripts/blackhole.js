@@ -1,4 +1,4 @@
-baseStatFile = "blackhole";
+baseStatFile = "blackHole";
 overrideTitle = "Black Hole Solitaire";
 // Wizard Engine Settings
 wizardDecks = 1;
