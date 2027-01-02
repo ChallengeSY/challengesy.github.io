@@ -258,10 +258,16 @@ function showBox(concept) {
 			}
 			break;
 		case "bid":
-			displayTxt = "During each "+conceptLink("economic phase")+", players secretly bid any currency they wish to set aside\
-				to try to steal the "+conceptLink("initiative")+" for the next 3 "+conceptLink("turn")+"s.<br />\
-				Bids are revealed after "+conceptLink("colonies")+" have grown. Currency spent this way is consumed whether or not a given player wins the bid.<br /><br />\
-				The player that wins the bid determines <b>who</b> gains initiative.";
+			if (useRuleset == "talon") {
+				displayTxt = "During each "+conceptLink("impulse")+", "+conceptLink("ship")+"s may spend their "+conceptLink("power")+" in an effort to change or defend the "+conceptLink("initiative")+".<br />\
+					If there are more change tokens than defend tokens, the initiative flips starting with the next impulse or "+conceptLink("power phase")+".<br /><br />\
+					In "+conceptLink("AI Solitaire")+", the human team instead permamently gains the initiative once they bid more than half of their ships in a single impulse; and always do the power phase first regardless.";
+			} else {
+				displayTxt = "During each "+conceptLink("economic phase")+", players secretly bid any currency they wish to set aside\
+					to try to steal the "+conceptLink("initiative")+" for the next 3 "+conceptLink("turn")+"s.<br />\
+					Bids are revealed after "+conceptLink("colonies")+" have grown. Currency spent this way is consumed whether or not a given player wins the bid.<br /><br />\
+					The player that wins the bid determines <b>who</b> gains initiative.";
+			}
 			break;
 		case "blockading":
 			// Fall thru
@@ -408,7 +414,7 @@ function showBox(concept) {
 		case "hex":
 			displayTxt = "A hexagonal-shaped space on a board where pieces (example: counters) can move/be placed to.";
 			if (useRuleset == "talon") {
-				displayTxt = displayTxt + "<br />"+conceptLink("Talon")+" uses these to denote small chunks of space";
+				displayTxt = displayTxt + "<br />"+conceptLink("Talon")+" uses these to denote chunks of space";
 			} else {
 				displayTxt = displayTxt + "<br />"+conceptLink("Space Empires Anthology")+" uses these to denote systems";
 			}
@@ -443,7 +449,7 @@ function showBox(concept) {
 			displayTxt = "The concept used to determine <i>who</i> goes first each ";
 			if (useRuleset == "talon") {
 				displayTxt = displayTxt + conceptLink("impulse")+" and "+conceptLink("power phase")+". \
-					Can be wrestled by <q>bidding</q> "+conceptLink("power")+" each "+conceptLink("impulse")+".";
+					Can be wrestled by "+conceptLink("bid")+"ding "+conceptLink("power")+" each "+conceptLink("impulse")+".";
 			} else {
 				displayTxt = displayTxt + conceptLink("turn")+". Can be wrestled by "+conceptLink("bid")+"ding each "+conceptLink("economic phase")+".<br /><br />\
 					In solo / "+conceptLink("co-op")+" scenarios, the environment can impose a quota (sometimes fixed) that applies each economic phase.";
@@ -452,7 +458,7 @@ function showBox(concept) {
 		case "maintenance":
 			displayTxt = "The upkeep cost ("+conceptLink("CP")+") that must be paid each "+conceptLink("economic phase")+" \
 				to maintain existing "+conceptLink("combat ship")+"s. Based on "+conceptLink("Hull Size")+".\
-				<br />(Exception: "+conceptLink("Immobile")+" craft";
+				<br />(Exception: "+conceptLink("Immobile")+" craft, "+conceptLink("mines");
 			if (useRuleset != "SE4X") {
 				displayTxt = displayTxt + ", "+conceptLink("ground unit")+"s, "+conceptLink("Flagship")+"s";
 				
@@ -562,7 +568,7 @@ function showBox(concept) {
 		case "starting forces":
 			displayTxt = "The ships (and other assets) that a player starts with, before the first ";
 			if (useRuleset == "talon") {
-				displayTxt = displayTxt + conceptLink("impulse")+" even takes place.";
+				displayTxt = displayTxt + conceptLink("impulse")+" (or even "+conceptLink("Empire War")+" "+conceptLink("battle")+") even takes place.";
 			} else {
 				displayTxt = displayTxt + conceptLink("turn")+" even takes place, and before applying "+conceptLink("Quick Start")+".<br />Unless specified otherwise, \
 					each player starts with a "+conceptLink("homeworld")+", 4 "+conceptLink("Ship Yard")+"s, 3 "+conceptLink("scout")+"s, 3 "+conceptLink("colony ship")+"s, 1 "+conceptLink("miner");
@@ -570,7 +576,7 @@ function showBox(concept) {
 					displayTxt = displayTxt + ", and optionally 1 "+conceptLink("flagship");
 					if (useRuleset != "CE") {
 						displayTxt = displayTxt + "<br /><br />Since the "+conceptLink("replicators")+" have a different set of ships, \
-							they instead start with a "+conceptLink("homeworld")+", 5 "+conceptLink("Type 0")+"s and 1 "+conceptLink("flagship");
+							they instead start with a "+conceptLink("homeworld")+", 5 "+conceptLink("Type 0")+"s and 1 "+conceptLink("Type Flag");
 					}
 				}
 			}
@@ -824,7 +830,10 @@ function showBox(concept) {
 			headingTxt = "Danger!";
 			displayTxt = "If discovered, this system <em>instantly</em> destroys any "+conceptLink("ship")+"s in the same "+conceptLink("hex")+"! The counter is then removed afterwards.";
 			break;
+		case "ds":
+			// Fall through
 		case "deep space":
+			headingTxt = "Deep Space";
 			if (useRuleset == "talon") {
 				displayTxt = "Vast sections of space that spreads beyond a local solar system.";
 			} else {
@@ -857,7 +866,10 @@ function showBox(concept) {
 					and most important colony <span class=\"bindTxt\">(usually a "+conceptLink("primary objective")+")</span>.";
 			}
 			break;
+		case "hs":
+			// Fall through
 		case "home system":
+			headingTxt = "Home System";
 			displayTxt = "A set of "+conceptLink("hex")+"es that surround a "+conceptLink("homeworld")+". These systems are relatively safe, \
 				with usually only a single dangerous "+conceptLink("black hole")+" counter shuffled among these 25 "+conceptLink("unexplored")+" systems.";
 			if (useRuleset == "AGT") {
@@ -973,7 +985,7 @@ function showBox(concept) {
 		case "scout":
 			headingTxt = "Scout (SC)";
 			if (useRuleset == "talon") {
-				displayTxt = "Faction-exclusive light ship<br />";
+				displayTxt = "Faction-exclusive light ship. The "+conceptLink("Talon")+" counterpart is the "+conceptLink("frigate")+"<br />";
 				displayTxt = displayTxt + statsTalon("Terran", 37, "Phaser", "2/1/1/1", 2, null, 1);
 			} else {
 				displayTxt = "Light "+conceptLink("combat ship")+" suited for early exploration. Also benefits from "+conceptLink("Point-Defense")+" technology";
@@ -1010,7 +1022,7 @@ function showBox(concept) {
 			if (useRuleset == "talon") {
 				displayTxt = displayTxt + ". "+conceptLink("Terran")+" bases can hold up to 4 "+conceptLink("Fighter")+" squadrons<br />";
 				displayTxt = displayTxt + statsTalon("Terran", 184, "Dual Phasers x2 + Wave-Motion Gun (R)", "7/7/7/7", 9, 5, "2/5/8");
-				displayTxt = displayTxt + statsTalon("Talon", 184, "Dual Disruptors x2 + Dual Missiles", "7/7/7/7", 10, "5/7", "2/4/7");
+				displayTxt = displayTxt + statsTalon("Talon", 184, "Dual Disruptors x2 + Dual Missile Launchers", "7/7/7/7", 10, "5/7", "2/4/7");
 			} else {
 				displayTxt = displayTxt + " with powerful long range weaponry. \
 					One can be built at any "+conceptLink("colony")+" that has produced income this "+conceptLink("economic phase");
@@ -1109,9 +1121,22 @@ function showBox(concept) {
 				displayTxt = "Faction-exclusive small craft, requires a "+conceptLink("Carrier")+" or "+conceptLink("Base")+" to be deployed. Each squadron has 3 fighters<br />";
 				displayTxt = displayTxt + statsTalon("Terran", 44, "1 Phaser per fighter", "None", "2 per fighter", null, null);
 			} else {
-				displayTxt = "Small craft. The base craft requires a "+conceptLink("Carrier")+" or "+conceptLink("Titan")+" to move into space. Gains Attack +1 versus Titans.<br />\
-					As a technology, each level unlocks a progressively stronger fighter craft. The first level also unlocks Carriers for the Base faction.";
-				displayTxt = displayTxt + stats4X("Base", 5, "B5 / B6 / B7 / B8", "0 / 0 / 1 / 2", 1, -1, "Fighter tech 1-4 + "+conceptLink("Advanced Construction")+" 2 (B8 variant only)");
+				displayTxt = "Small craft. ";
+					
+				if (useRuleset == "SE4X") {
+					displayTxt = displayTxt + " Requires a "+conceptLink("Carrier")+" to move into space.";
+				} else {
+					displayTxt = displayTxt + " The base craft requires a "+conceptLink("Carrier")+" or "+conceptLink("Titan")+" to move into space.\
+						<br />Gains Attack +1, has minimum Attack 1 versus them, and can use "+conceptLink("Fleet Size Bonus")+" versus Titans.";
+				}
+				
+				displayTxt = displayTxt + "<br />As a technology, each level unlocks a progressively stronger fighter craft. The first level also unlocks Carriers for the Base faction.";
+
+				if (useRuleset != "SE4X" && useRuleset != "CE") {
+					displayTxt = displayTxt + stats4X("Base", 5, "B5 / B6 / B7 / B8", "0 / 0 / 1 / 2", 1, -1, "Fighter tech 1-4 + "+conceptLink("Advanced Construction")+" 2 (B8 variant only)");
+				} else {
+					displayTxt = displayTxt + stats4X("Base", 5, "B5 / B6 / B7", "0 / 0 / 1", 1, -1, "Fighter tech 1-3");
+				}
 				
 				if (useRuleset == "AGT") {
 					displayTxt = displayTxt + "<br /><br />The Alternate craft does not require a carrier, and <i>all</i> B6 / B7 variants get "+conceptLink("Defense")+" +1 versus "+conceptLink("Point-Defense")+".";
@@ -1439,8 +1464,11 @@ function showBox(concept) {
 				<br /><br />"+conceptLink("Movement")+" 3 grants this ability to \
 					"+conceptLink("Scout")+"s, "+conceptLink("Destroyer")+"s, "+conceptLink("Cruiser")+"s, and "+conceptLink("Raider")+"s\
 				<br />"+conceptLink("Movement")+" 4 also affects \
-					"+conceptLink("Flagship")+"s, "+conceptLink("Battlecruiser")+"s, and "+conceptLink("Boarding Ship")+"s\
-				<br />"+conceptLink("Movement")+" 5 also affects \
+					"+conceptLink("Flagship")+"s, "+conceptLink("Battlecruiser")+"s, "+conceptLink("Boarding Ship")+"s";
+			if (useRuleset == "AGT") {
+				displayTxt = displayTxt + ", "+conceptLink("Missile Boat")+"s";
+			}
+			displayTxt = displayTxt + "<br />"+conceptLink("Movement")+" 5 also affects \
 					"+conceptLink("Battleship")+"s, "+conceptLink("Carrier")+"s, "+conceptLink("Battle Carrier")+"s, "+conceptLink("Unique Ship")+"s, and "+conceptLink("Transport")+"s\
 				<br />"+conceptLink("Movement")+" 6 also affects "+conceptLink("Dreadnought")+"s and "+conceptLink("Minesweeper")+"s";
 			break;
@@ -1464,8 +1492,11 @@ function showBox(concept) {
 		case "titan":
 			displayTxt = "Extremely potent <q>baseship</q>. Can carry/launch 3 "+conceptLink("Fighter")+"s if upgraded.\
 				Deals <b>2</b> damage per hit. Can instantly destroy "+conceptLink("planet")+"s.<br />Immune to "+conceptLink("Boarding Ship")+"s. \
-				Resistant to "+conceptLink("Mines")+" and "+conceptLink("Fleet Size Bonus")+". \
-				Weak to "+conceptLink("Fighter")+"s. Unable to "+conceptLink("retreat")+" or be "+conceptLink("screen")+"ed.";
+				Resistant to "+conceptLink("Mines")+", "+conceptLink("Fleet Size Bonus");
+				if (useRuleset == "AGT") {
+					displayTxt = displayTxt + ", "+conceptLink("Missile")+"s";
+				}
+				displayTxt = displayTxt + ". Weak to "+conceptLink("Fighter")+"s. Unable to "+conceptLink("retreat")+" or be "+conceptLink("screen")+"ed.";
 				displayTxt = displayTxt + stats4X("Base", 32, "A7", 3, 5, -1, conceptLink("Ship Size")+" 7");
 				displayTxt = displayTxt + stats4X("Alternate", "&infin;", "A7", 3, 5);
 				if (useRuleset == "AGT") {
@@ -2238,8 +2269,8 @@ function showBox(concept) {
 		case "forced system shutdown":
 			displayTxt = "(Play in betweeen "+conceptLink("battle")+" setup and "+conceptLink("round")+" 1)<br />\
 				One enemy ship has its "+conceptLink("Attack")+"/"+conceptLink("Defense")+"/"+conceptLink("Tactics")+" equipment reduced to 0 until "+conceptLink("round")+" 4.\
-				<br /><br />If used against the "+conceptLink("Replicators")+", they instead get "+conceptLink("Attack")+" -2 and "+conceptLink("Defense")+" -2 to their stats,\
-				(but will not go below Attack 1/Defense 0)." + discardVal(4,2);
+				<br /><br />If used against the "+conceptLink("Replicators")+", they instead get -2/-2/-0 to their stats. \
+				(But will not go below Attack 1/Defense 0)." + discardVal(4,2);
 			break;
 		case "smuggler's route":
 			displayTxt = "Choose One:<br />\
@@ -2280,7 +2311,8 @@ function showBox(concept) {
 		case "coup":
 			displayTxt = "(Play after conclusion of the last "+conceptLink("battle")+" of <i>any</i> "+conceptLink("hex")+")<br />\
 				If the chosen empire lost 6 or more natural "+conceptLink("Hull Size")+"s worth of "+conceptLink("combat ship")+"s in the space battle \
-				<span class=\"bindTxt\">(excluding "+conceptLink("minelayer")+" usage and losses),</span> then their "+conceptLink("homeworld")+" produces half as much "+conceptLink("CP")+" (round down).\
+				<span class=\"bindTxt\">(excluding "+conceptLink("minelayer")+" usage and losses),</span> then their "+conceptLink("homeworld")+" produces half as much "+conceptLink("CP")+" (round down), \
+				during the next closest "+conceptLink("economic phase")+". \
 				<br /><br />If the chosen empire is a "+conceptLink("Replicator")+" empire, then the victor's homeworld instead produces 50% more CP (round down)." + discardVal(4,2);
 			break;
 		case "retreat when engaged":
@@ -2555,7 +2587,8 @@ function showBox(concept) {
 				can be from a friendly "+conceptLink("colony")+" to avoid being caught "+conceptLink("Out of Supply")+". \
 				The starting range is 1 hex, but can be upgraded to up to 4 hexes away. \
 				Only effective when "+conceptLink("Logistic Center")+"s are enabled.<br /><br />\
-				Tracing is required; can pass into (but not through) "+conceptLink("supernova")+"s, "+conceptLink("quantum filament")+"s, \
+				Tracing is required. Can benefit from "+conceptLink("Warp Point")+"s and "+conceptLink("Warp Gates")+"; \
+				and can pass into (but not through) "+conceptLink("supernova")+"s, "+conceptLink("quantum filament")+"s, \
 				"+conceptLink("ion storm")+"s, "+conceptLink("plasma storm")+"s, <span class=\"bindTxt\">un-"+conceptLink("pipeline")+"d "+conceptLink("black hole")+"s,</span> "+conceptLink("unexplored")+" terrain, \
 				or "+conceptLink("hex")+"es containing enemy units.";
 			break;
@@ -2793,7 +2826,7 @@ function showBox(concept) {
 				<br /><br />Removed if colonized by a "+conceptLink("replicator")+" player."+dspaStats(0, 3);
 			break;
 		case "defensible":
-			displayTxt = "Defending "+conceptLink("ground unit")+"s gain +1 extra "+conceptLink("Defense")+" during a gruond "+conceptLink("battle")+"."+dspaStats(4, 0);
+			displayTxt = "Defending "+conceptLink("ground unit")+"s gain +1 extra "+conceptLink("Defense")+" during a ground "+conceptLink("battle")+"."+dspaStats(4, 0);
 			break;
 		case "dampening":
 			displayTxt = "Causes <i>all</i> ships that enter or leave this "+conceptLink("planet")+" to expend theit entire/remaining "+conceptLink("movement")+" capacity, \
@@ -2942,7 +2975,7 @@ function showBox(concept) {
 			displayTxt = "Allows ships to enter "+conceptLink("asteroid")+"s and "+conceptLink("nebula")+", even if not adjacent. They still stop all movement.";
 			break;
 		case "expensive ships":
-			displayTxt = "Non-ground ships and craft cost 1 "+conceptLink("CP")+" more. The "+conceptLink("Replicator")+" faction does not benefit from the first 15 CP worth of "+conceptLink("mineral")+"s.";
+			displayTxt = "Spaceborne ships and craft cost 1 "+conceptLink("CP")+" more. The "+conceptLink("Replicator")+" faction does not benefit from the first 15 CP worth of "+conceptLink("mineral")+"s.";
 			break;
 		case "a way through":
 			displayTxt = "1-2 random ship types (and their cargo) are allowed to enter "+conceptLink("supernova")+"s, as if they were not there. Incompatible with "+conceptLink("Replicators")+".\
@@ -3185,8 +3218,8 @@ function showBox(concept) {
 			break;
 		case "stellar anomaly investigation":
 			displayTxt = "(Play when you have two "+conceptLink("combat ship")+"s of different types inside a "+conceptLink("deep space")+" "+conceptLink("nebula")+")<br />\
-				Reveal those ships. At the end of each "+conceptLink("turn")+" while the mission is active, roll a die. On a &le;3, you pass the mission and are awarded with 1 "+conceptLink("mission benefit")+". \
-				Otherwise, the mission remains incomplete. If one or both ships leave or are destroyed, the mission is failed." + discardVal(2);
+				Reveal those ships. At the end of each "+conceptLink("turn")+" while the mission is active, roll a die. On a &le;3, the mission is successful, and the owner is awarded with 1 "+conceptLink("mission benefit")+". \
+				Otherwise, mission remains incomplete. If one or both ships leave or are destroyed, the mission is failed." + discardVal(2);
 			break;
 		case "distress call":
 			displayTxt = "(Play when one of your ships is eliminated in "+conceptLink("battle")+")<br />\
@@ -3568,19 +3601,6 @@ function showBox(concept) {
 					if their score is at least 200% greater than the opposition.";
 			}
 			break;
-		case "empire war":
-			displayTxt = "Strategic "+conceptLink("Talon")+" "+conceptLink("campaign")+" where \
-				the long-term "+conceptLink("primary objective")+" is to win a "+conceptLink("battle")+" over the opposing "+conceptLink("homeworld")+".\
-				<br /><br />Pre-packed maps come with 4 sectors (lanes), but it is possible to custom design a map with more or fewer sectors.";
-			break;
-		case "conflict zone":
-			displayTxt = "An active zone in a given "+conceptLink("Empre War")+" sector where the next "+conceptLink("battle")+" would take place (for the sector). A team conquers this zone if:\
-				<ol style=\"max-width: 350px; margin-top: 0px; margin-left: auto; margin-right: auto; text-align: left;\">\
-				<li class=\"noKeywords\">They win at least a "+conceptLink("tactical victory")+"</li>\
-				<li class=\"noKeywords\">They win without losing any ships, or...</li>\
-				<li class=\"noKeywords\">Their opposition decides to <i>not</i> engage this "+conceptLink("battle")+"</li></ol>\
-				If a battle takes place over a "+conceptLink("planet")+", the invading team must also be able to achieve "+conceptLink("Planetary Invasion")+"'s unique objective.";
-			break;
 		case "sp":
 			headingTxt = "Ship Points (SP)";
 			displayTxt = "The cost to bring this ship to a "+conceptLink("Talon")+" "+conceptLink("battle")+", or to build it in an "+conceptLink("Empire War")+". \
@@ -3723,7 +3743,7 @@ function showBox(concept) {
 				<li class=\"noKeywords\">Actively charging a weapon (1 <q>yellow</q> box)</li>\
 				<li class=\"noKeywords\">Charging a "+conceptLink("battery")+" (if any)</li>\
 				<li class=\"noKeywords\">Reinforcing 1 "+conceptLink("shield")+" arc (lasts 6 "+conceptLink("impulse")+"s / limit 2 extra shields)</li>\
-				<li class=\"noKeywords\">Changing or Defending the "+conceptLink("initiative")+" (can only flip once in "+conceptLink("AI Solitaire")+")</li>\
+				<li class=\"noKeywords\">"+conceptLink("Bid")+"ding to influence the "+conceptLink("initiative")+" (can only flip once in "+conceptLink("AI Solitaire")+")</li>\
 				<li class=\"noKeywords\">Transfer power to a "+conceptLink("Fighter")+" squad, allowing them to perform A/B/C<br />\
 				(only available to "+conceptLink("Base")+"s and "+conceptLink("Carrier")+"s within 6 "+conceptLink("hex")+"es)</li>\
 				<li class=\"noKeywords\">Selecting a new target for <i>1</i> "+conceptLink("missile")+"\
@@ -3774,6 +3794,31 @@ function showBox(concept) {
 			displayTxt = "A layer of protection that "+conceptLink("ship")+"s use to absorb damage, divided into 4 quadrants. Once a given quadrant is down, then the "+conceptLink("hull")+" starts taking damage from that direction.\
 				<br /><br />These layers can be reinforced with "+conceptLink("power")+", or the entire subsystem can be temporarily rendered unusable via contact with "+conceptLink("nebula")+", or the "+conceptLink("Shields Down")+" condition.";
 			break;
+			
+			
+		// Talon Empire War
+		case "empire war":
+			displayTxt = "Strategic "+conceptLink("Talon")+" "+conceptLink("campaign")+" where \
+				the long-term "+conceptLink("primary objective")+" is to win a "+conceptLink("battle")+" over the opposing "+conceptLink("homeworld")+".\
+				<br /><br />Pre-packed maps come with 4 sectors (lanes) where "+conceptLink("conflict zone")+"s take place, but it is possible to custom design a map with more or fewer sectors.";
+			break;
+		case "conflict zone":
+			displayTxt = "An active zone in a given "+conceptLink("Empre War")+" sector where the next "+conceptLink("battle")+" would take place (for the sector). A team conquers this zone if:\
+				<ol style=\"max-width: 350px; margin-top: 0px; margin-left: auto; margin-right: auto; text-align: left;\">\
+				<li class=\"noKeywords\">They win at least a "+conceptLink("tactical victory")+"</li>\
+				<li class=\"noKeywords\">They win without losing any ships, or...</li>\
+				<li class=\"noKeywords\">Their opposition decides to <i>not</i> engage this "+conceptLink("battle")+"</li></ol>\
+				If a battle takes place over a "+conceptLink("planet")+", the invading team must also be able to achieve "+conceptLink("Planetary Invasion")+"'s unique objective.";
+			break;
+		case "strategic turn":
+			displayTxt = "A collection of "+conceptLink("Empre War")+" phases. Teams conduct their "+conceptLink("Building Phase")+" and "+conceptLink("Ship Assignment Phase")+" in secret, and then conduct "+conceptLink("battle")+"s in each "+conceptLink("conflict zone")+".";
+			break;
+		case "building phase":
+			displayTxt = conceptLink("Empre War")+" phase in which teams gain "+conceptLink("SP")+" based on the regions under their control, conduct repairs on ships currently in the "+conceptLink("reserve")+", and then purchase new ships.";
+			break;
+		case "ship assignment phase":
+			displayTxt = conceptLink("Empre War")+" phase in which teams secretly decide whether to position their ships. Ships already bound to a sector may move to an adjacent sector, or be assigned to the "+conceptLink("reserve")+".";
+			break;
 		
 		
 		// Talon weapons
@@ -3817,7 +3862,19 @@ function showBox(concept) {
 			headingTxt = "Critical Damage";
 			displayTxt = "Damage that one or more of a "+conceptLink("ship")+"'s subsystems has taken, reducing its effectiveness and/or knocking it offline.<br /><br />";
 			if (useRuleset == "talon") {
-				displayTxt = displayTxt + "Ships that sustain "+conceptLink("hull")+" damage beyond one or more designated <q>breakpoints</q> must roll 2d6 to determine the subsystem that gets damaged... if any.";
+				displayTxt = displayTxt + "Ships that sustain "+conceptLink("hull")+" damage beyond one or more designated <q>breakpoints</q> must roll 2d6 to determine the subsystem that gets damaged:\
+					<ol style=\"width: 280px; margin-top: 0px; margin-left: auto; margin-right: auto; text-align: left;\" start=\"2\">\
+					<li class=\"noKeywords\">"+conceptLink("Secondary Explosion")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("Shields Down")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("Helm Down")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("Random Weapon Group Destroyed")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("Manuevering Thruster Damage")+"</li>\
+					<li class=\"noKeywords\">No effect</li>\
+					<li class=\"noKeywords\">"+conceptLink("Power Relay Damage")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("Random Weapon Group Destroyed")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("FTL Offline")+" + 1 additional "+conceptLink("hull")+" damage</li>\
+					<li class=\"noKeywords\">"+conceptLink("Power Loss")+"</li>\
+					<li class=\"noKeywords\">"+conceptLink("FTL Core Breach")+"</li></ol>";
 			} else {
 				displayTxt = displayTxt + conceptLink("Space Empires Anthology")+" does not have a mechanism to track subsystem damage mid-"+conceptLink("battle")+".";
 			}
@@ -3881,7 +3938,7 @@ function showBox(concept) {
 			break;
 		case "frigate":
 			headingTxt = "Frigate (FF)";
-			displayTxt = "Faction-exclusive light ship<br />";
+			displayTxt = "Faction-exclusive light ship. The "+conceptLink("Terran")+" counterpart is the "+conceptLink("scout")+"<br />";
 			displayTxt = displayTxt + statsTalon("Talon", 44, "Disruptor x2", "3/2/2/2", 3, 2, 2);
 			break;
 		case "frigate-e":
@@ -4428,7 +4485,7 @@ function keywordifyCollection(collObj) {
 		"Alien-E", "Alien-D", "Alien-C", "Alien-B", "Alien-A", "Doomsday Machine", "DM", "Amoeba", "Alien Empires", "AP", "Alien Player", "Counter Tech", "Economic Roll",
 		"Decoy", "Scout", "Destroyer", "Cruiser", "Dreadnought", "Titan", "Ship Yard", "Base", "Mining Ship", "Miner",
 		"Minelayer", "Minesweeper", "Carrier", "Raider", "Pipeline", "Unique Ship",
-		"Asteroid", "Black Hole", "Danger", "Deep Space", "Hex", "Home System", "Lost in Space", "Nebula", "Space Wreck", "Supernova",
+		"Asteroid", "Black Hole", "Danger", "Deep Space", "DS", "Hex", "Home System", "HS", "Lost in Space", "Nebula", "Space Wreck", "Supernova",
 		"Warp Point", "Regional Map", "Fold in Space", "Folds in Space", "Pirate",
 		"Technology", "Technologies", "Attack", "Defense", "Explore", "Exploration", "Movement", "PD", "React Move", "Ship Size", "Tactics", "Terraforming", "Upgrade", "Upgrading",
 		"Cloaking", "Fighter", "Minelaying", "Minesweeping", "Nanomachine", "Scanning",
@@ -4440,12 +4497,14 @@ function keywordifyCollection(collObj) {
 		"Facility", "Facilities", "Industrial Center", "Research Center", "Logistic Center", "Temporal Center",
 		"Advanced Construction",
 		"Empire Advantage", "And We Still Carry Swords", "Industrious Race", "Horsemen of the Plains", "Space Pilgrims", "Traders", "Master Engineers",
-		"Warrior Race", "Ancient Race", "Giant Race", "Insectoids", "House of Speed", "On the Move", "Longbowmen", "Amazing Diplomats", 
+		"Warrior Race", "Ancient Race", "Insectoids", "House of Speed", "On the Move", "Longbowmen", "Amazing Diplomats", 
 		"Quick Learners", "Fearless Race", "Gifted Scientists", "Hive Mind", "Celestial Knights", "War Sun",
 		"Advanced Comm Array", "Afterburner", "Air Support", "The Captain's Chair", "Cold Fusion Drive", "Combat Sensors", "Efficient Factories", "Stealth Field Emitter",
 		"Anti-Matter Warhead", "Electronic Warfare Module", "Holodeck", "Mobile Analysis Bay", "Photon Bomb", "Soylent Purple", "Advanced Ordnance Storage System", "Bioweapons",
-		"Phased Warp Coil", "Hidden Turret", "Superhighway", "Stim Packs", "Improved Crew Quarters", 
-		"Resource Card", "Heroic Ships", "Research Breakthrough", "Xeno-Archeology", "Missed Rendezvous", "Activate Space Monstrosity", "Quick Study", "Provide Cover", "Alien Reinforcements", "Deep Cover Operative", "Forced System Shutdown", "Smuggler's Route", "Update Your Charts", "Play Dead", "Overconfidence", "Sanctions", "Coup", "Collateral Damage", "Splash Damage", "Virus", "Sabotage", "Population +/-",
+		"Phased Warp Coil", "Hidden Turret", "Superhighway", "Stim Packs", "Improved Crew Quarters", "Microwarp Drive", 
+		"Resource Card", "Heroic Ships", "Research Breakthrough", "Xeno-Archeology", "Missed Rendezvous", "Activate Space Monstrosity", "Quick Study", "Defending Familiar Terrain",
+		"Provide Cover", "Alien Reinforcements", "Deep Cover Operative", "Forced System Shutdown", "Smuggler's Route", "Update Your Charts", "Play Dead",
+		"Overconfidence", "Sanctions", "Coup", "Collateral Damage", "Splash Damage", "Overload Weapons", "Privateers", "Virus", "Sabotage", "Population +/-",
 		"Cancel Card", "Red Squadron", "Sensor Blind Spot", "Self-Destruct", "Concealed Minefield",
 		"Depletion", "Deplete", "Advanced Research", "Self-Preservation", "Improved Gunnery",
 		"Hull", "Type 0", "Type II", "Type IV", "Type V", "Type IX", "Type XI", "Type XV",
@@ -4458,9 +4517,9 @@ function keywordifyCollection(collObj) {
 		"Mission Card", "Where No Man Has Gone Before", "Journey to Babel", "Balance of Terror", "Arena", "Stellar Anomaly Investigation", "Distress Call", "Quell Riots", "Police State", "Dimensional Anomaly", "Survivors", "Sins of the Father", "New FTL Test",
 		"Crew Card",
 		"EV", "FOB", "Morale", "Offense Posture", "Paranoia", "Prime Directive", "Key Ship", "Random Encounter", "Shell Game", "Biggest Ship", "Hit and Run", "Yarr",
-		"Aggressive", "Spice", "Abundant", "Wealthy", "Poor", "Desolate", "Doomed", "Ambush", "Builder", "Spaceport", "Accurate", "Giant", "Time Dilation", 
+		"Aggressive", "Spice", "Abundant", "Wealthy", "Poor", "Desolate", "Doomed", "Defensible", "Ambush", "Builder", "Spaceport", "Accurate", "Giant", "Time Dilation", 
 		"Talon", "Terran", "EFV", "PPT", "SP", "Astrometrics Lab", "Deployment Zone", "Reserve",
-		"Empire War", "Conflict Zone", "Marginal Victory", "Tactical Victory", "Decisive Victory",
+		"Empire War", "Building Phase", "Ship Assignment Phase", "Conflict Zone", "Marginal Victory", "Tactical Victory", "Decisive Victory",
 		"Impulse", "Weapon Group", "Collide", "Collision", "Spool", "Dock", "Power", "Battery", "Batteries", "Side Slip", "Brake", "Shield", "Critical",
 		"Last Ship Standing", "Convoy Intercept", "Orbital Conquest", "Priority Target",
 		"Frigate", "Phaser", "Anti-Matter Torpedo", "Wave-Motion Gun", "Disruptor", "Fusion Cannon", "Laser", "Cobalt Cannon",
@@ -4565,6 +4624,8 @@ function keywordifyCollection(collObj) {
 		{regex: conceptLink("boarding")+" ship", newTxt: conceptLink("boarding ship")},
 		{regex: conceptLink("Black Hole")+" Jumping", newTxt: conceptLink("Black Hole Jumping")},
 		{regex: conceptLink("black hole")+" jumping", newTxt: conceptLink("black hole jumping")},
+		{regex: conceptLink("Giant")+" Race", newTxt: conceptLink("Giant Race")},
+		{regex: conceptLink("giant")+" race", newTxt: conceptLink("giant race")},
 		{regex: "Minesweep "+conceptLink("Jammer"), newTxt: conceptLink("Minesweep Jammer")},
 		{regex: "minesweep "+conceptLink("jammer"), newTxt: conceptLink("minesweep jammer")},
 		{regex: "Space "+conceptLink("Pirate"), newTxt: conceptLink("Space Pirate")},
@@ -4682,6 +4743,8 @@ function keywordifyCollection(collObj) {
 		{regex: "over"+conceptLink("power"), newTxt: "overpower"},
 		{regex: "Center "+conceptLink("Hex")+" Row", newTxt: conceptLink("Center Hex Row")},
 		{regex: "center "+conceptLink("hex")+" row", newTxt: conceptLink("center hex row")},
+		{regex: "Strategic " +conceptLink("Turn"), newTxt: conceptLink("Strategic Turn")},
+		{regex: "strategic " +conceptLink("turn"), newTxt: conceptLink("strategic turn")},
 		{regex: conceptLink("Base")+" Assault", newTxt: conceptLink("Base Assault")},
 		{regex: conceptLink("Planet")+"ary Invasion", newTxt: conceptLink("Planetary Invasion")},
 		{regex: conceptLink("Priority Target")+" Mission", newTxt: conceptLink("Priority Target Mission")},

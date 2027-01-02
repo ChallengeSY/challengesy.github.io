@@ -1366,6 +1366,7 @@ function runSimRound() {
 	grandBody = document.getElementsByTagName("body")[0];
 	var advConTech = parseInt(document.getElementById("techAC").value);
 	var replicatorRP = parseInt(document.getElementById("repRP").value);
+	var plrFaction = parseInt(document.getElementById("plrFaction").selectedIndex);
 	
 	divFrag = document.createElement("div");
 	
@@ -1403,6 +1404,9 @@ function runSimRound() {
 				rollBHsurvival(simFleet.type11);
 				rollBHsurvival(simFleet.typeFlags);
 				rollBHsurvival(simFleet.alienB);
+				if (plrFaction == 1) {
+					rollBHsurvival(simFleet.fighters);
+				}
 
 				rollBHsurvival(simFleet.shipYards);
 				rollBHsurvival(simFleet.cruisers);
@@ -1428,7 +1432,9 @@ function runSimRound() {
 				rollBHsurvival(simFleet.transports);
 				rollBHsurvival(simFleet.boardingShips);
 				
-				simFleet.fighters.quantity = Math.min(simFleet.fighters.quantity, simFleet.carriers.quantity * 3);
+				if (plrFaction == 0) {
+					simFleet.fighters.quantity = Math.min(simFleet.fighters.quantity, (simFleet.carriers.quantity + simFleet.titans.quantity + simFleet.battleCarriers*2) * 3);
+				}
 			}
 		}
 	}

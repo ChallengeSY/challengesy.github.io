@@ -3,7 +3,8 @@
 	"commentary":[
 		"Welcome to Alien Empires. With plenty of playthroughs under our belt, we have decided a rematch with Hard difficulty was in order, only we are doing this on the Regular map.",
 		"We will also take advantage of the Close Encounters supplementary gimmicks that are available to the Regular and Large-sized Alien Empires maps. Experience, boarding ships, security forces, ground units, and titans are fair game to both sides.",
-		"Alien Technology is available exclusively to the human player, if they choose to buy one for 10 CP each time they first colonize a deep space barren planet. The human player can also choose to start with 1 Flagship, but with only the default equipment. Since this is still a non-VP scenario, all other mechanics work as similiarly to vanilla Alien Empires as possible."],
+		"Alien Technology is available exclusively to the human player, if they choose to buy one for 10 CP each time they first colonize a deep space barren planet. The human player can also choose to start with 1 Flagship, but with only the default equipment. Since this is still a non-VP scenario, all other mechanics work as similiarly to vanilla Alien Empires as possible.",
+		"{cardTable}"],
 	"techTableX":
 		[{
 			"name":"CSY (Yellow)"
@@ -11,6 +12,12 @@
 			"name":"Trinculo (Red)","minelay":1
 		},{
 			"name":"Umbriel (Green)","minelay":1
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)"
+		},{
+			"name":"Alien Technology","stock":30
 		}],
 	"actions":
 		[{
@@ -648,7 +655,9 @@
 		}]},
 	{"heading":"Stardate 2403.0",
 	"commentary":[
-		"Recent deep space losses slightly decrease our maintenance. Since we colonized our first deep space planet, we will draw two alien technology cards. We can choose between Combat Sensors and Efficient Factories. We will choose the latter (-10). We then buy 4 scouts (-24).",
+		"Recent deep space losses slightly decrease our maintenance. Since we colonized our first deep space planet, we will draw two alien technology cards. We can choose between Combat Sensors and Efficient Factories. We will choose the latter (-10).",
+		"{cardTable}",
+		"We then buy 4 scouts (-24) afterwards.",
 		"{prodTable}{techTable}",
 		"The Alien Players each gained a second natural economic rolls. They rolled 6,7 (Trinculo) / 2,7 (Umbriel). Umbriel has enough CP to launch a fresh fleet, and will do so automatically. They then roll a 9 on the Movement step (skip)."],
 	"prodTable":
@@ -662,6 +671,10 @@
 			"name":"Trinculo (Red)","minelay":1
 		},{
 			"name":"Umbriel (Green)","minelay":1
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":28,"hand":["Combat Sensors","Efficient Factories"]
 		}],
 	"alienTable":
 		[{
@@ -2488,7 +2501,8 @@
 	{"heading":"Stardate 2409.0",
 	"commentary":[
 		"This may be our best economic phase yet. Despite the surge of their Defense banks, we have managed to eliminate their outstanding fleets. Combined with Efficient Factories now granting us an extra <b>10</b> CP in total, this makes it easier to plan more potential assaults against one or both of their homeworlds.",
-		"Before we decide where to spend, we need to decide which of the next two alien technologies is worth adding to our collection: The Captain's Chair, or Soylent Purple. Considering our current strategy, the latter is easily the best choice (-10), having almost managed to pay for itself already when it sharply reduced our maintenance! (20 &rarr; 11)",
+		"Before we decide where to spend, we need to decide which of the next two alien technologies (shown in our hand) is worth adding to our collection. Considering our current strategy, Soylent Purple is easily the best choice (-10), having almost managed to pay for itself already when it sharply reduced our maintenance! (20 &rarr; 11)",
+		"{cardTable}",
 		"Anyway, we buy 1 Colony Ship + 1 Cruiser + 1 Ship Yard at K4 (-26 total); 1 Ship Yard + 1 Cruiser at J9 (-18 total). <i>All</i> leftover Ship Yard capacity is then spent on Pipelines (-24 total)",
 		"{prodTable}{techTable}",
 		"Trinculo's extra economic roll takes effect now; which is the final extra roll possible this playthrough. Additional natural rolls can still be added though, and they are due for the next one very soon. Anyway, Alien Players have rolled 3,5,5,10 (Trinculo) / 4,7,8,9 (Umbriel).",
@@ -2504,6 +2518,12 @@
 			"name":"Trinculo (Red)","minelay":1,"size":4,"minesweep":1,"def":1,"ftr":1
 		},{
 			"name":"Umbriel (Green)","minelay":1,"size":3,"academy":1,"minesweep":1
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":26,"hand":["The Captain's Chair","Soylent Purple"],
+			"active":["Efficient Factories"],
+			"discard":["Combat Sensors"]
 		}],
 	"alienTable":
 		[{
@@ -2935,7 +2955,8 @@
 		}]},
 	{"heading":"Stardate 2410.0",
 	"commentary":[
-		"Trinculo's newest carrier fleet has been demolished! Still, before we do any purchases, we need to make another decision regarding more alien technology. Our choices this time are Minesweep Jammer, and Holodeck. Considering how cheap and effective countermeasures (still) are to these choices, we will buy neither of these two cards.",
+		"Trinculo's newest carrier fleet has been demolished! Still, before we do any purchases, we need to make another decision regarding more alien technology. Considering how cheap and effective countermeasures (still) are to the choices we just drew, we will keep/buy neither of these two cards.",
+		"{cardTable}",
 		"We buy 5 Minesweepers (-30) + 1 Colony Ship (-8) at K4, and 4 Minesweepers at J9 (-24). We then buy 1 Ship Yard at each of K4, J9, and J12 (-18 total).",
 		"{prodTable}{techTable}",
 		"Alien Players have gained a natural economic roll at this point. They have rolled 1,6,9,10,10 (Trinculo) / 5,9,9,10,10 (Umbriel). For fleet launch, they rolled 2 (Trinculo) / 5 (Umbriel). Both Alien Players launch fresh fleets! Only Umbriel has the money necessary to roll for Movement tech, having rolled a 10 (skip)."],
@@ -2950,6 +2971,12 @@
 			"name":"Trinculo (Red)","minelay":1,"size":4,"minesweep":1,"def":1,"ftr":1
 		},{
 			"name":"Umbriel (Green)","minelay":1,"size":3,"academy":1,"minesweep":1
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":24,"hand":["Minesweep Jammer","Holodeck"],
+			"active":["Efficient Factories","Soylent Purple"],
+			"discard":["Combat Sensors","The Captain's Chair"]
 		}],
 	"alienTable":
 		[{
@@ -3258,7 +3285,7 @@
 	{"heading":"Stardate 2410.8 (The Battle for Romulus)",
 	"commentary":[
 		"With Umbriel's fleet destroyed, that leaves only Trinculo to exert their pressure.",
-		">Much like Umbriel, Trinculo has a priority tech it can afford to buy. Troops 2 causes it to spend all of its tech CP.",
+		"Much like Umbriel, Trinculo has a priority tech it can afford to buy. Troops 2 causes it to spend all of its tech CP.",
 		"Being unable to afford carriers, Battlecruisers are instead the largest ship they can afford, so their first ship is built as such (-15). The only other ships they can afford is a single Scout (-6). This spends all of their assigned CP.",
 		"<ol><li><b>Round 1</b>: We have 15 ships. They have 3 ships. We have a decisive Fleet Size Bonus and also experience advantage! We will also screen our minesweepers</li>",
 		"<li>Their Battlecruiser has the best weapon class, so it goes first. Against our Skilled Scouts, it rolled a 10 (miss &gt;5)</li>",
@@ -3404,7 +3431,8 @@
 		}]},
 	{"heading":"Stardate 2411.0",
 	"commentary":[
-		"Another very successful phase has been performed. Before we can proceed with purchases, we need to draw even more alien technology. This time, we can choose between Electronic Warfare Module, and Adaptive Cloaking Device. We have a few Cruisers in service, so the former would be helpful to buy (-10). Additionally, we cashed in a space wreck. We rolled a 9, granting us Movement 2.",
+		"Another very successful phase has been performed. Before we can proceed with purchases, we need to draw even more alien technology. We have a few Cruisers in service, so Electronic Warfare Module would be helpful to buy (-10). Additionally, we cashed in a space wreck. We rolled a 9, granting us Movement 2.",
+		"{cardTable}",
 		"To supplement the recent acquisition of technology, we should set aside 34 CP for upgrades. This allows us to buy Attack 1 (-20), Defense 1 (-20), Minesweeping 2 (-15). We will finally build Ship Yards at I3 and J12 (-12).",
 		"{prodTable}{techTable}",
 		"Alien Player aggression has slowed a bit. Still, they rolled 1,4,5,8,9 (Trinculo) / 2,4,5,10,10 (Umbriel). For fleet launch, they rolled 10 (Trinculo) / 9 (Umbriel). Even with Trinculo's Fighters aggression bonus (threshold +2), no launch takes place this phase."],
@@ -3419,6 +3447,12 @@
 			"name":"Trinculo (Red)","minelay":1,"size":4,"minesweep":1,"def":1,"ftr":1,"troops":2
 		},{
 			"name":"Umbriel (Green)","minelay":1,"size":5,"academy":1,"minesweep":1,"troops":2
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":22,"hand":["Electronic Warfare Module","Adaptive Cloaking Device"],
+			"active":["Efficient Factories","Soylent Purple"],
+			"discard":["Combat Sensors","The Captain's Chair","Minesweep Jammer","Holodeck"]
 		}],
 	"alienTable":
 		[{
@@ -4758,7 +4792,8 @@
 		}]},
 	{"heading":"Stardate 2414.0",
 	"commentary":[
-		"Victors of Altair have partially completed the journey towards Chulak. Since we colonized Babbage for the first time, we draw yet more alien technology. Our choices this time are Advanced Comm Array, and Photon Bomb. We normally would dismiss both of these choices; but because Umbriel can no longer build minelayers, we will go for the latter (-10).",
+		"Victors of Altair have partially completed the journey towards Chulak. Since we colonized Babbage for the first time, we draw yet more alien technology. We normally would dismiss both of the choices we drew; but because Umbriel can no longer build minelayers, we will go for Photon Bombs (-10).",
+		"{cardTable}",
 		"Taking advantage of recent opportunities, we will buy Fighters 1 (-25). We then buy 2 full carriers at J12 (-54), 6 Pipelines at K4 (-18), and 1 Pipeline at I3 (-3).",
 		"{prodTable}{techTable}",
 		"Umbriel's economic rolls are 3,4,5,7,8. Starting with this economic phase, each even numbered phase is an auto-launch. Instead, a 6 is rolled on the movement step (skip)."],
@@ -4773,6 +4808,12 @@
 			"name":"Trinculo (Red)","minelay":1,"size":5,"minesweep":1,"def":1,"ftr":1,"troops":2,"academy":1,"isDead":true
 		},{
 			"name":"Umbriel (Green)","minelay":1,"size":5,"academy":1,"minesweep":1,"troops":2,"atk":2
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":20,"hand":["Advanced Comm Array","Photon Bomb"],
+			"active":["Efficient Factories","Soylent Purple","Electronic Warfare Module"],
+			"discard":["Combat Sensors","The Captain's Chair","Minesweep Jammer","Holodeck","Adaptive Cloaking Device"]
 		}],
 	"alienTable":
 		[{
@@ -6227,6 +6268,12 @@
 			"name":"Trinculo (Red)","minelay":1,"size":5,"minesweep":1,"def":1,"ftr":1,"troops":2,"academy":1,"isDead":true
 		},{
 			"name":"Umbriel (Green)","minelay":1,"size":6,"academy":1,"minesweep":2,"troops":2,"atk":2,"PD":1,"isDead":true
+		}],
+	"cardTable":
+		[{
+			"name":"CSY (Yellow)","stock":20,
+			"active":["Efficient Factories","Soylent Purple","Electronic Warfare Module","Photon Bomb"],
+			"discard":["Combat Sensors","The Captain's Chair","Minesweep Jammer","Holodeck","Adaptive Cloaking Device","Advanced Comm Array"]
 		}],
 	"alienTable":
 		[{

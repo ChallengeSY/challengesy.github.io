@@ -2036,7 +2036,7 @@
 	{"heading":"Stardate 2412.0",
 	"commentary":[
 		"The final battle is almost here, but our Ship Yard site is very far from the galactic capitol. Since we never increased Movement technology, no amount of purchases will allow us to reinforce the 23 Cruisers already in position. Furthermore, because we are playing an alternate faction, we might not necessarily unlock Fastmove for purchase even if we buy Ship Size 4.",
-		"Still, we will gamble anyway and buy Ship Size 4 (-20). We drew Second Salvo for our battlecruisers. In hindsight though, we would not have had enough CP anyway even if we drew Fastmove (10 CP for the extra tech + 15 more for each battlecruiser). Regardless, the DM rolls 2,3; placing a bid of 2 CP."],
+		"Still, we will gamble anyway and buy Ship Size 4 (-20). We drew Second Salvo for our battlecruisers. In hindsight though, we would not have had enough CP anyway even if we drew Fastmove (10 CP for the extra tech + 15 more for each battlecruiser); not to mention even Construction Efficiency would have conflicted with this. Regardless, the DM rolls 2,3; placing a bid of 2 CP."],
 	"dmTable":
 		[{
 			"soloLg":3,"ecoPhase":12
@@ -2099,7 +2099,8 @@
 	{"heading":"Stardate 2412.9 (Conclusion)",
 	"commentary":[
 		"Alternate Cruisers are truly insane! Because of how potent our setup is, even against Hard difficulty, there was virtually no risk of failing this playthrough! Considering what a Bottom 7% first battle and even a Bottom 4% final battle did for us, this was easily a decisive victory.",
-		"We are a little low on adventures with the pre-packaged Doomsday Machine scenarios. Granted; neither Large map has yet been conquered beyond Hard difficulty, nor has Small been conquered on Good Luck difficulty, nor have we cleared a run as the Replicators. Still, we may take advantage of Space Empires Anthology's modular system... and maybe experiment with this scenario on a Talon board."],
+		"We are a little low on adventures with the pre-packaged Doomsday Machine scenarios. Granted; neither Large map has yet been conquered beyond Hard difficulty, nor has Small been conquered on Good Luck difficulty, nor have we cleared a run as the Replicators. Still, we may take advantage of Space Empires Anthology's modular system... and maybe experiment with this scenario on a Talon board.",
+		"Finally, DMs yielding space wrecks cause us to have a question. Does this apply to the solitaire and cooperative scenarios specifically against these machines?"],
 	"actions":
 		[{
 			"resizeCounter":"CA1U",

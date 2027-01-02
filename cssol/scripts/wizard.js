@@ -1589,6 +1589,9 @@ function playCard(event) {
 				playSound(scoreCard);
 				renderPlayarea();
 				endingCheck();
+				
+				event.preventDefault();
+				event.stopPropagation();
 			} else if (solGame.tableau[x][y].rank == "Ace" && scoringModel == "pairAdd15") {
 				recordMove();
 				solGame.tableau[x][y] = null;
@@ -1597,6 +1600,9 @@ function playCard(event) {
 				playSound(scoreCard);
 				renderPlayarea();
 				endingCheck();
+				
+				event.preventDefault();
+				event.stopPropagation();
 			} else {
 				selectX = x;
 				selectCard(divRef);
@@ -1649,6 +1655,9 @@ function playCard(event) {
 				playSound(scoreCard);
 				renderPlayarea();
 				endingCheck();
+				
+				event.preventDefault();
+				event.stopPropagation();
 			} else if (solGame.tableau[x][y].rank == "Ace" && scoringModel == "pairAdd15") {
 				recordMove();
 				solGame.tableau[x][y] = null;
@@ -1658,6 +1667,9 @@ function playCard(event) {
 				playSound(scoreCard);
 				renderPlayarea();
 				endingCheck();
+				
+				event.preventDefault();
+				event.stopPropagation();
 			}
 			
 			canFillColumn = (spaceNeeded * freeSpaceMult <= freeSpace || emptyPileRefills != "anyCard");

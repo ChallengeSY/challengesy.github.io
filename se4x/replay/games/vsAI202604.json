@@ -11,19 +11,8 @@
 			"playerBottom":"R5",
 			"extraHexAway":false
 		},{
-			"revealCounter":"SC1B",
-			"name":"hiddenB"
-		},{
-			"revealCounter":"SC2B",
-			"name":"hiddenB"
-		},{
-			"revealCounter":"SC3B",
-			"name":"hiddenB"
-		},{
-			"placeCounter":"SY1B",
-			"location":"J5",
-			"size":1,
-			"name":"hiddenB"
+			"createPreset":"flipFacedown",
+			"rivalColors":"B"
 		}]},
 	{"heading":"Stardate 2400.3",
 	"commentary":[
